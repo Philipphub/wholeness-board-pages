@@ -1,0 +1,42 @@
+---
+// A close look at one part of a screenshot: the picture at full width, starting `from` of the way
+// down it, in a 4 : 3 window.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  /** How far down the screenshot the window starts, as a share of its height (0 to 1). */
+  from: number;
+  class?: string;
+}
+
+const { src, alt, sizes, from, class: className, ...rest } = Astro.props;
+
+// Three sizes of the picture, none wider than the screenshot itself.
+const widths = [...new Set([400, 640, 960].map((w) => Math.min(w, src.width)))];
+---
+
+<div class:list={['slice', className]} style={`--from:${from}`} {...rest}>
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading="lazy" />
+</div>
+
+<style>
+  .slice {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 4 / 3;
+    background: var(--bg);
+  }
+
+  .slice :global(img) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    transform: translateY(calc(var(--from, 0) * -100%));
+  }
+</style>

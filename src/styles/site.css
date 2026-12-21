@@ -1,0 +1,274 @@
+/* The app's Olive palette (constants/theme.ts) and what every page shares: the menu, the footer
+   and the text of a reading page. System fonts only: the pages load nothing from other sites, so
+   opening them sends your IP address to no one but GitHub. */
+:root {
+  --bg: #0a0b09;
+  --panel: #121410;
+  --panel-2: #181a15;
+  --surface: #23251f;
+  --ink: #f7f7f2;
+  --ink-2: rgba(240, 240, 228, 0.66);
+  /* The quietest text still has to be readable: 0.5 keeps it above 4.5 : 1 on the background. */
+  --ink-3: rgba(240, 240, 228, 0.5);
+  --line: rgba(255, 255, 235, 0.1);
+  --line-2: rgba(255, 255, 235, 0.16);
+  --olive: #b7c44f;
+  --olive-bright: #d2de66;
+  --olive-ink: #141600;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --gutter: 24px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 17px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--olive-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The page: one centred column, clear of the notch when the phone is held sideways. */
+.site {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 0 max(var(--gutter), env(safe-area-inset-right)) 48px
+    max(var(--gutter), env(safe-area-inset-left));
+}
+
+/* Menu */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* On the narrowest phones the menu drops under the name instead of pushing the page wider. */
+  flex-wrap: wrap;
+  gap: 0 16px;
+  min-height: 72px;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* A finger needs more room than the words take. */
+  padding: 12px 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.site-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+}
+
+.site-link {
+  padding: 12px 0;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.site-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--olive);
+  color: var(--olive-ink);
+  font-weight: 600;
+}
+
+.site-link:active {
+  color: var(--ink);
+}
+
+.site-cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-link {
+    transition: color 150ms ease-out;
+  }
+  .site-link:hover {
+    color: var(--ink);
+  }
+  .site-cta {
+    transition: background-color 150ms ease-out;
+  }
+  .site-cta:hover {
+    background: var(--olive-bright);
+  }
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 24px;
+  margin-top: 96px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+.site-footer a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.site-footer a:active {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a {
+    transition: color 150ms ease-out;
+  }
+  .site-footer a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+  .site-header {
+    min-height: 64px;
+  }
+  .site-menu {
+    gap: 20px;
+  }
+  /* Beside the Download button there is no room for the links on a phone. */
+  .site-menu.has-cta .site-link {
+    display: none;
+  }
+  .site-footer {
+    margin-top: 64px;
+  }
+}
+
+/* A reading page: the privacy policy, the terms, support and the legal notice. */
+.prose {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: 32px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.prose h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.prose h2 {
+  font-size: 21px;
+  margin: 40px 0 8px;
+}
+
+.prose h3 {
+  font-size: 17px;
+  margin: 24px 0 4px;
+}
+
+.prose p,
+.prose ul {
+  margin: 0 0 12px;
+}
+
+.prose ul {
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 6px;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--olive-bright);
+  text-decoration: underline;
+}
+
+/* A section the app links to (#delete-account) lands clear of the top edge. */
+.prose [id] {
+  scroll-margin-top: 24px;
+}
+
+.prose .updated {
+  color: var(--ink-3);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.prose .card {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  padding: 16px 20px 6px;
+  margin: 0 0 12px;
+}

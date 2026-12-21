@@ -1,0 +1,55 @@
+---
+// A screenshot of the app in a thin dark phone body. The page sets the phone's width with --w,
+// and says in `sizes` how wide that is, so a browser fetches no more pixels than it shows.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  /** The one screenshot at the top of a page: fetched first, never lazily. */
+  eager?: boolean;
+  class?: string;
+}
+
+// The rest carries the page's own style scope, so the page can size and place this phone.
+const { src, alt, sizes, eager = false, class: className, ...rest } = Astro.props;
+
+// Three sizes of the picture, none wider than the screenshot itself.
+const widths = [...new Set([400, 640, 960].map((w) => Math.min(w, src.width)))];
+---
+
+<div class:list={['phone', className]} {...rest}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</div>
+
+<style>
+  .phone {
+    --w: 300px;
+    width: var(--w);
+    flex: none;
+    padding: calc(var(--w) * 0.028);
+    border-radius: calc(var(--w) * 0.165);
+    background: #000;
+    box-shadow:
+      0 0 0 1px var(--line-2),
+      0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  /* The room a screenshot takes is known before it arrives, so nothing moves when it does. */
+  .phone :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 402 / 874;
+    object-fit: cover;
+    border-radius: calc(var(--w) * 0.137);
+  }
+</style>

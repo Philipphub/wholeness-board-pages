@@ -1,0 +1,48 @@
+---
+// Where to get the app. Until it is on the App Store this is a plain "Coming soon"; from then on
+// it is Apple's badge, linked to the store. Both take the same room, so nothing moves on the day.
+import { APP_IS_LIVE, STORE_URL } from '../site';
+---
+
+{
+  APP_IS_LIVE ? (
+    <a class="badge" href={STORE_URL}>
+      <img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" />
+    </a>
+  ) : (
+    <p class="soon">Coming soon to the App Store</p>
+  )
+}
+
+<style>
+  .badge {
+    display: inline-block;
+    border-radius: 9px;
+  }
+
+  .badge:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .badge {
+      transition: opacity 150ms ease-out;
+    }
+    .badge:hover {
+      opacity: 0.82;
+    }
+  }
+
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 22px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+</style>

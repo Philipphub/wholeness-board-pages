@@ -1,0 +1,62 @@
+---
+// The frame of every page: the head, the menu at the top and the footer. A page passes its title
+// and description, and which footer link is the page itself.
+import '../styles/site.css';
+import Olive from '../components/Olive.astro';
+import {
+  APP_IS_LIVE,
+  APP_STORE_ID,
+  DOWNLOAD_HREF,
+  footerLinks,
+  menu,
+  type PageKey,
+} from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'de';
+  current?: PageKey;
+}
+
+const { title, description, lang = 'en', current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* Safari on iPhone shows its own "Open in App Store" bar from this. */}
+    {APP_IS_LIVE && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="site">
+      <header class="site-header">
+        <a class="site-brand" href="/"><Olive id="menu-olive" height={26} /> Wholeness Board</a>
+        <nav class:list={['site-menu', { 'has-cta': APP_IS_LIVE }]} aria-label="Main">
+          {menu.map((link) => <a class="site-link" href={link.href}>{link.label}</a>)}
+          {APP_IS_LIVE && <a class="site-cta" href={DOWNLOAD_HREF}>Download</a>}
+        </nav>
+      </header>
+
+      <slot />
+
+      <footer class="site-footer">
+        <p>Philipp Dam · <a href="mailto:support@wholenessboard.com">support@wholenessboard.com</a></p>
+        <nav aria-label="Legal">
+          {
+            footerLinks.map((link) => (
+              <a href={link.href} aria-current={link.key === current ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -13,6 +13,17 @@ beside this one as `260920-wholenessboard`.
   `npm_config_cache=$TMPDIR/npm-cache`, and give npm `registry.npmjs.org`. A local server needs
   `sandbox.network.allowLocalBinding` or a run outside the sandbox
 
+## Where things are
+
+- `src/layouts/Site.astro` is the frame of every page: the head, the menu and the footer.
+  `src/layouts/Page.astro` puts one narrow column of text inside it, for the legal pages
+- `src/site.ts` holds the menu, the footer links and `APP_IS_LIVE`. It is `false` until the app is
+  on the App Store; `true` swaps every "Coming soon" for the App Store badge, adds the Download
+  button to the menu and turns on Safari's "Open in App Store" bar. Release day is that one line
+- `src/pages/index.astro` is the homepage. Its words and screenshots are in `src/copy/home.ts`
+- `src/components/Screen.astro` draws a screenshot in a phone, `Slice.astro` a close look at part
+  of one. The screenshots are in `src/assets/screens/`, and Astro shrinks them at build time
+
 ## How it is published
 
 `.github/workflows/deploy.yml` builds and publishes every push to `main`. Pages' source is GitHub
@@ -36,7 +47,9 @@ there too.
   Privacy answers in App Store Connect still agree
 - **Don't deploy while App Review is looking at the app:** the reviewer opens the privacy and
   support links
-- The look is the app's: dark only, the Olive palette in `public/style.css`, system fonts
+- The look is the app's: dark only, the Olive palette in `src/styles/site.css`, system fonts
+- **App screenshots show example data only.** Take them on the example-data account of the iPhone
+  18 Pro Max simulator, with the status bar at 9:41. Never a screenshot of a real account
 
 ## Issues and pull requests
 
