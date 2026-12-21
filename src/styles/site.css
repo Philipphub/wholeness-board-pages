@@ -112,7 +112,8 @@ a:focus-visible {
   font-weight: 600;
 }
 
-.site-link:active {
+.site-link:active,
+.site-link[aria-current='page'] {
   color: var(--ink);
 }
 

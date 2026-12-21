@@ -54,6 +54,7 @@ export const story = [
 
 export const how = {
   title: 'Plan, log, look back',
+  more: { label: 'How it works, screen by screen', href: '/how-it-works/' },
   steps: [
     {
       name: 'Plan',
