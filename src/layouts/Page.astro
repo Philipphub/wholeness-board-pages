@@ -1,58 +1,21 @@
 ---
-// One layout for every page: the head, the menu at the top and the footer. A page passes its
-// title and description, and which menu link is the page itself.
+// A reading page (privacy, terms, support, legal notice): the site's frame around one narrow
+// column of text. The page holds only its own text.
+import Site from './Site.astro';
+import type { PageKey } from '../site';
+
 interface Props {
   title: string;
   description: string;
   lang?: 'en' | 'de';
-  current?: 'privacy' | 'terms' | 'support' | 'impressum';
+  current?: PageKey;
 }
 
-const { title, description, lang = 'en', current } = Astro.props;
-
-const menu = [
-  { key: 'privacy', label: 'Privacy', href: '/privacy/' },
-  { key: 'terms', label: 'Terms', href: '/terms/' },
-  { key: 'support', label: 'Support', href: '/support/' },
-];
+const { title, description, lang, current } = Astro.props;
 ---
 
-<!doctype html>
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="stylesheet" href="/style.css" />
-  </head>
-  <body>
-    <main>
-      <nav>
-        <a href="/">Wholeness Board</a>
-        {
-          menu.map((link) => (
-            <a href={link.href} aria-current={link.key === current ? 'page' : undefined}>
-              {link.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <slot />
-
-      {
-        current === 'impressum' ? (
-          <footer>
-            Philipp Dam · <a href="mailto:support@wholenessboard.com">support@wholenessboard.com</a>
-          </footer>
-        ) : (
-          <footer>
-            Philipp Dam · <a href="mailto:support@wholenessboard.com">support@wholenessboard.com</a> ·
-            <a href="/impressum/">Legal notice</a>
-          </footer>
-        )
-      }
-    </main>
-  </body>
-</html>
+<Site title={title} description={description} lang={lang} current={current}>
+  <main class="prose">
+    <slot />
+  </main>
+</Site>
