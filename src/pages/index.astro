@@ -1,7 +1,7 @@
 ---
 // The homepage: what the app is for, how it works, and where to get it.
 import Site from '../layouts/Site.astro';
-import Olive from '../components/Olive.astro';
+import Close from '../components/Close.astro';
 import Screen from '../components/Screen.astro';
 import Slice from '../components/Slice.astro';
 import StoreLink from '../components/StoreLink.astro';
@@ -59,6 +59,7 @@ const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
           ))
         }
       </ol>
+      <p class="after"><a class="more" href={how.more.href}>{how.more.label}</a></p>
     </section>
 
     <section class="block">
@@ -118,11 +119,7 @@ const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
       {data.lines.map((line) => <p class="data-line">{line}</p>)}
     </section>
 
-    <section class="close" id="download">
-      <Olive id="close-olive" height={56} />
-      <h2>{close.bold} <span>{close.light}</span></h2>
-      <StoreLink />
-    </section>
+    <Close bold={close.bold} light={close.light} />
   </main>
 </Site>
 
@@ -197,8 +194,7 @@ const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
   }
 
   h1 span,
-  .story h2 span,
-  .close h2 span {
+  .story h2 span {
     font-weight: 300;
   }
 
@@ -354,6 +350,18 @@ const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
     text-align: center;
   }
 
+  /* A link to the page that says more: olive, and tall enough for a finger. */
+  .more {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--olive-bright);
+    font-weight: 600;
+  }
+
+  .more::after {
+    content: ' \2192';
+  }
+
   .after + .after {
     margin-top: 8px;
     color: var(--ink-3);
@@ -440,28 +448,6 @@ const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
     font-size: clamp(20px, 2.4vw, 26px);
     line-height: 1.3;
     letter-spacing: -0.015em;
-  }
-
-  /* Close */
-  .close {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 176px 0 56px;
-    text-align: center;
-  }
-
-  .close h2 {
-    margin: 28px 0 36px;
-    color: var(--ink);
-    font-size: clamp(36px, 5.4vw, 64px);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .close h2 span {
-    display: block;
   }
 
   /* Narrower cards wrap their lines once more: keep the three phones on one row. */
@@ -561,9 +547,6 @@ const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
     }
     .plans article {
       padding: 28px 24px;
-    }
-    .close {
-      padding-top: 120px;
     }
   }
 </style>

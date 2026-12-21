@@ -38,7 +38,17 @@ const { title, description, lang = 'en', current } = Astro.props;
       <header class="site-header">
         <a class="site-brand" href="/"><Olive id="menu-olive" height={26} /> Wholeness Board</a>
         <nav class:list={['site-menu', { 'has-cta': APP_IS_LIVE }]} aria-label="Main">
-          {menu.map((link) => <a class="site-link" href={link.href}>{link.label}</a>)}
+          {
+            menu.map((link) => (
+              <a
+                class="site-link"
+                href={link.href}
+                aria-current={link.href === Astro.url.pathname ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            ))
+          }
           {APP_IS_LIVE && <a class="site-cta" href={DOWNLOAD_HREF}>Download</a>}
         </nav>
       </header>

@@ -1,0 +1,297 @@
+---
+// How it works: the weekly loop screen by screen, then what goes in a week.
+import Site from '../layouts/Site.astro';
+import Close from '../components/Close.astro';
+import Screen from '../components/Screen.astro';
+import { close } from '../copy/home';
+import { lead, loop, meta, pillars } from '../copy/how';
+
+// How wide each phone is drawn, for the browser's choice of picture. Keep in step with --w below.
+const ROW_SIZES = '(max-width: 720px) 240px, 280px';
+---
+
+<Site title={meta.title} description={meta.description}>
+  <main>
+    <header class="lead">
+      <p class="label">{lead.label}</p>
+      <h1>{lead.bold} <span>{lead.light}</span></h1>
+      <p class="intro">{lead.intro}</p>
+    </header>
+
+    <ol class="rows">
+      {
+        loop.steps.map((step, i) => (
+          <li class:list={['row', { flip: i % 2 === 1 }]}>
+            <div class="row-words">
+              <p class="num">0{i + 1}</p>
+              <h2>{step.name}</h2>
+              <p class="row-line">{step.line}</p>
+              {step.detail && <p>{step.detail}</p>}
+            </div>
+            <div class="row-phone">
+              <Screen src={step.shot} alt={step.alt} sizes={ROW_SIZES} eager={i === 0} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="after">{loop.after}</p>
+
+    <section class="block">
+      <h2 class="title">{pillars.title}</h2>
+      <ul class="rows">
+        {
+          pillars.items.map((pillar, i) => (
+            <li class:list={['row', { flip: i % 2 === 0 }]}>
+              <div class="row-words">
+                <h3>{pillar.name}</h3>
+                <p class="row-line">{pillar.line}</p>
+                <ul class="points">
+                  {pillar.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="row-phone">
+                <Screen src={pillar.shot} alt={pillar.alt} sizes={ROW_SIZES} />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="after">{pillars.foot}</p>
+    </section>
+
+    <Close bold={close.bold} light={close.light} />
+  </main>
+</Site>
+
+<style>
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+  }
+
+  /* A word longer than its column breaks instead of running out of it. */
+  h1,
+  h2,
+  h3,
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  /* The page's first words */
+  .lead {
+    padding: 72px 72px 64px;
+  }
+
+  .label {
+    margin-bottom: 14px;
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    color: var(--ink);
+    font-size: clamp(44px, 7.2vw, 88px);
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  h1 span {
+    display: block;
+    font-weight: 300;
+  }
+
+  .intro {
+    max-width: 34em;
+    margin-top: 28px;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  /* One panel per screen: the words on one side, the phone on the other, cut off by the panel */
+  .rows {
+    display: grid;
+    gap: 24px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    padding: 0 72px;
+    overflow: clip;
+    border-radius: 32px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .row.flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .row.flip .row-phone {
+    order: -1;
+  }
+
+  .row.flip .row-words {
+    padding-left: 24px;
+  }
+
+  .row-words {
+    padding: 56px 0;
+  }
+
+  /* The phone hangs from the top of its side, however tall the words make the panel. */
+  .row-phone {
+    position: relative;
+    align-self: stretch;
+    min-height: 520px;
+  }
+
+  .row-phone .phone {
+    --w: 280px;
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .num {
+    margin-bottom: 14px;
+    color: var(--olive);
+    font: 500 13px/1 var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .row h2,
+  .row h3 {
+    color: var(--ink);
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .row-line {
+    max-width: 22em;
+    margin-top: 14px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  .row-line + p {
+    max-width: 26em;
+    margin-top: 8px;
+  }
+
+  .points {
+    max-width: 30em;
+    margin-top: 20px;
+  }
+
+  .points li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .after {
+    max-width: 36em;
+    margin: 28px auto 0;
+    text-align: center;
+  }
+
+  /* Section headings */
+  .block {
+    padding-top: 152px;
+  }
+
+  .title {
+    margin-bottom: 48px;
+    color: var(--ink);
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .lead {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .row {
+      padding: 0 40px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .lead {
+      padding: 40px 0 48px;
+    }
+    .intro {
+      margin-top: 20px;
+      font-size: 17px;
+    }
+    .rows {
+      gap: 16px;
+    }
+    .row,
+    .row.flip {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 24px;
+      border-radius: 24px;
+    }
+    /* On a phone the words always come first. */
+    .row.flip .row-phone {
+      order: 0;
+    }
+    .row.flip .row-words {
+      padding-left: 0;
+    }
+    .row-words {
+      padding: 40px 0 0;
+    }
+    .row-line {
+      font-size: 17px;
+    }
+    .row-phone {
+      min-height: 380px;
+    }
+    .row-phone .phone {
+      --w: 240px;
+      top: 36px;
+    }
+    .block {
+      padding-top: 104px;
+    }
+    .title {
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .after {
+      text-align: left;
+    }
+  }
+</style>

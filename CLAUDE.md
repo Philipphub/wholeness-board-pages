@@ -21,6 +21,9 @@ beside this one as `260920-wholenessboard`.
   on the App Store; `true` swaps every "Coming soon" for the App Store badge, adds the Download
   button to the menu and turns on Safari's "Open in App Store" bar. Release day is that one line
 - `src/pages/index.astro` is the homepage. Its words and screenshots are in `src/copy/home.ts`
+- `src/pages/how-it-works.astro` is the How it works page, with its words in `src/copy/how.ts`.
+  They say how the app works and follow the App Store listing; why belongs on the Method pages
+- `src/components/Close.astro` is the end both pages share: the olive, one line, the App Store
 - `src/components/Screen.astro` draws a screenshot in a phone, `Slice.astro` a close look at part
   of one. The screenshots are in `src/assets/screens/`, and Astro shrinks them at build time
 
