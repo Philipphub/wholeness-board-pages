@@ -26,6 +26,9 @@ beside this one as `260920-wholenessboard`.
 - `src/pages/pricing.astro` is the Pricing page, with its words in `src/copy/pricing.ts`. They
   follow the Terms of Use and the app's Pro screen, and the prices are the ones in App Store
   Connect: a price that changes there changes in that file too
+- `src/pages/faq.astro` is the FAQ, linked from the footer, with its questions in
+  `src/copy/faq.ts`. Each answer says what the app does today and follows the Support page, the
+  Privacy Policy and the Terms; when one of those changes, check the answer that quotes it
 - `src/components/Panel.astro` is a dark panel with words beside a phone, as on How it works
 - `src/components/Close.astro` is the end these pages share: the olive, one line, the App Store
 - `src/components/Screen.astro` draws a screenshot in a phone, `Slice.astro` a close look at part
