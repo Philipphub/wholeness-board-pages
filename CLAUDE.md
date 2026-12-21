@@ -18,7 +18,7 @@ beside this one as `260920-wholenessboard`.
 - `src/layouts/Site.astro` is the frame of every page: the head, the menu and the footer.
   `src/layouts/Page.astro` puts one narrow column of text inside it, for the legal pages
 - `src/site.ts` holds the menu, the footer links and `APP_IS_LIVE`. It is `false` until the app is
-  on the App Store; `true` swaps every "Coming soon" for the App Store badge, adds the Download
+  on the App Store; `true` swaps every "Coming soon" for the App Store badge and its QR code, adds the Download
   button to the menu and turns on Safari's "Open in App Store" bar. Release day is that one line
 - `src/pages/index.astro` is the homepage. Its words and screenshots are in `src/copy/home.ts`
 - `src/pages/how-it-works.astro` is the How it works page, with its words in `src/copy/how.ts`.
@@ -31,6 +31,12 @@ beside this one as `260920-wholenessboard`.
   Privacy Policy and the Terms; when one of those changes, check the answer that quotes it
 - `src/components/Panel.astro` is a dark panel with words beside a phone, as on How it works
 - `src/components/Close.astro` is the end these pages share: the olive, one line, the App Store
+- A shared link's preview (title, description, picture) comes from `Site.astro` on every page. The
+  picture is `public/og.png`, drawn once by `node scripts/og.mjs` and committed; run it again when
+  the homepage's headline or the Today screenshot changes
+- `src/components/QrCode.astro` draws a QR code at build time with `qrcode-generator`, the one
+  package beside Astro. `StoreLink` shows it under the badge, on a computer only
+- `src/pages/404.astro` is what a wrong address shows
 - `src/components/Screen.astro` draws a screenshot in a phone, `Slice.astro` a close look at part
   of one. The screenshots are in `src/assets/screens/`, and Astro shrinks them at build time
 
