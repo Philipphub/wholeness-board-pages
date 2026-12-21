@@ -20,6 +20,7 @@ export const menu = [
 export const DOWNLOAD_HREF = '/#download';
 
 export const footerLinks = [
+  { key: 'faq', label: 'FAQ', href: '/faq/' },
   { key: 'privacy', label: 'Privacy', href: '/privacy/' },
   { key: 'terms', label: 'Terms', href: '/terms/' },
   { key: 'support', label: 'Support', href: '/support/' },

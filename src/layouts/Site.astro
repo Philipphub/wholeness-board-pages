@@ -57,7 +57,7 @@ const { title, description, lang = 'en', current } = Astro.props;
 
       <footer class="site-footer">
         <p>Philipp Dam · <a href="mailto:support@wholenessboard.com">support@wholenessboard.com</a></p>
-        <nav aria-label="Legal">
+        <nav aria-label="Footer">
           {
             footerLinks.map((link) => (
               <a href={link.href} aria-current={link.key === current ? 'page' : undefined}>
