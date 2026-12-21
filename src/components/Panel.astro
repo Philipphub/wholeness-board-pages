@@ -1,0 +1,102 @@
+---
+// One dark panel: words on one side and a phone on the other, the phone cut off by the panel's
+// lower edge. The words are whatever the page puts inside.
+import type { ImageMetadata } from 'astro';
+import Screen from './Screen.astro';
+
+interface Props {
+  shot: ImageMetadata;
+  alt: string;
+  /** The phone on the left. On a phone-sized screen the words always come first. */
+  flip?: boolean;
+  /** The first screenshot of a page: fetched first, never lazily. */
+  eager?: boolean;
+}
+
+const { shot, alt, flip = false, eager = false } = Astro.props;
+
+// How wide the phone is drawn, for the browser's choice of picture. Keep in step with --w below.
+const SIZES = '(max-width: 720px) 240px, 280px';
+---
+
+<div class:list={['panel', { flip }]}>
+  <div class="panel-words"><slot /></div>
+  <div class="panel-phone">
+    <Screen src={shot} alt={alt} sizes={SIZES} eager={eager} />
+  </div>
+</div>
+
+<style>
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    padding: 0 72px;
+    overflow: clip;
+    border-radius: 32px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .panel.flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .panel.flip .panel-phone {
+    order: -1;
+  }
+
+  .panel.flip .panel-words {
+    padding-left: 24px;
+  }
+
+  .panel-words {
+    padding: 56px 0;
+  }
+
+  /* The phone hangs from the top of its side, however tall the words make the panel. */
+  .panel-phone {
+    position: relative;
+    align-self: stretch;
+    min-height: 520px;
+  }
+
+  .panel-phone .phone {
+    --w: 280px;
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  @media (max-width: 900px) {
+    .panel {
+      padding: 0 40px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .panel,
+    .panel.flip {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 24px;
+      border-radius: 24px;
+    }
+    .panel.flip .panel-phone {
+      order: 0;
+    }
+    .panel.flip .panel-words {
+      padding-left: 0;
+    }
+    .panel-words {
+      padding: 40px 0 0;
+    }
+    .panel-phone {
+      min-height: 380px;
+    }
+    .panel-phone .phone {
+      --w: 240px;
+      top: 36px;
+    }
+  }
+</style>
