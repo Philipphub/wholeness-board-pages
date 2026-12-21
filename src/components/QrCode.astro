@@ -1,0 +1,48 @@
+---
+// A QR code for one address, drawn as an SVG while the site is built: nothing is fetched from
+// anywhere when the page is read. Dark squares on a light tile, with the clear edge a phone's
+// camera needs.
+import qrcode from 'qrcode-generator';
+
+interface Props {
+  url: string;
+  /** What a screen reader says in place of the code. */
+  label: string;
+  /** How wide and tall it is drawn, in px. */
+  size?: number;
+}
+
+const { url, label, size = 112 } = Astro.props;
+
+// "M" survives about 15 % of the code being unreadable; 0 picks the smallest code that fits.
+const code = qrcode(0, 'M');
+code.addData(url);
+code.make();
+
+const count = code.getModuleCount();
+// The clear edge around the code, in squares: four is what the standard asks for.
+const QUIET = 4;
+const side = count + QUIET * 2;
+
+// One square per dark module, all in a single path.
+let path = '';
+for (let row = 0; row < count; row++) {
+  for (let col = 0; col < count; col++) {
+    if (code.isDark(row, col)) path += `M${col + QUIET} ${row + QUIET}h1v1h-1z`;
+  }
+}
+---
+
+<svg
+  class="qr"
+  width={size}
+  height={size}
+  viewBox={`0 0 ${side} ${side}`}
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label={label}
+  shape-rendering="crispEdges"
+>
+  <rect width={side} height={side} rx="3" fill="#f7f7f2"></rect>
+  <path d={path} fill="#0a0b09"></path>
+</svg>

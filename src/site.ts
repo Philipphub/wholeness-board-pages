@@ -2,10 +2,16 @@
 
 /**
  * False until the app is on the App Store. Turning it on shows the App Store badge where the page
- * says "Coming soon", adds the Download button to the menu, and lets Safari on iPhone show its own
- * "Open in App Store" bar.
+ * says "Coming soon", shows a QR code to the store on a computer, adds the Download button to the
+ * menu, and lets Safari on iPhone show its own "Open in App Store" bar on every page.
  */
 export const APP_IS_LIVE = false;
+
+export const SITE_NAME = 'Wholeness Board';
+
+/** What public/og.png shows, for someone who can't see it. Redraw it with scripts/og.mjs. */
+export const OG_ALT =
+  'Wholeness Board: “Stay whole for a lifetime.” A weekly planner for iPhone, beside the app’s Today screen.';
 
 export const APP_STORE_ID = '6760431772';
 export const STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;

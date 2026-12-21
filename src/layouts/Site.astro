@@ -1,6 +1,7 @@
 ---
 // The frame of every page: the head, the menu at the top and the footer. A page passes its title
-// and description, and which footer link is the page itself.
+// and description, and which footer link is the page itself. The same title and description are
+// what a shared link shows in Messages, WhatsApp and the like, with the picture in public/og.png.
 import '../styles/site.css';
 import Olive from '../components/Olive.astro';
 import {
@@ -9,6 +10,8 @@ import {
   DOWNLOAD_HREF,
   footerLinks,
   menu,
+  OG_ALT,
+  SITE_NAME,
   type PageKey,
 } from '../site';
 
@@ -17,9 +20,15 @@ interface Props {
   description: string;
   lang?: 'en' | 'de';
   current?: PageKey;
+  /** A page that search engines should leave out, such as the 404. */
+  hidden?: boolean;
 }
 
-const { title, description, lang = 'en', current } = Astro.props;
+const { title, description, lang = 'en', current, hidden = false } = Astro.props;
+
+// A shared link's preview needs whole addresses, not paths.
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const picture = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
@@ -29,6 +38,17 @@ const { title, description, lang = 'en', current } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={OG_ALT} />
+    <meta name="twitter:card" content="summary_large_image" />
     {/* Safari on iPhone shows its own "Open in App Store" bar from this. */}
     {APP_IS_LIVE && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />

@@ -1,20 +1,43 @@
 ---
 // Where to get the app. Until it is on the App Store this is a plain "Coming soon"; from then on
 // it is Apple's badge, linked to the store. Both take the same room, so nothing moves on the day.
+// With `qr`, a computer also shows a QR code under the badge, for the iPhone in your hand.
+import QrCode from './QrCode.astro';
 import { APP_IS_LIVE, STORE_URL } from '../site';
+
+interface Props {
+  qr?: boolean;
+}
+
+const { qr = false } = Astro.props;
 ---
 
 {
   APP_IS_LIVE ? (
-    <a class="badge" href={STORE_URL}>
-      <img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" />
-    </a>
+    <div class="store">
+      <a class="badge" href={STORE_URL}>
+        <img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" />
+      </a>
+      {qr && (
+        <div class="scan">
+          <QrCode url={STORE_URL} label="QR code to Wholeness Board on the App Store" />
+          <p>Scan with your iPhone</p>
+        </div>
+      )}
+    </div>
   ) : (
     <p class="soon">Coming soon to the App Store</p>
   )
 }
 
 <style>
+  .store {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
   .badge {
     display: inline-block;
     border-radius: 9px;
@@ -24,12 +47,30 @@ import { APP_IS_LIVE, STORE_URL } from '../site';
     transform: scale(0.98);
   }
 
+  /* A phone can't scan its own screen: the code is for a mouse and a wide window. */
+  .scan {
+    display: none;
+  }
+
+  .scan p {
+    margin: 12px 0 0;
+    color: var(--ink-3);
+    font-size: 13px;
+    text-align: center;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .badge {
       transition: opacity 150ms ease-out;
     }
     .badge:hover {
       opacity: 0.82;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 721px) {
+    .scan {
+      display: block;
     }
   }
 

@@ -1,0 +1,119 @@
+---
+// What a wrong address shows. GitHub Pages serves this file for every page it can't find.
+import Site from '../layouts/Site.astro';
+import Olive from '../components/Olive.astro';
+import { menu } from '../site';
+---
+
+<Site
+  title="Page not found: Wholeness Board"
+  description="This page doesn’t exist on wholenessboard.com."
+  hidden
+>
+  <main>
+    <Olive id="lost-olive" height={56} />
+    <p class="label">404</p>
+    <h1>Page not found.</h1>
+    <p class="line">There is nothing at this address.</p>
+    <nav aria-label="Where to go">
+      <a class="home" href="/">Go to the homepage</a>
+      {menu.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </main>
+</Site>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 0 64px;
+    text-align: center;
+  }
+
+  h1,
+  p {
+    /* Centred in a column, a line is as wide as its words unless it is told where to stop. */
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .label {
+    margin-top: 28px;
+    color: var(--ink-3);
+    font: 500 13px/1.5 var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: clamp(36px, 5.4vw, 64px);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .line {
+    margin-top: 16px;
+    font-size: 19px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 28px;
+    margin-top: 36px;
+  }
+
+  nav a {
+    padding: 12px 0;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  nav .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--olive);
+    color: var(--olive-ink);
+    font-weight: 600;
+  }
+
+  nav .home:active {
+    transform: scale(0.97);
+  }
+
+  nav a:not(.home):active {
+    color: var(--ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav a {
+      transition:
+        color 150ms ease-out,
+        background-color 150ms ease-out;
+    }
+    nav a:not(.home):hover {
+      color: var(--ink);
+    }
+    nav .home:hover {
+      background: var(--olive-bright);
+    }
+  }
+
+  @media (max-width: 720px) {
+    main {
+      padding-top: 72px;
+    }
+    .line {
+      font-size: 17px;
+    }
+  }
+</style>
