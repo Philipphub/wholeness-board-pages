@@ -118,6 +118,7 @@ export const silence = {
 
 export const pro = {
   title: 'Free and Pro',
+  more: { label: 'Prices, and what stays free', href: '/pricing/' },
   free: 'Every week you plan and log stays free, and so does Silence.',
   pro: 'Pro opens Summary for Practice, Mufreso and Supplements.',
   plans: 'Choose monthly or yearly. The yearly plan starts with a two-week free trial.',

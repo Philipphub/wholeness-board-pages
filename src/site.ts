@@ -10,10 +10,10 @@ export const APP_IS_LIVE = false;
 export const APP_STORE_ID = '6760431772';
 export const STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
-/** The menu. Pricing is a section of the homepage until it has a page of its own. */
+/** The menu. */
 export const menu = [
   { label: 'How it works', href: '/how-it-works/' },
-  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Pricing', href: '/pricing/' },
 ];
 
 /** Where the Download button in the menu leads: the end of the homepage, where the badge is. */

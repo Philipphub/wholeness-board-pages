@@ -2,12 +2,9 @@
 // How it works: the weekly loop screen by screen, then what goes in a week.
 import Site from '../layouts/Site.astro';
 import Close from '../components/Close.astro';
-import Screen from '../components/Screen.astro';
+import Panel from '../components/Panel.astro';
 import { close } from '../copy/home';
 import { lead, loop, meta, pillars } from '../copy/how';
-
-// How wide each phone is drawn, for the browser's choice of picture. Keep in step with --w below.
-const ROW_SIZES = '(max-width: 720px) 240px, 280px';
 ---
 
 <Site title={meta.title} description={meta.description}>
@@ -21,16 +18,13 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
     <ol class="rows">
       {
         loop.steps.map((step, i) => (
-          <li class:list={['row', { flip: i % 2 === 1 }]}>
-            <div class="row-words">
+          <li>
+            <Panel shot={step.shot} alt={step.alt} flip={i % 2 === 1} eager={i === 0}>
               <p class="num">0{i + 1}</p>
               <h2>{step.name}</h2>
               <p class="row-line">{step.line}</p>
               {step.detail && <p>{step.detail}</p>}
-            </div>
-            <div class="row-phone">
-              <Screen src={step.shot} alt={step.alt} sizes={ROW_SIZES} eager={i === 0} />
-            </div>
+            </Panel>
           </li>
         ))
       }
@@ -42,8 +36,8 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
       <ul class="rows">
         {
           pillars.items.map((pillar, i) => (
-            <li class:list={['row', { flip: i % 2 === 0 }]}>
-              <div class="row-words">
+            <li>
+              <Panel shot={pillar.shot} alt={pillar.alt} flip={i % 2 === 0}>
                 <h3>{pillar.name}</h3>
                 <p class="row-line">{pillar.line}</p>
                 <ul class="points">
@@ -51,10 +45,7 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
                     <li>{point}</li>
                   ))}
                 </ul>
-              </div>
-              <div class="row-phone">
-                <Screen src={pillar.shot} alt={pillar.alt} sizes={ROW_SIZES} />
-              </div>
+              </Panel>
             </li>
           ))
         }
@@ -126,52 +117,10 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
     line-height: 1.5;
   }
 
-  /* One panel per screen: the words on one side, the phone on the other, cut off by the panel */
+  /* One panel per screen */
   .rows {
     display: grid;
     gap: 24px;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    align-items: center;
-    padding: 0 72px;
-    overflow: clip;
-    border-radius: 32px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-  }
-
-  .row.flip {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-
-  .row.flip .row-phone {
-    order: -1;
-  }
-
-  .row.flip .row-words {
-    padding-left: 24px;
-  }
-
-  .row-words {
-    padding: 56px 0;
-  }
-
-  /* The phone hangs from the top of its side, however tall the words make the panel. */
-  .row-phone {
-    position: relative;
-    align-self: stretch;
-    min-height: 520px;
-  }
-
-  .row-phone .phone {
-    --w: 280px;
-    position: absolute;
-    top: 64px;
-    left: 50%;
-    translate: -50% 0;
   }
 
   .num {
@@ -181,8 +130,8 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
     letter-spacing: 0.04em;
   }
 
-  .row h2,
-  .row h3 {
+  .rows h2,
+  .rows h3 {
     color: var(--ink);
     font-size: clamp(32px, 4.2vw, 44px);
     line-height: 1.05;
@@ -241,9 +190,6 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
       padding-left: 0;
       padding-right: 0;
     }
-    .row {
-      padding: 0 40px;
-    }
   }
 
   @media (max-width: 720px) {
@@ -257,31 +203,8 @@ const ROW_SIZES = '(max-width: 720px) 240px, 280px';
     .rows {
       gap: 16px;
     }
-    .row,
-    .row.flip {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 0 24px;
-      border-radius: 24px;
-    }
-    /* On a phone the words always come first. */
-    .row.flip .row-phone {
-      order: 0;
-    }
-    .row.flip .row-words {
-      padding-left: 0;
-    }
-    .row-words {
-      padding: 40px 0 0;
-    }
     .row-line {
       font-size: 17px;
-    }
-    .row-phone {
-      min-height: 380px;
-    }
-    .row-phone .phone {
-      --w: 240px;
-      top: 36px;
     }
     .block {
       padding-top: 104px;
