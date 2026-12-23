@@ -1,0 +1,243 @@
+---
+// Your ideal week. It is drawn as a week, resting on the still lines, and its picture is the loop
+// that keeps it alive, with the whole in the middle.
+import { Image } from 'astro:assets';
+import sphere from '../../assets/art/sphere.webp';
+import Field from '../../components/Field.astro';
+import WeekMark from '../../components/WeekMark.astro';
+import { loop, page, quote } from '../../copy/ideal-week';
+import IdeaPage from '../../layouts/IdeaPage.astro';
+import type { Flow } from '../../lines';
+
+const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+/** No sphere to flow around: the lines are level. */
+const level = { kind: 'flow', x: 0, radius: 0, gap: 18 } as const;
+const wide: Flow = { ...level, width: 1440, height: 760, y: 380, above: 19, below: 19, step: 720 };
+const phone: Flow = { ...level, width: 390, height: 340, y: 170, above: 9, below: 9, step: 195 };
+---
+
+<IdeaPage page={page}>
+  <Fragment slot="picture">
+    {
+      [
+        { screen: 'for-wide', flow: wide },
+        { screen: 'for-phone', flow: phone },
+      ].map(({ screen, flow }) => (
+        <div class:list={['scene', screen]} aria-hidden="true">
+          <Field class={screen === 'for-wide' ? 'beside-words' : 'soft'} field={flow} />
+          <div
+            class="stage"
+            style={`--drawn:${flow.width}px;aspect-ratio:${flow.width}/${flow.height}`}
+          >
+            <div class="sheet">
+              <div class="days">
+                {DAYS.map((day) => (
+                  <span>{day}</span>
+                ))}
+              </div>
+              <WeekMark />
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </Fragment>
+
+  <section class="loop column" id={page.picture!.id}>
+    <h2 class="unseen">{page.picture!.title}</h2>
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="28 28 584 584">
+        <circle cx="320" cy="320" r="292"></circle>
+        <path d="M514.9 110.4L526.5 113.5L523.4 101.9"></path>
+        <path d="M529.6 514.9L526.5 526.5L538.1 523.4"></path>
+        <path d="M125.1 529.6L113.5 526.5L116.6 538.1"></path>
+        <path d="M110.4 125.1L113.5 113.5L101.9 116.6"></path>
+      </svg>
+      <Image src={sphere} alt="" widths={[300, 600]} sizes="(max-width: 860px) 160px, 300px" />
+    </div>
+    <ol>
+      {
+        loop.map(({ name, text }) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <blockquote class="quote column"><p>{quote}</p></blockquote>
+</IdeaPage>
+
+<style>
+  /* The week lies on the lines: they end where it begins. */
+  .sheet {
+    position: absolute;
+    left: 53.9%;
+    top: 50%;
+    width: 40.6%;
+    padding: 1.1%;
+    background: var(--bg);
+    translate: 0 -50%;
+  }
+
+  .for-phone .sheet {
+    left: 50%;
+    width: 78%;
+    padding: 12px;
+    translate: -50% -50%;
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    /* As between the days of the drawing under them */
+    column-gap: 1.5%;
+    margin-bottom: 16px;
+    line-height: 26px;
+    font-weight: 510;
+    text-align: center;
+  }
+
+  .for-phone .days {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .sheet :global(.week) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The loop: four steps around a ring, in the order of its arrows */
+  .loop {
+    display: grid;
+    grid-template:
+      '. build .' auto
+      'improve ring live' auto
+      '. look .' auto / minmax(0, 1fr) minmax(0, 584px) minmax(0, 1fr);
+    gap: 60px 52px;
+    align-items: center;
+    scroll-margin-top: 92px;
+  }
+
+  .ring {
+    grid-area: ring;
+    position: relative;
+  }
+
+  .ring svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ring svg * {
+    fill: none;
+    stroke: rgba(247, 247, 242, 0.32);
+  }
+
+  .ring svg path {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ring :global(img) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 51.4%;
+    height: auto;
+    translate: -50% -50%;
+  }
+
+  ol {
+    display: contents;
+    list-style: none;
+  }
+
+  li {
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  li:nth-child(1) {
+    grid-area: build;
+  }
+  li:nth-child(2) {
+    grid-area: live;
+    text-align: left;
+  }
+  li:nth-child(3) {
+    grid-area: look;
+  }
+  li:nth-child(4) {
+    grid-area: improve;
+    text-align: right;
+  }
+
+  h3 {
+    color: var(--ink);
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  li p {
+    margin-top: 6px;
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .quote {
+    padding: 200px 0 160px;
+  }
+
+  .quote p {
+    max-width: 820px;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .loop {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      column-gap: 28px;
+    }
+    h3 {
+      font-size: 22px;
+      line-height: 28px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .loop {
+      display: block;
+      scroll-margin-top: 72px;
+    }
+    .ring {
+      max-width: 300px;
+      margin: 0 auto 40px;
+    }
+    ol {
+      display: grid;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+    }
+    li:nth-child(n) {
+      grid-area: auto;
+      text-align: left;
+    }
+    li p {
+      margin-top: 4px;
+    }
+    .quote {
+      padding: 88px 0;
+    }
+  }
+</style>

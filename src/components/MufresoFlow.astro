@@ -1,0 +1,265 @@
+---
+// Phil's own drawing of Mufreso: ingredients go into storage, and liquid turns them into meals. On a
+// wide screen it reads from left to right, with every part where he drew it. On a phone it reads from
+// top to bottom, and the names of the single parts are left to screen readers.
+import { Image } from 'astro:assets';
+import freezer from '../assets/kitchen/freezer-faded.webp';
+import lentils from '../assets/kitchen/jar-lentils.webp';
+import jarMuesli from '../assets/kitchen/jar-muesli.webp';
+import seeds from '../assets/kitchen/jar-seeds.webp';
+import shiitake from '../assets/kitchen/jar-shiitake.webp';
+import muesli from '../assets/kitchen/muesli.webp';
+import onePot from '../assets/kitchen/one-pot.webp';
+import dry from '../assets/kitchen/plate-dry.webp';
+import fruit from '../assets/kitchen/plate-fruit.webp';
+import vegetables from '../assets/kitchen/plate-vegetables.webp';
+import smoothie from '../assets/kitchen/smoothie.webp';
+import { flow } from '../copy/mufreso-in-depth';
+
+const { ingredients, storage, meals } = flow;
+
+/** Left, top and width, in the drawing's 1440 by 1060. */
+const at = (x: number, y: number, w: number) => `--x:${x};--y:${y};--w:${w}`;
+const arrows = [
+  [392, 226],
+  [392, 536],
+  [392, 846],
+  [914, 226],
+  [956, 536],
+  [956, 846],
+];
+---
+
+<div class="flow" data-wide>
+  <div class="drawing">
+    <section>
+      <h3 style={at(96, 32, 300)}>{ingredients.title}</h3>
+      <ul class="plates">
+        {
+          [
+            { src: dry, name: ingredients.dry, y: 120 },
+            { src: fruit, name: ingredients.fruit, y: 430 },
+            { src: vegetables, name: ingredients.vegetables, y: 740 },
+          ].map(({ src, name, y }) => (
+            <li>
+              <Image src={src} alt="" widths={[240, 480, 720]} sizes="(max-width: 860px) 150px, 240px" style={at(126, y, 240)} />
+              <span style={at(126, y + 252, 240)}>{name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <svg class="down" viewBox="0 0 28 72" aria-hidden="true"><path d="M14 1V70M2 57L14 70L26 57" /></svg>
+    <section>
+      <h3 style={at(550, 32, 340)}>{storage.title}</h3>
+      <ul class="storage">
+        <li>
+          {
+            [
+              { src: seeds, name: 'seeds', x: 622, y: 118, w: 114 },
+              { src: lentils, name: 'lentils', x: 762, y: 118, w: 123 },
+              { src: jarMuesli, name: 'muesli', x: 556, y: 150, w: 122 },
+              { src: shiitake, name: 'shiitake', x: 692, y: 150, w: 129 },
+            ].map(({ src, name, x, y, w }) => (
+              <Image class={name} src={src} alt="" widths={[130, 260, 390]} sizes="130px" style={at(x, y, w)} />
+            ))
+          }
+          <span style={at(600, 372, 240)}>{storage.jars}</span>
+        </li>
+        <li>
+          <Image class="freezer" src={freezer} alt="" widths={[410, 820]} sizes="(max-width: 860px) 260px, 408px" style={at(532, 458, 408)} />
+          <span style={at(600, 992, 240)}>{storage.freezer}</span>
+        </li>
+      </ul>
+    </section>
+    <svg class="down" viewBox="0 0 28 72" aria-hidden="true"><path d="M14 1V70M2 57L14 70L26 57" /></svg>
+    <section>
+      <h3 style={at(1044, 32, 300)}>{meals.title}</h3>
+      <ul class="meals">
+        {
+          [
+            { src: muesli, name: meals.muesli, x: 1052, y: 162, w: 284, label: 372 },
+            { src: smoothie, name: meals.smoothie, x: 1104, y: 424, w: 184, label: 682 },
+            { src: onePot, name: meals.onePot, x: 1086, y: 788, w: 310, label: 992 },
+          ].map(({ src, name, x, y, w, label }) => (
+            <li style={`--share:${w}`}>
+              <Image src={src} alt="" widths={[w, src.width]} sizes={`(max-width: 860px) 180px, ${w}px`} style={at(x, y, w)} />
+              <span style={at(1074, label, 240)}>{name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    {
+      arrows.map(([x, y]) => (
+        <svg class="right" viewBox="0 0 110 28" aria-hidden="true" style={at(x, y, 110)}>
+          <path d="M1 14H108M95 2L108 14L95 26" />
+        </svg>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .flow {
+    container-type: inline-size;
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    padding-block: 40px 60px;
+  }
+
+  /* One unit of the drawing. It is measured where it is used, against .flow. */
+  .drawing {
+    --u: calc(100cqw / 1440);
+    position: relative;
+    aspect-ratio: 1440 / 1060;
+  }
+
+  .drawing > :global(svg.right),
+  .drawing :global(img),
+  h3,
+  span {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: auto;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(22px, calc(32 * var(--u)), 32px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  span {
+    font-size: clamp(15px, calc(19 * var(--u)), 19px);
+    line-height: 1.47;
+    text-align: center;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  svg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .down {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .flow {
+      width: min(100% - 2 * var(--side), 480px);
+      padding-block: 32px 40px;
+    }
+
+    /* Here one unit is a pixel of the phone it was drawn for, 342 wide without the margins. */
+    .drawing {
+      --u: calc(100cqw / 342);
+      display: grid;
+      justify-items: center;
+      gap: 24px;
+      aspect-ratio: auto;
+    }
+
+    section {
+      width: 100%;
+    }
+
+    .right {
+      display: none;
+    }
+
+    .down {
+      display: block;
+      width: 28px;
+      height: 72px;
+    }
+
+    .drawing :global(img),
+    h3 {
+      position: static;
+      width: 100%;
+    }
+
+    h3 {
+      margin-bottom: 24px;
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    span {
+      left: auto;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .plates,
+    .meals {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .plates li {
+      width: calc(106 * var(--u));
+    }
+
+    .meals {
+      margin-right: calc(-12 * var(--u));
+    }
+    .meals li:nth-child(1) {
+      width: calc(126 * var(--u));
+    }
+    .meals li:nth-child(2) {
+      width: calc(80 * var(--u));
+    }
+    .meals li:nth-child(3) {
+      width: calc(128 * var(--u));
+    }
+
+    /* Two jars, and the freezer up to the edge */
+    .storage {
+      position: relative;
+      height: calc(232 * var(--u));
+    }
+    .storage :global(img) {
+      position: absolute;
+      top: calc(62 * var(--u));
+    }
+    .storage :global(.muesli) {
+      left: 0;
+      width: calc(82 * var(--u));
+    }
+    .storage :global(.lentils) {
+      left: calc(80 * var(--u));
+      width: calc(89 * var(--u));
+    }
+    .storage :global(.freezer) {
+      left: calc(172 * var(--u));
+      top: 0;
+      width: calc(182 * var(--u));
+    }
+    .storage :global(.seeds),
+    .storage :global(.shiitake) {
+      display: none;
+    }
+  }
+</style>

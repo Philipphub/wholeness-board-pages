@@ -1,0 +1,30 @@
+---
+// A week, small: the ideal week as a picture, wherever it stands beside the stones.
+const rows = [
+  { color: 'var(--silence)', days: '1111111', top: 0 },
+  { color: 'var(--strength)', days: '0100001', top: 34 },
+  { color: 'var(--cardio)', days: '0001010', top: 62 },
+  { color: 'var(--mobility)', days: '1010100', top: 90 },
+  { color: 'var(--recovery)', days: '1010111', top: 118 },
+  { color: 'var(--muesli)', days: '1111111', top: 152 },
+  { color: 'var(--smoothie)', days: '1111111', top: 180 },
+  { color: 'var(--meals)', days: '1111111', top: 208 },
+];
+---
+
+<svg class="week" viewBox="0 0 300 232" aria-hidden="true">
+  {
+    rows.map(({ color, days, top }) =>
+      [...days].map((day, i) => (
+        <rect
+          x={i * 43.5}
+          y={top}
+          width="39"
+          height="24"
+          rx="5"
+          style={`fill:${day === '1' ? color : 'rgba(255, 255, 235, 0.04)'}`}
+        />
+      )),
+    )
+  }
+</svg>

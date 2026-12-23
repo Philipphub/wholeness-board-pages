@@ -1,34 +1,44 @@
 ---
 // The frame of every page: the head, the menu at the top and the footer. A page passes its title
-// and description, and which footer link is the page itself. The same title and description are
+// and description. The same title and description are
 // what a shared link shows in Messages, WhatsApp and the like, with the picture in public/og.png.
 import '../styles/site.css';
+import MethodBar from '../components/MethodBar.astro';
+import MethodPanel from '../components/MethodPanel.astro';
 import Olive from '../components/Olive.astro';
 import {
   APP_IS_LIVE,
   APP_STORE_ID,
   DOWNLOAD_HREF,
-  footerLinks,
+  footer,
   menu,
+  method,
   OG_ALT,
+  PROMISE,
   SITE_NAME,
-  type PageKey,
 } from '../site';
 
 interface Props {
   title: string;
   description: string;
   lang?: 'en' | 'de';
-  current?: PageKey;
   /** A page that search engines should leave out, such as the 404. */
   hidden?: boolean;
+  /** A page whose pictures run from edge to edge: the homepage, Method and the ideas. */
+  wide?: boolean;
 }
 
-const { title, description, lang = 'en', current, hidden = false } = Astro.props;
+const { title, description, lang = 'en', hidden = false, wide = false } = Astro.props;
 
 // A shared link's preview needs whole addresses, not paths.
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const picture = new URL('/og.png', Astro.site);
+
+/** Marks the link to this page, and the link to the section it belongs to: Method for its ideas. */
+const here = (href: string) => {
+  if (href === Astro.url.pathname) return 'page';
+  return Astro.url.pathname.startsWith(href) ? 'true' : undefined;
+};
 ---
 
 <!doctype html>
@@ -54,39 +64,63 @@ const picture = new URL('/og.png', Astro.site);
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <div class="site">
-      <header class="site-header">
-        <a class="site-brand" href="/"><Olive id="menu-olive" height={26} /> Wholeness Board</a>
-        <nav class:list={['site-menu', { 'has-cta': APP_IS_LIVE }]} aria-label="Main">
+    <header class="site-header">
+      <a class="site-brand" href="/"><Olive id="menu-olive" height={30} /> Wholeness Board</a>
+      <div class="site-nav">
+        {/* On a phone the links open under this button; on a wide screen they stand in a row. */}
+        <button class="site-toggle" type="button" popovertarget="menu">Menu</button>
+        <nav class="site-menu" id="menu" popover aria-label="Main">
+          <button
+            class:list={['site-link', 'site-method', { current: here(method.href) }]}
+            type="button"
+            popovertarget="method-menu"
+          >
+            {method.label}
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5"></path></svg>
+          </button>
+          <MethodPanel here={here} />
           {
             menu.map((link) => (
               <a
                 class="site-link"
                 href={link.href}
-                aria-current={link.href === Astro.url.pathname ? 'page' : undefined}
+                aria-current={here(link.href)}
               >
                 {link.label}
               </a>
             ))
           }
-          {APP_IS_LIVE && <a class="site-cta" href={DOWNLOAD_HREF}>Download</a>}
         </nav>
-      </header>
+        {APP_IS_LIVE && <a class="site-cta" href={DOWNLOAD_HREF}>Download</a>}
+      </div>
+    </header>
 
+    {here(method.href) && <MethodBar />}
+
+    <div class:list={['site', { wide }]}>
       <slot />
+    </div>
 
-      <footer class="site-footer">
-        <p>Philipp Dam · <a href="mailto:support@wholenessboard.com">support@wholenessboard.com</a></p>
-        <nav aria-label="Footer">
-          {
-            footerLinks.map((link) => (
-              <a href={link.href} aria-current={link.key === current ? 'page' : undefined}>
+    <footer class="site-footer">
+      <div class="site-promise">
+        <p>{SITE_NAME}</p>
+        <p>{PROMISE}</p>
+      </div>
+      {
+        footer.map(({ title, links }) => (
+          <nav aria-label={title}>
+            <p>{title}</p>
+            {links.map((link) => (
+              <a
+                href={link.href}
+                aria-current={here(link.href)}
+              >
                 {link.label}
               </a>
-            ))
-          }
-        </nav>
-      </footer>
-    </div>
+            ))}
+          </nav>
+        ))
+      }
+    </footer>
   </body>
 </html>

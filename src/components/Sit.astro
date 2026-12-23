@@ -1,0 +1,256 @@
+---
+// One minute of Silence. The page goes dark and leaves one dot and, under it, the time that is
+// left, as in the app. No instructions, and nothing else moves, so nothing tells you how to sit.
+// Buttons with data-sit open it.
+import { sit } from '../copy/home';
+---
+
+<dialog class="sit" aria-label={sit.start} tabindex="-1">
+  <div class="dot" aria-hidden="true"></div>
+  <p class="left" role="timer">1:00</p>
+  <button class="leave" type="button">{sit.leave}</button>
+  <div class="after">
+    <h2 class="heading" tabindex="-1">{sit.bold} <span>{sit.light}</span></h2>
+    <p class="text">{sit.text}</p>
+    <div class="actions">
+      <a class="pill" href={sit.next.href}>{sit.next.label}</a>
+      <button class="again" type="button">{sit.again}</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .sit {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    background: #000;
+    color: var(--ink-2);
+  }
+
+  .sit:focus {
+    outline: none;
+  }
+
+  .sit::backdrop {
+    background: transparent;
+  }
+
+  /* The dark comes slowly, and the dot after it. */
+  .sit[open] {
+    animation: arrive 1.4s ease-in-out both;
+  }
+
+  .dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 440px;
+    height: 440px;
+    margin: -220px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, var(--silence) 0 12.5px, transparent 13.5px),
+      radial-gradient(
+        circle closest-side,
+        rgba(139, 185, 253, 0.42),
+        rgba(139, 185, 253, 0.12) 42%,
+        transparent 94%
+      );
+    animation: arrive 2.4s 0.6s ease-in-out both;
+    transition:
+      top 1.6s ease-in-out,
+      scale 1.6s ease-in-out;
+  }
+
+  /* The app's timer: large, thin digits that keep their place while they change */
+  .left {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 150px);
+    translate: -50% 0;
+    color: var(--ink-2);
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 200;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    animation: arrive 2.4s 0.6s ease-in-out both;
+  }
+
+  .leave {
+    position: absolute;
+    left: 50%;
+    bottom: max(40px, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    padding: 12px 24px;
+    color: var(--ink-3);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .after {
+    display: none;
+  }
+
+  .sit[data-over] .dot {
+    top: 23%;
+    scale: 0.55;
+  }
+
+  .sit[data-over] .left,
+  .sit[data-over] .leave {
+    display: none;
+  }
+
+  .sit[data-over] .after {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    min-height: 100%;
+    padding: 39vh var(--gutter) 48px;
+    text-align: center;
+    animation: arrive 1.6s 0.6s ease-in-out both;
+  }
+
+  .after .heading:focus {
+    outline: none;
+  }
+
+  .after .text {
+    max-width: 560px;
+  }
+
+  .after .actions {
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .again {
+    padding: 12px 16px;
+    color: var(--ink);
+    font-size: 17px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .leave,
+    .again {
+      transition: color 150ms ease-out;
+    }
+    .leave:hover {
+      color: var(--ink);
+    }
+    .again:hover {
+      color: var(--olive-bright);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .dot {
+      width: 300px;
+      height: 300px;
+      margin: -150px;
+    }
+    .left {
+      top: calc(50% + 116px);
+      font-size: 56px;
+    }
+    .sit[data-over] .dot {
+      top: 20%;
+      scale: 0.7;
+    }
+    .sit[data-over] .after {
+      gap: 20px;
+      padding-top: 34vh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      transition: none;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const ONE_MINUTE = 60_000;
+  /** The dark and the dot arrive first; the minute starts when they are there. */
+  const ARRIVING = 2_400;
+
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.sit')!;
+  const heading = dialog.querySelector<HTMLElement>('.heading')!;
+  const left = dialog.querySelector<HTMLElement>('.left')!;
+  let timer = 0;
+  let awake: WakeLockSentinel | null = null;
+
+  // A phone turns its screen off before the minute is over, unless it is asked not to.
+  async function stayAwake() {
+    try {
+      awake = await navigator.wakeLock.request('screen');
+      if (!timer) letSleep();
+    } catch {
+      // Not every browser can, and none has to. The minute runs all the same.
+    }
+  }
+
+  function letSleep() {
+    awake?.release();
+    awake = null;
+  }
+
+  function stop() {
+    clearTimeout(timer);
+    timer = 0;
+    letSleep();
+  }
+
+  function begin() {
+    stop();
+    delete dialog.dataset.over;
+    if (!dialog.open) dialog.showModal();
+    // Or the browser picks "Leave", and Safari draws a frame around it.
+    dialog.focus();
+    count(performance.now() + ARRIVING + ONE_MINUTE);
+    stayAwake();
+  }
+
+  /** Shows the seconds left and waits for the next one. It looks at the clock every time, so the
+      minute stays a minute when the browser is slow or the page was in the background. */
+  function count(end: number) {
+    const rest = end - performance.now();
+    if (rest <= 0) {
+      stop();
+      dialog.dataset.over = '';
+      heading.focus({ preventScroll: true });
+      return;
+    }
+    const seconds = Math.min(60, Math.ceil(rest / 1000));
+    left.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    timer = window.setTimeout(() => count(end), rest - (seconds - 1) * 1000);
+  }
+
+  for (const button of document.querySelectorAll('[data-sit]')) {
+    button.addEventListener('click', begin);
+  }
+  dialog.querySelector('.again')!.addEventListener('click', begin);
+  dialog.querySelector('.leave')!.addEventListener('click', () => dialog.close());
+  dialog.querySelector('a')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    stop();
+    delete dialog.dataset.over;
+  });
+</script>

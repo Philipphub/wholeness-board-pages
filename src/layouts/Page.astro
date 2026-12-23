@@ -2,19 +2,17 @@
 // A reading page (privacy, terms, support, legal notice): the site's frame around one narrow
 // column of text. The page holds only its own text.
 import Site from './Site.astro';
-import type { PageKey } from '../site';
 
 interface Props {
   title: string;
   description: string;
   lang?: 'en' | 'de';
-  current?: PageKey;
 }
 
-const { title, description, lang, current } = Astro.props;
+const { title, description, lang } = Astro.props;
 ---
 
-<Site title={title} description={description} lang={lang} current={current}>
+<Site title={title} description={description} lang={lang}>
   <main class="prose">
     <slot />
   </main>

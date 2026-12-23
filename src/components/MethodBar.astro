@@ -1,0 +1,229 @@
+---
+// Under the menu on every page of the Method: from one idea to the next, and between an idea's
+// short page and the same idea in depth. It moves away while you read and comes back when you
+// scroll up. Without JavaScript it stands at the top.
+import { Image } from 'astro:assets';
+import { idealWeek, ideas, inDepth } from '../copy/ideas';
+import { method } from '../site';
+import WeekMark from './WeekMark.astro';
+
+const path = Astro.url.pathname;
+/** The page itself is "page"; the short page of an idea read in depth is "true". */
+const here = (href: string) =>
+  path === href ? 'page' : href !== method.href && path.startsWith(href) ? 'true' : undefined;
+
+const idea = ideas.find(({ href }) => path.startsWith(href));
+const depths = idea && [
+  { label: 'In short', href: idea.href },
+  { label: 'In depth', href: inDepth(idea) },
+];
+---
+
+<div class="bar">
+  <div class="inside">
+    <nav aria-label={method.label}>
+      <a href={method.href} aria-current={here(method.href)}>Overview</a>
+      {
+        ideas.map(({ href, name, stone }) => (
+          <a href={href} aria-current={here(href)}>
+            <Image src={stone} alt="" height={22} densities={[1, 2, 3]} loading="eager" />
+            {name}
+          </a>
+        ))
+      }
+      <a href={idealWeek.href} aria-current={here(idealWeek.href)}>
+        <WeekMark />
+        {idealWeek.name}
+      </a>
+    </nav>
+    {
+      depths && (
+        <nav class="depths" aria-label={idea.name}>
+          {depths.map(({ label, href }) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+</div>
+{
+  depths && (
+    <nav class="depths below" aria-label={idea.name}>
+      {depths.map(({ label, href }) => (
+        <a href={href} aria-current={path === href ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .bar {
+    position: relative;
+    z-index: 2;
+    border-block: 1px solid var(--line);
+    background: rgba(10, 11, 9, 0.86);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .bar[data-follows] {
+    position: sticky;
+    top: 0;
+    transition: translate 260ms ease-out;
+  }
+
+  .bar[data-away]:not(:focus-within) {
+    translate: 0 -101%;
+  }
+
+  .inside {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(100% - 2 * var(--side), 1248px);
+    height: 58px;
+    margin: 0 auto;
+  }
+
+  .inside > nav:first-child {
+    display: flex;
+    align-self: stretch;
+    gap: 30px;
+  }
+
+  .inside > nav:first-child a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .inside img {
+    width: auto;
+    height: 22px;
+  }
+
+  .inside :global(.week) {
+    width: 25px;
+    height: 20px;
+  }
+
+  .inside > nav:first-child a[aria-current] {
+    color: var(--ink);
+    font-weight: var(--semibold);
+  }
+
+  /* Where you are */
+  .inside > nav:first-child a[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--olive);
+  }
+
+  .depths {
+    display: flex;
+    flex: none;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+
+  .depths.below {
+    display: none;
+  }
+
+  .depths a {
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+
+  .depths a[aria-current] {
+    background: rgba(255, 255, 235, 0.16);
+    color: var(--ink);
+    font-weight: var(--semibold);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a {
+      transition: color 150ms ease-out;
+    }
+    a:hover {
+      color: var(--ink);
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .inside img,
+    .inside :global(.week) {
+      display: none;
+    }
+    .inside > nav:first-child {
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    /* The names run on past the edge, to swipe. */
+    .inside {
+      width: auto;
+      height: 52px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .inside > nav:first-child {
+      padding: 0 var(--gutter);
+    }
+    .inside .depths {
+      display: none;
+    }
+    .depths.below {
+      display: flex;
+      width: fit-content;
+      margin: 20px auto 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar[data-follows] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.bar')!;
+  const start = bar.offsetTop;
+  bar.dataset.follows = '';
+
+  // Down is reading, up is looking for the way. A few pixels either way are neither.
+  let last = scrollY;
+  addEventListener(
+    'scroll',
+    () => {
+      const now = scrollY;
+      if (Math.abs(now - last) < 8) return;
+      bar.toggleAttribute('data-away', now > last && now > start + bar.offsetHeight);
+      last = now;
+    },
+    { passive: true },
+  );
+
+  // On a phone, the name of this page is in view from the start.
+  const inside = bar.querySelector<HTMLElement>('.inside')!;
+  const current = bar.querySelector<HTMLElement>('nav a[aria-current]');
+  if (current) inside.scrollLeft = current.offsetLeft - (inside.clientWidth - current.offsetWidth) / 2;
+</script>

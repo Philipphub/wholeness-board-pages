@@ -20,8 +20,49 @@ beside this one as `260920-wholenessboard`.
 - `src/site.ts` holds the menu, the footer links and `APP_IS_LIVE`. It is `false` until the app is
   on the App Store; `true` swaps every "Coming soon" for the App Store badge and its QR code, adds the Download
   button to the menu and turns on Safari's "Open in App Store" bar. Release day is that one line
-- `src/pages/index.astro` is the homepage. Its words and screenshots are in `src/copy/home.ts`
-- `src/pages/how-it-works.astro` is the How it works page, with its words in `src/copy/how.ts`.
+- "Method" in the menu opens `src/components/MethodPanel.astro`, the ideas with their stones; on a
+  phone they stand in the open menu. Every page under `/method/` also has
+  `src/components/MethodBar.astro` at the top: from idea to idea, and "In short" or "In depth" for
+  the same one. It hides on the way down and comes back on the way up, so what sticks or is jumped
+  to on those pages leaves room for it
+- `src/pages/index.astro` is the homepage: the whole, the pieces, the three ideas and the week that
+  bring it together, the app, and Silence again. Its words and screenshots are in
+  `src/copy/home.ts`, its larger pictures in `src/components/home/`
+- `src/pages/method/index.astro` is the Method page, with its words in `src/copy/method.ts`. The
+  names of the ideas and the lines about them are in `src/copy/ideas.ts`, shared with the homepage
+  and the footer. Both pages take their look from `src/styles/story.css`
+- The four pages under Method (`silence-practice`, `silence-athlete`, `mufreso`, `ideal-week` in
+  `src/pages/method/`) share one frame, `src/layouts/IdeaPage.astro`; each adds only its own large
+  picture. Their words are in the file of the same name in `src/copy/`
+- A page in depth goes further than an idea's own page, which ends with it (`deep` in its copy,
+  `src/components/Further.astro`): a photo from Phil's home in `src/assets/home/`, with the title of
+  the page in depth on it. The stones stand for the ideas, the photos for his life. Each title says
+  what most people do, then what he does instead.
+  `src/layouts/DeepPage.astro` is the frame, `src/components/Chapter.astro` a chapter, and
+  `src/lines-loud.ts` the lines at their wildest. There are three, `in-depth.astro` in
+  `src/pages/method/silence-athlete/`, `silence-practice/` and `mufreso/`, and each leads to the next.
+  Phil speaks there himself, and their words come from `silence-athlete-in-depth.md`,
+  `radiance-of-silence-in-depth.md` and `mufreso-in-depth.md` in `docs/method/`. The photos of his
+  room may be public (he agreed)
+- `src/assets/kitchen/` holds the pictures of Mufreso in depth: Phil's own photos of his food and his
+  kitchen, which may be public (he agreed), and three generated plates of ingredients.
+  `src/components/MufresoFlow.astro` is his own drawing of the method
+- `src/components/Light.astro` is a picture made of light, or a photo that fades into the dark, one
+  for a wide screen and one for a phone. The pictures of light are in `src/assets/light/`. They come up out of the dark
+  once, when they come into view (`src/scripts/light.ts`)
+- What the pictures stand for: the sphere is wholeness, already in everyone. The three stones are
+  what you practice: Silence practice (blue), the Silence Athlete (amber), Mufreso (green). The
+  lines are the life we live in: torn on the surface, still underneath, and flowing around the
+  whole. The ideal week is always drawn as a week, never as lines
+- `src/lines.ts` works out the lines, `src/components/Field.astro` draws them at build time, and
+  `src/scripts/field.ts` moves them with the scroll. Without JavaScript, or for someone who asks
+  their device for less motion, they stand finished. Nothing on the site spins
+- `src/components/Sit.astro` is the one-minute sit, once per page; any `data-sit` button opens it.
+  Its countdown looks like the app's own timer
+- The section about Phil is a small photo beside his words, `maker` in `src/copy/home.ts`. No links
+  to his videos there (his decision)
+- `src/pages/how-it-works.astro` is the How it works page: one week with the app. On a wide screen
+  one phone stays while the words pass, and its screen changes with them. Words in `src/copy/how.ts`.
   They say how the app works and follow the App Store listing; why belongs on the Method pages
 - `src/pages/pricing.astro` is the Pricing page, with its words in `src/copy/pricing.ts`. They
   follow the Terms of Use and the app's Pro screen, and the prices are the ones in App Store
@@ -29,16 +70,18 @@ beside this one as `260920-wholenessboard`.
 - `src/pages/faq.astro` is the FAQ, linked from the footer, with its questions in
   `src/copy/faq.ts`. Each answer says what the app does today and follows the Support page, the
   Privacy Policy and the Terms; when one of those changes, check the answer that quotes it
-- `src/components/Panel.astro` is a dark panel with words beside a phone, as on How it works
-- `src/components/Close.astro` is the end these pages share: the olive, one line, the App Store
+- `src/components/Panel.astro` is a dark panel with words beside a phone, as on Pricing
+- `src/components/End.astro` closes the homepage and the pages in depth: the sphere, one line, the sit
+- `src/components/Close.astro` closes How it works, Pricing and the others: the olive, one line, the App Store
 - A shared link's preview (title, description, picture) comes from `Site.astro` on every page. The
   picture is `public/og.png`, drawn once by `node scripts/og.mjs` and committed; run it again when
-  the homepage's headline or the Today screenshot changes
+  the homepage's headline or its first picture changes
 - `src/components/QrCode.astro` draws a QR code at build time with `qrcode-generator`, the one
   package beside Astro. `StoreLink` shows it under the badge, on a computer only
 - `src/pages/404.astro` is what a wrong address shows
-- `src/components/Screen.astro` draws a screenshot in a phone, `Slice.astro` a close look at part
-  of one. The screenshots are in `src/assets/screens/`, and Astro shrinks them at build time
+- `src/components/Screen.astro` draws a screenshot in a phone. The screenshots are in
+  `src/assets/screens/`, the stones and the sphere in `src/assets/art/`, and Astro shrinks them at
+  build time
 
 ## How it is published
 
@@ -65,7 +108,10 @@ there too.
   support links
 - The look is the app's: dark only, the Olive palette in `src/styles/site.css`, system fonts
 - **App screenshots show example data only.** Take them on the example-data account of the iPhone
-  18 Pro Max simulator, with the status bar at 9:41. Never a screenshot of a real account
+  18 Pro Max simulator, with the status bar at 9:41. Never a screenshot of a real account. For
+  prices in euros, set the simulator's `AppleLocale` to `en_US@currency=EUR` and restart it. In
+  the Silence tab the room is filled with 108 example people, and the page says that they are
+  examples
 
 ## Issues and pull requests
 

@@ -1,16 +1,28 @@
 // Draws public/og.png, the picture a link to the site shows in Messages, WhatsApp and the like:
-// the olive, the homepage's headline and Today in a phone. It is drawn once and committed, not at
-// build time, because the letters come from this Mac's fonts. Run it again when the headline or
-// the screenshot changes:  node scripts/og.mjs
+// the olive, the homepage's headline, and the whole with the still lines flowing around it. It is
+// drawn once and committed, not at build time, because the letters come from this Mac's fonts. Run
+// it again when the headline or the homepage's first picture changes:  node scripts/og.mjs
 import sharp from 'sharp';
+import { flowLines } from '../src/lines.ts';
 
 const W = 1200;
 const H = 630;
 
-// The phone: a black body that runs off the lower edge, the screenshot inside it.
-const PHONE = { x: 792, y: 84, w: 320, pad: 9, radius: 53 };
-const SHOT = { w: PHONE.w - PHONE.pad * 2, radius: 44 };
-const shotHeight = H - PHONE.y - PHONE.pad;
+// The sphere, and the lines around it as on the homepage's first screen.
+const SPHERE = { x: 890, y: 315, size: 400 };
+const LINES = flowLines({
+  kind: 'flow',
+  width: W,
+  height: H,
+  x: SPHERE.x,
+  y: SPHERE.y,
+  radius: 214,
+  above: 20,
+  below: 20,
+  gap: 17,
+  step: 12,
+  fade: [0.36, 0.05],
+});
 
 const FONT = "'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
@@ -32,10 +44,15 @@ const OLIVE = `
 const card = `
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <radialGradient id="glow" cx="0.78" cy="0.62" r="0.55">
-      <stop offset="0" stop-color="#B7C44F" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#B7C44F" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="fade">
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.68" stop-color="#fff"/>
+      <stop offset="0.9" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.2"/>
+    </linearGradient>
+    <mask id="behind-words" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
+      <rect width="${W}" height="${H}" fill="url(#fade)"/>
+    </mask>
     <linearGradient id="leaves" gradientUnits="userSpaceOnUse" x1="0" y1="168.6" x2="0" y2="411">
       <stop offset="0" stop-color="#9DAD3E"/><stop offset="1" stop-color="#6F7A2C"/>
     </linearGradient>
@@ -46,31 +63,28 @@ const card = `
       <stop offset="0" stop-color="#161D05"/><stop offset="1" stop-color="#3A4614"/>
     </linearGradient>
   </defs>
-  <rect width="${W}" height="${H}" fill="#121410"/>
-  <rect width="${W}" height="${H}" fill="url(#glow)"/>
+  <rect width="${W}" height="${H}" fill="#0a0b09"/>
+  <g mask="url(#behind-words)" fill="none" stroke="#f7f7f2" stroke-width="1.2">
+    ${LINES.map(({ d, opacity }) => `<path d="${d}" opacity="${opacity.toFixed(3)}"/>`).join('')}
+  </g>
   ${OLIVE}
   <text x="150" y="128" font-family="${FONT}" font-size="30" font-weight="600" fill="#f7f7f2" letter-spacing="-0.3">Wholeness Board</text>
   <text x="84" y="322" font-family="${FONT}" font-size="104" font-weight="700" fill="#f7f7f2" letter-spacing="-3.6">Stay whole</text>
   <text x="84" y="428" font-family="${FONT}" font-size="104" font-weight="300" fill="#f7f7f2" letter-spacing="-3.6">for a lifetime.</text>
   <text x="88" y="512" font-family="${FONT}" font-size="32" font-weight="400" fill="#f0f0e4" fill-opacity="0.66">A weekly planner for iPhone.</text>
-  <rect x="${PHONE.x}" y="${PHONE.y}" width="${PHONE.w}" height="${H}" rx="${PHONE.radius}" fill="#000" stroke="#ffffeb" stroke-opacity="0.16"/>
 </svg>`;
 
-// The screenshot with the screen's round upper corners.
-const mask = `
-<svg xmlns="http://www.w3.org/2000/svg" width="${SHOT.w}" height="${shotHeight}">
-  <rect width="${SHOT.w}" height="${shotHeight + SHOT.radius}" rx="${SHOT.radius}" fill="#fff"/>
-</svg>`;
-
-const shot = await sharp('src/assets/screens/today.jpg')
-  .resize({ width: SHOT.w })
-  .extract({ left: 0, top: 0, width: SHOT.w, height: shotHeight })
-  .composite([{ input: Buffer.from(mask), blend: 'dest-in' }])
-  .png()
-  .toBuffer();
+const sphere = await sharp('src/assets/art/sphere.webp').resize({ width: SPHERE.size }).toBuffer();
+const { height } = await sharp(sphere).metadata();
 
 await sharp(Buffer.from(card))
-  .composite([{ input: shot, left: PHONE.x + PHONE.pad, top: PHONE.y + PHONE.pad }])
+  .composite([
+    {
+      input: sphere,
+      left: Math.round(SPHERE.x - SPHERE.size / 2),
+      top: Math.round(SPHERE.y - height / 2),
+    },
+  ])
   .png({ compressionLevel: 9 })
   .toFile('public/og.png');
 

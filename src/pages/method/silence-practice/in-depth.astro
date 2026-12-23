@@ -1,0 +1,473 @@
+---
+// Silence practice in depth. The pictures, chapter by chapter: the doubt that grows, the sunrise, two
+// forces that meet, the light that falls on whatever the mind does, clouds and no clouds, the needle
+// that finds north, where Phil sits, and the open door.
+import { Image } from 'astro:assets';
+import silence from '../../../assets/art/silence.webp';
+import clearLight from '../../../assets/light/clear.jpg';
+import cloudy from '../../../assets/light/clouds.jpg';
+import compass from '../../../assets/light/compass.jpg';
+import compassPhone from '../../../assets/light/compass-phone.jpg';
+import door from '../../../assets/light/door.jpg';
+import doorPhone from '../../../assets/light/door-phone.jpg';
+import meet from '../../../assets/light/meet.jpg';
+import meetPhone from '../../../assets/light/meet-phone.jpg';
+import shine from '../../../assets/light/shine.jpg';
+import shinePhone from '../../../assets/light/shine-phone.jpg';
+import sunrise from '../../../assets/light/sunrise.jpg';
+import sunrisePhone from '../../../assets/light/sunrise-phone.jpg';
+import roomSit from '../../../assets/room-sit.jpg';
+import Chapter from '../../../components/Chapter.astro';
+import Light from '../../../components/Light.astro';
+import Safety from '../../../components/Safety.astro';
+import { photos } from '../../../copy/silence-athlete-in-depth';
+import { safety } from '../../../copy/silence-practice';
+import * as copy from '../../../copy/silence-practice-in-depth';
+import DeepPage from '../../../layouts/DeepPage.astro';
+
+const { force, forces, letBe, north } = copy;
+const round = {
+  widths: [600, 900, 1200],
+  sizes: '(max-width: 480px) 100vw, (max-width: 860px) 480px, 42vw',
+  format: 'avif',
+  quality: 74,
+} as const;
+---
+
+<DeepPage page={copy.page} chapters={copy.chapters}>
+  <Chapter chapter={copy.marketplace}>
+    <div class="doubt column" data-wide>
+      {copy.doubt.map((line) => <p>{line}</p>)}
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.radiance}>
+    <Light class="sunrise" wide={sunrise} phone={sunrisePhone} alt={copy.sunrise.alt}>
+      <h3>{copy.sunrise.bold} <span>{copy.sunrise.light}</span></h3>
+    </Light>
+  </Chapter>
+
+  <Chapter chapter={copy.intersection}>
+    <Light class="meet" wide={meet} phone={meetPhone} alt={forces.alt}>
+      <p class="names column">{forces.names.map((name) => <span>{name} </span>)}</p>
+    </Light>
+  </Chapter>
+
+  <Chapter chapter={copy.freedom}>
+    <Light class="freedom" wide={shine} phone={shinePhone} alt="">
+      <Image class="stone" src={silence} alt="" widths={[232, 360]} sizes="(max-width: 860px) 116px, 180px" />
+      <div class="letting">
+        {copy.letting.map(({ light, bold }) => <p>{light} <b>{bold}</b></p>)}
+      </div>
+    </Light>
+  </Chapter>
+
+  <Chapter chapter={copy.clouds}>
+    <div class="halves column" data-wide>
+      <div>
+        <div class="cloudy"><Image src={cloudy} alt={force.alt} {...round} /></div>
+        <h3>{force.bold} <span>{force.light}</span></h3>
+      </div>
+      {/* The clouds are here too, until the picture comes into view. Then they give way. */}
+      <div data-light>
+        <div class="clearing">
+          <Image src={clearLight} alt={letBe.alt} {...round} />
+          <Image class="clouds" src={cloudy} alt="" {...round} />
+        </div>
+        <h3>{letBe.bold} <span>{letBe.light}</span></h3>
+      </div>
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.compass}>
+    <Light class="compass" wide={compass} phone={compassPhone} alt={north.alt}>
+      <h3>{north.bold} <span>{north.light}</span></h3>
+    </Light>
+  </Chapter>
+
+  <Chapter chapter={copy.vessel}>
+    <div class="vessel" data-wide>
+      <Image src={roomSit} alt={photos[0].alt} widths={[860, 1255]} sizes="(max-width: 860px) 100vw, 860px" />
+      <ul>
+        {copy.facts.map(({ big, line }) => <li><b>{big}</b> {line}</li>)}
+      </ul>
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.yours}>
+    <Light class="door" wide={door} phone={doorPhone} alt={copy.door.alt}>
+      <h3>{copy.door.bold} <span>{copy.door.light}</span></h3>
+    </Light>
+  </Chapter>
+
+  <Safety {...safety} />
+</DeepPage>
+
+<style>
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(36px, 4.72vw, 68px);
+    line-height: 1.09;
+    font-weight: 700;
+    letter-spacing: -0.038em;
+    text-align: center;
+  }
+
+  h3 span {
+    display: block;
+    font-weight: var(--light);
+  }
+
+  /* 1 The doubt grows, and gets louder */
+  .doubt {
+    display: grid;
+    gap: clamp(20px, 2.08vw, 30px);
+    padding: 80px 0 152px;
+  }
+
+  .doubt p {
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .doubt p:nth-child(1) {
+    color: var(--ink-3);
+  }
+
+  .doubt p:nth-child(2) {
+    font-size: 2.64vw;
+    letter-spacing: -0.02em;
+  }
+
+  .doubt p:nth-child(3) {
+    color: rgba(240, 240, 228, 0.76);
+    font-size: 3.75vw;
+    letter-spacing: -0.03em;
+  }
+
+  .doubt p:nth-child(4) {
+    color: rgba(240, 240, 228, 0.86);
+    font-size: 5.28vw;
+    font-weight: 500;
+    letter-spacing: -0.036em;
+  }
+
+  .doubt p:nth-child(5) {
+    color: var(--ink);
+    font-size: 6.8vw;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  @media (min-width: 1440px) {
+    .doubt p:nth-child(2) {
+      font-size: 38px;
+    }
+    .doubt p:nth-child(3) {
+      font-size: 54px;
+    }
+    .doubt p:nth-child(4) {
+      font-size: 76px;
+    }
+    .doubt p:nth-child(5) {
+      font-size: 98px;
+    }
+  }
+
+  /* 2 The morning sun: the words stand in the sky. */
+  :global(.sunrise) {
+    margin-block: 72px 60px;
+  }
+
+  :global(.sunrise) h3 {
+    position: absolute;
+    inset: 17.4% 0 auto;
+  }
+
+  /* 3 Two forces, each with its name under it */
+  :global(.meet) {
+    margin-block: 60px 100px;
+  }
+
+  .names {
+    display: grid;
+    grid-template-columns: 448fr 420fr 332fr 48fr;
+    margin-top: 24px;
+    color: var(--ink);
+    font-size: clamp(26px, 2.78vw, 40px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .names span:nth-child(2) {
+    font-weight: var(--light);
+  }
+
+  .names span:nth-child(3) {
+    color: var(--silence);
+    text-align: center;
+  }
+
+  /* 4 The light falls on whatever the mind does. */
+  :global(.freedom) {
+    margin-block: 72px 60px;
+  }
+
+  :global(.freedom .stone) {
+    position: absolute;
+    left: 50%;
+    top: 10.2%;
+    width: 12.5%;
+    height: auto;
+    translate: -50% 0;
+  }
+
+  .letting {
+    position: absolute;
+    inset: 41.7% 0 auto;
+    display: grid;
+    gap: min(1.8vw, 26px);
+    color: var(--ink);
+    font-size: clamp(33px, 3.89vw, 56px);
+    line-height: 1.18;
+    font-weight: var(--light);
+    letter-spacing: -0.036em;
+    text-align: center;
+  }
+
+  .letting b {
+    font-weight: 700;
+  }
+
+  /* 5 With clouds, and without */
+  .halves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    padding: 72px 0 116px;
+  }
+
+  .halves h3 {
+    margin-top: 8px;
+    font-size: clamp(30px, 3.33vw, 48px);
+    line-height: 1.17;
+    letter-spacing: -0.034em;
+  }
+
+  .halves :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* As in Light.astro: the page shows wherever the picture is darker. */
+  .cloudy,
+  .clearing {
+    display: grid;
+    mix-blend-mode: lighten;
+  }
+
+  .clearing > :global(*) {
+    grid-area: 1 / 1;
+  }
+
+  .clearing :global(.clouds) {
+    opacity: 0;
+  }
+
+  [data-waiting] .clearing :global(.clouds) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .clearing :global(.clouds) {
+      transition: opacity 3s ease-in-out 0.4s;
+    }
+  }
+
+  /* 6 The needle, with the words where it is held. 8 The door, with the words on the floor. */
+  :global(.compass) {
+    margin-block: 72px 116px;
+  }
+
+  :global(.compass) h3 {
+    position: relative;
+    margin-top: -2.78%;
+  }
+
+  :global(.door) {
+    margin-block: 130px 100px;
+  }
+
+  :global(.door) h3 {
+    position: relative;
+    margin-top: -10%;
+  }
+
+  /* 7 Where he sits */
+  .vessel {
+    display: grid;
+    grid-template-columns: minmax(0, 860fr) minmax(0, 460fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    width: min(100% - 48px, 1392px);
+    margin: 92px auto 132px;
+  }
+
+  .vessel :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 860 / 640;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  ul {
+    display: grid;
+    gap: clamp(24px, 3vw, 44px);
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    line-height: 28px;
+    list-style: none;
+  }
+
+  li b {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: clamp(44px, 4.72vw, 68px);
+    line-height: 1.09;
+    font-weight: var(--light);
+    letter-spacing: -0.04em;
+  }
+
+  @media (max-width: 860px) {
+    h3 {
+      font-size: 34px;
+      line-height: 39px;
+      letter-spacing: -0.036em;
+    }
+
+    .doubt {
+      gap: 16px;
+      padding: 48px 0 56px;
+    }
+    .doubt p {
+      line-height: 1.2;
+      white-space: normal;
+    }
+    .doubt p:nth-child(1) {
+      font-size: 18px;
+    }
+    .doubt p:nth-child(2) {
+      font-size: 23px;
+    }
+    .doubt p:nth-child(3) {
+      font-size: 29px;
+    }
+    .doubt p:nth-child(4) {
+      font-size: 38px;
+    }
+    .doubt p:nth-child(5) {
+      font-size: 56px;
+      line-height: 58px;
+    }
+
+    :global(.sunrise) {
+      margin-block: 40px 32px;
+    }
+    :global(.sunrise) h3 {
+      top: 14.6%;
+    }
+
+    /* One above, one below, as they meet in the picture */
+    :global(.meet) {
+      display: grid;
+      gap: 8px;
+      margin-block: 40px;
+      text-align: center;
+    }
+    .names {
+      display: contents;
+      font-size: 26px;
+    }
+    .names span:nth-child(1) {
+      order: -1;
+    }
+    .names span:nth-child(2) {
+      display: none;
+    }
+
+    :global(.freedom) {
+      margin-block: 40px 32px;
+    }
+    :global(.freedom .stone) {
+      top: 8.1%;
+      width: 29.7%;
+    }
+    .letting {
+      top: 33%;
+      gap: 28px;
+      font-size: clamp(26px, 7.95vw, 31px);
+      line-height: 1.19;
+      letter-spacing: -0.034em;
+    }
+    .letting b {
+      display: block;
+    }
+
+    .halves {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      width: min(100%, 480px);
+      padding: 40px 0 48px;
+    }
+    .halves h3 {
+      margin-top: 0;
+      font-size: 30px;
+      line-height: 35px;
+    }
+
+    :global(.compass) {
+      margin-block: 40px 56px;
+    }
+    /* Each half on one line, clear of the edges */
+    :global(.compass) h3 {
+      margin-top: -4.1%;
+      font-size: min(34px, 7.9vw);
+    }
+    :global(.door) {
+      margin-block: 40px 48px;
+    }
+    /* Four short lines on a phone */
+    :global(.door) h3 {
+      max-width: 10em;
+      margin: -23% auto 0;
+      text-wrap: balance;
+    }
+
+    .vessel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      width: calc(100% - 24px);
+      margin-block: 40px 48px;
+    }
+    .vessel :global(img) {
+      aspect-ratio: 366 / 340;
+      border-radius: 16px;
+    }
+    ul {
+      gap: 24px;
+      padding-inline: 12px;
+      font-size: 16px;
+      line-height: 22px;
+    }
+    li b {
+      margin-bottom: 4px;
+      line-height: 50px;
+    }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+// A chapter of a page in depth: its heading, the paragraphs before its picture, the picture (the
+// slot), and the paragraphs after it. The slot "under" sits below those, as wide as the text.
+import type { Chapter } from '../copy/ideas';
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { id, title, before, after } = Astro.props.chapter;
+---
+
+<section class="chapter" id={id}>
+  <div class="column">
+    <div class="text">
+      <h2>{title}</h2>
+      {before.map((line) => <p set:html={line} />)}
+    </div>
+  </div>
+  <slot />
+  {
+    after && (
+      <div class="column">
+        <div class="text">
+          {after.map((line) => (
+            <p set:html={line} />
+          ))}
+          <slot name="under" />
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .chapter {
+    margin-top: 96px;
+    scroll-margin-top: 92px;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin-top: 24px;
+  }
+
+  p:first-child {
+    margin-top: 0;
+  }
+
+  p :global(b) {
+    color: var(--ink);
+    font-weight: var(--semibold);
+  }
+
+  p :global(a) {
+    color: var(--olive-bright);
+  }
+
+  @media (max-width: 860px) {
+    .chapter {
+      margin-top: 76px;
+      scroll-margin-top: 72px;
+    }
+    h2 {
+      font-size: 32px;
+      line-height: 37px;
+      letter-spacing: -0.034em;
+    }
+    p {
+      margin-top: 20px;
+    }
+  }
+</style>

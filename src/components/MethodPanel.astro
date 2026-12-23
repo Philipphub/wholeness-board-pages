@@ -1,0 +1,218 @@
+---
+// What opens under "Method" in the menu: the three ideas and the ideal week, each with its picture.
+// On a phone the same links stand inside the open menu.
+import { Image } from 'astro:assets';
+import { idealWeek, ideas } from '../copy/ideas';
+import { method } from '../site';
+import WeekMark from './WeekMark.astro';
+
+interface Props {
+  /** Which of its links leads to this page, or to the page this one belongs to. */
+  here: (href: string) => 'page' | 'true' | undefined;
+}
+
+const { here } = Astro.props;
+---
+
+<div class="panel" id="method-menu" popover>
+  <a class="all" href={method.href} aria-current={here(method.href) === 'page' ? 'page' : undefined}>
+    {method.overview}
+  </a>
+  <ul>
+    {
+      [...ideas, idealWeek].map((idea) => (
+        <li>
+          <a href={idea.href} aria-current={here(idea.href)}>
+            <span class="mark">
+              {'stone' in idea ? (
+                <Image src={idea.stone} alt="" widths={[96, 192, 288]} sizes="96px" />
+              ) : (
+                <WeekMark />
+              )}
+            </span>
+            <span>
+              <b>{idea.name}</b>
+              <span class="line">{idea.short}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .panel {
+    inset: calc(var(--header) - 8px) max((100vw - 1248px) / 2, var(--side)) auto auto;
+    position: absolute;
+    width: min(960px, 100vw - 2 * var(--side));
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--line-2);
+    border-radius: 28px;
+    background: var(--panel-2);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    color: var(--ink-2);
+  }
+
+  .panel::backdrop {
+    background: rgba(10, 11, 9, 0.5);
+  }
+
+  .panel:popover-open {
+    animation: open 180ms ease-out;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+  }
+
+  li a {
+    height: 100%;
+    padding: 24px 18px 20px;
+    border-radius: 18px;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    height: 96px;
+    margin-bottom: 22px;
+  }
+
+  .mark :global(img) {
+    width: auto;
+    height: 96px;
+  }
+
+  .mark :global(.week) {
+    width: 112px;
+    height: auto;
+  }
+
+  b {
+    display: block;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .line {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 22px;
+    text-wrap: pretty;
+  }
+
+  .all {
+    width: fit-content;
+    margin: 0 0 4px 18px;
+    padding: 10px 0;
+    color: var(--olive-bright);
+    font-size: 16px;
+    font-weight: var(--semibold);
+  }
+
+  li a[aria-current] {
+    background: rgba(255, 255, 235, 0.05);
+  }
+
+  li a:active {
+    background: rgba(255, 255, 235, 0.08);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    li a {
+      transition: background-color 150ms ease-out;
+    }
+    li a:hover {
+      background: rgba(255, 255, 235, 0.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel:popover-open {
+      animation: none;
+    }
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* On a phone: a plain part of the open menu, one row for each */
+  @media (max-width: 720px) {
+    .panel {
+      position: static;
+      display: block;
+      width: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    ul {
+      display: block;
+    }
+    li a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 12px;
+      border-radius: 14px;
+    }
+    .mark {
+      flex: none;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin: 0;
+    }
+    .mark :global(img) {
+      height: 38px;
+    }
+    .mark :global(.week) {
+      width: 40px;
+    }
+    b {
+      font-size: 17px;
+      font-weight: var(--semibold);
+    }
+    .line {
+      display: none;
+    }
+    .all {
+      width: auto;
+      margin: 0;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 400;
+    }
+    .all[aria-current] {
+      color: var(--olive-bright);
+    }
+  }
+</style>

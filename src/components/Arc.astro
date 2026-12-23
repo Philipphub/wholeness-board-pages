@@ -1,0 +1,21 @@
+---
+// A thin line drawn in a box of 100 by 100 and stretched to whatever size the page gives it.
+interface Props {
+  class: string;
+  d: string;
+}
+
+const { class: className, d } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d={d}></path>
+</svg>
+
+<style>
+  path {
+    fill: none;
+    stroke: rgba(247, 247, 242, 0.32);
+    vector-effect: non-scaling-stroke;
+  }
+</style>

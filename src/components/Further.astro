@@ -1,0 +1,89 @@
+---
+// The end of an idea's page, for those who want to go further: a photo from Phil's own home, and on
+// it the title of the page in depth. The stones stand for the ideas, the photos for his life. The
+// title comes from that page, so the two always say the same.
+import { inDepth, type IdeaCopy } from '../copy/ideas';
+import Light from './Light.astro';
+
+type Props = NonNullable<IdeaCopy['deep']>;
+
+const { page, wide, phone, alt } = Astro.props;
+const { idea, color, title } = page;
+---
+
+<section class="further">
+  <Light wide={wide} phone={phone} alt={alt}>
+    <div class="words column">
+      <p class="label" style={`color:${color}`}>{idea.name}, in depth</p>
+      <h2 class="heading">{title.bold} <span>{title.light}</span></h2>
+      <a class="pill" href={inDepth(idea)}>Read it in 5 minutes</a>
+    </div>
+  </Light>
+</section>
+
+<style>
+  .further {
+    position: relative;
+  }
+
+  .further .words {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .further .heading {
+    max-width: 7.8em;
+    margin: 24px 0 32px;
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.083;
+    letter-spacing: -0.04em;
+  }
+
+  /* The whole picture leads there. */
+  .pill::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .pill:active {
+    transform: none;
+  }
+
+  /* A tablet has room for the wide picture. */
+  @media (min-width: 600px) and (max-width: 860px) {
+    .further :global(.light) {
+      max-width: none;
+    }
+    .further :global(.glow.for-wide) {
+      display: block;
+    }
+    .further :global(.glow.for-phone) {
+      display: none;
+    }
+    .further .heading {
+      margin: 14px 0 22px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .further .words {
+      position: relative;
+      inset: auto;
+      margin-top: -48px;
+    }
+    .further .heading {
+      margin: 14px 0 24px;
+      font-size: clamp(32px, 10.25vw, 48px);
+      line-height: 1.125;
+      letter-spacing: -0.038em;
+    }
+    .pill {
+      width: 100%;
+    }
+  }
+</style>
