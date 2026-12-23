@@ -61,7 +61,8 @@ const here = (href: string) => {
     <meta name="twitter:card" content="summary_large_image" />
     {/* Safari on iPhone shows its own "Open in App Store" bar from this. */}
     {APP_IS_LIVE && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    {/* The olive standing free, as in the menu: a tile would show as a square in the tab. */}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
