@@ -110,11 +110,12 @@ function around(level: number, x: number, radius: number) {
 
 export function flowPoints(f: Flow): { points: Point[]; opacity: number }[] {
   const xs: number[] = [];
-  for (let x = -BEYOND; x <= f.width + BEYOND; ) {
+  for (let x = -BEYOND; x < f.width + BEYOND; ) {
     xs.push(x);
     const near = Math.abs(x - f.x) < f.radius * 1.7;
     x += near ? f.step / 2 : x < -f.step || x >= f.width ? f.step * 4 : f.step;
   }
+  xs.push(f.width + BEYOND);
 
   const side = (sign: 1 | -1, count: number) => {
     const levels = Array.from({ length: count }, (_, i) => f.gap * (i + 0.5));
