@@ -187,9 +187,11 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
 
   /* They begin where the words end. */
   .surface :global(.fast) {
-    --words: max(0px, (100vw - 1440px) / 2);
-    -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--words) + 42%), #000 68%);
-    mask-image: linear-gradient(90deg, transparent calc(var(--words) + 42%), #000 68%);
+    --drawing: min(100vw, 1440px);
+    --from: calc((100vw - var(--drawing)) / 2 + 0.42 * var(--drawing));
+    --to: calc((100vw - var(--drawing)) / 2 + 0.68 * var(--drawing));
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(100% - 4 * var(--edge)), transparent calc(100% - var(--edge)));
+    mask-image: linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(100% - 4 * var(--edge)), transparent calc(100% - var(--edge)));
   }
 
   .pulls {

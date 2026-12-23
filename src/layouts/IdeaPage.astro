@@ -198,12 +198,14 @@ const phone: Flow = {
 
   /* The lines stop before the words begin. */
   .hero :global(.beside-words) {
-    --words: max(0px, (100vw - 1440px) / 2);
+    --drawing: min(100vw, 1440px);
+    --from: calc((100vw - var(--drawing)) / 2 + 0.43 * var(--drawing));
+    --to: calc((100vw - var(--drawing)) / 2 + 0.57 * var(--drawing));
     -webkit-mask-image:
-      linear-gradient(90deg, transparent calc(var(--words) + 43%), #000 57%, #000 90%, transparent),
+      linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(90% - var(--edge)), transparent calc(100% - var(--edge))),
       linear-gradient(transparent, #000 18%, #000 80%, transparent);
     mask-image:
-      linear-gradient(90deg, transparent calc(var(--words) + 43%), #000 57%, #000 90%, transparent),
+      linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(90% - var(--edge)), transparent calc(100% - var(--edge))),
       linear-gradient(transparent, #000 18%, #000 80%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;

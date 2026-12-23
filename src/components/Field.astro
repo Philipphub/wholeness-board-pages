@@ -28,9 +28,10 @@ const run = (from: number, to: number, i: number) => {
   class:list={['field', className]}
   data-field={moves ? JSON.stringify(field) : undefined}
   aria-hidden="true"
+  style={`--drawn: ${field.width}px`}
   {...rest}
 >
-  <svg viewBox={`0 0 ${field.width} ${field.height}`} style={`--drawn: ${field.width}px`}>
+  <svg viewBox={`0 0 ${field.width} ${field.height}`}>
     {
       field.kind === 'flow' &&
         flowLines(field).map(({ d, opacity }) => <path d={d} opacity={opacity.toFixed(3)} />)
@@ -75,17 +76,26 @@ const run = (from: number, to: number, i: number) => {
     /* clip, not hidden: only the sides are cut, and nothing in here ever scrolls */
     overflow-x: clip;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    /* The lines end 700 past the picture (src/lines.ts). In a wider window they fade out there. */
+    --edge: max(0px, 50% - var(--drawn) / 2 - 700px);
+    --sides: linear-gradient(
+      90deg,
+      transparent var(--edge),
+      #000 calc(10% + var(--edge)),
+      #000 calc(90% - var(--edge)),
+      transparent calc(100% - var(--edge))
+    );
+    -webkit-mask-image: var(--sides);
+    mask-image: var(--sides);
   }
 
   /* Lines that reach past the top and the bottom fade out there too. */
   .soft {
     -webkit-mask-image:
-      linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+      var(--sides),
       linear-gradient(transparent, #000 18%, #000 82%, transparent);
     mask-image:
-      linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+      var(--sides),
       linear-gradient(transparent, #000 18%, #000 82%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
