@@ -1,0 +1,190 @@
+/* What the homepage, the Method page and the pages of the ideas share: their type, the button, and the scenes in which
+   the stones and the lines are drawn. Everything sits inside .story, the page's <main>. */
+/* :where() keeps this weaker than anything a page says about its own margins. */
+:where(.story, .sit) :where(h1, h2, h3, p, blockquote) {
+  margin: 0;
+}
+
+.story h1,
+.story .heading,
+.sit .heading {
+  color: var(--ink);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.story h1 span,
+.story .heading span,
+.sit .heading span {
+  display: block;
+  font-weight: var(--light);
+}
+
+.story .heading,
+.sit .heading {
+  font-size: clamp(36px, 4.72vw, 68px);
+  line-height: 1.09;
+  letter-spacing: -0.038em;
+}
+
+.story .text,
+.sit .text {
+  font-size: 20px;
+  line-height: 31px;
+  text-wrap: pretty;
+}
+
+/* A section's name, over its heading */
+.story .label {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: var(--semibold);
+}
+
+.story .more {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--olive-bright);
+  font-weight: var(--semibold);
+}
+
+/* One large sentence, on its own */
+.story .quote p {
+  color: var(--ink);
+  font-size: clamp(30px, 3.9vw, 56px);
+  line-height: 1.18;
+  font-weight: var(--light);
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* For screen readers only */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The column the words stand in */
+.story .column {
+  position: relative;
+  width: min(100% - 2 * var(--side), 1248px);
+  margin-inline: auto;
+}
+
+/* The button: a grey capsule with olive words */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 28px;
+  border: 1px solid rgba(183, 196, 79, 0.45);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--olive-bright);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: var(--semibold);
+  white-space: nowrap;
+}
+
+.pill:active {
+  transform: scale(0.98);
+}
+
+.pill:focus-visible {
+  border-radius: 999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill {
+    transition:
+      border-color 150ms ease-out,
+      background-color 150ms ease-out;
+  }
+  .pill:hover {
+    border-color: var(--olive);
+    background: #2b2e26;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+/* A scene: the lines from edge to edge, the stones on a stage in the middle of them, both drawn to
+   the same size. It is only a picture: words and buttons that share its place stay in reach. */
+.scene {
+  display: grid;
+  pointer-events: none;
+}
+
+.scene > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, max(var(--drawn), 480px));
+  margin: 0 auto;
+}
+
+/* Some pictures are drawn twice, for a wide screen and for a phone. */
+.for-phone {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .for-phone {
+    display: block;
+  }
+  .scene.for-phone {
+    display: grid;
+  }
+  .for-wide,
+  .scene.for-wide {
+    display: none;
+  }
+
+  .story .heading,
+  .sit .heading {
+    font-size: 36px;
+    line-height: 41px;
+  }
+
+  .story .text,
+  .sit .text {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    text-align: center;
+  }
+  .actions > * {
+    justify-content: center;
+  }
+}
+
+/* The page holds still behind the sit, and turns black up to the edges of the phone. */
+:root:has(.sit[open]) {
+  overflow: hidden;
+}
+
+:root:has(.sit[open]),
+:root:has(.sit[open]) body {
+  background: #000;
+}

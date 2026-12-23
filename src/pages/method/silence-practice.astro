@@ -1,0 +1,77 @@
+---
+// Silence practice. Its picture is the dark room with one dot, and the one-minute sit starts there.
+import Dot from '../../components/Dot.astro';
+import Sit from '../../components/Sit.astro';
+import SitButton from '../../components/SitButton.astro';
+import { silencePractice } from '../../copy/ideas';
+import { page, room, safety } from '../../copy/silence-practice';
+import IdeaPage from '../../layouts/IdeaPage.astro';
+---
+
+<IdeaPage page={page} stone={silencePractice.stone}>
+  <section class="safety column" slot="first">
+    <h2>{safety.title}</h2>
+    <p>{safety.text}</p>
+  </section>
+
+  <section class="room">
+    <Dot />
+    <blockquote class="quote column">
+      {room.map((line) => <p>{line}</p>)}
+    </blockquote>
+    <SitButton />
+  </section>
+
+  <Sit slot="after" />
+</IdeaPage>
+
+<style>
+  .safety {
+    display: grid;
+    grid-template-columns: minmax(0, 340fr) minmax(0, 860fr);
+    gap: 48px;
+    margin-bottom: 120px;
+    padding: 28px 0;
+    border-block: 1px solid var(--line-2);
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .safety h2 {
+    color: var(--ink);
+    font-size: inherit;
+    font-weight: var(--semibold);
+  }
+
+  .safety p {
+    max-width: 760px;
+  }
+
+  .room {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 120px;
+    padding: 180px 0 152px;
+    background: linear-gradient(var(--bg), transparent 24%, transparent 80%, var(--bg)), #000;
+  }
+
+  @media (max-width: 860px) {
+    .safety {
+      display: block;
+      margin-bottom: 72px;
+      padding: 20px 0;
+      font-size: 16px;
+      line-height: 25px;
+    }
+    .safety p {
+      margin-top: 4px;
+    }
+    .room {
+      gap: 28px;
+      margin-bottom: 72px;
+      padding: 64px 0 96px;
+    }
+  }
+</style>

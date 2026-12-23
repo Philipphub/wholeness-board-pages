@@ -1,0 +1,278 @@
+---
+// The Silence Athlete as a picture: Silence at the core, five dials around it, the Enabling Layer
+// around everything. The dials start in the middle and turn to their places when they come into view.
+//
+// The page in depth shows it twice, with other settings and only the names of the dials around it.
+import { Image } from 'astro:assets';
+import silence from '../../assets/art/silence.webp';
+import cracked from '../../assets/art/silence-cracked.webp';
+import { athlete } from '../../copy/home';
+
+interface Props {
+  /** Where each dial stands, from 0 to 1, instead of the homepage's settings. */
+  sets?: number[];
+  /** What the picture says, when it has settings of its own. */
+  alt?: string;
+  /** One dial took everything: the stone is cracked and the other names go dark. */
+  broken?: boolean;
+}
+
+const { sets, alt, broken = false } = Astro.props;
+
+// Each dial is an arc of 63 degrees; five of them, 72 degrees apart, the first at the top.
+const R = 244.8;
+const ARC = 63;
+const at = (degrees: number) => {
+  const a = (degrees * Math.PI) / 180;
+  return `${(360 + R * Math.cos(a)).toFixed(1)} ${(360 + R * Math.sin(a)).toFixed(1)}`;
+};
+const dials = athlete.dials.map((dial, i) => {
+  const from = -90 + i * 72 - ARC / 2;
+  const set = sets?.[i] ?? dial.set;
+  return {
+    ...dial,
+    set,
+    from,
+    d: `M${at(from)}A${R} ${R} 0 0 1 ${at(from + ARC)}`,
+    dark: broken && set < 1,
+  };
+});
+---
+
+<div
+  class:list={['dials', { alone: sets }]}
+  data-dials
+  role="img"
+  aria-label={alt ?? `${athlete.core} at the core. Around it five dials: ${dials.map(({ name }) => name).join(', ')}. Around everything, ${athlete.layer}.`}
+>
+  <svg viewBox="0 0 720 720" aria-hidden="true">
+    {!sets && <circle class="layer" cx="360" cy="360" r="349.2" />}
+    <circle class="ring" cx="360" cy="360" r="144"></circle>
+    {
+      dials.map(({ d, color, set, from }) => (
+        <g style={`--color:${color};--set:${set};--from:${from}deg`}>
+          <path class="track" d={d} />
+          <path class="set" d={d} pathLength="100" />
+          <circle class="knob" cx={360 + R} cy="360" r="13" />
+        </g>
+      ))
+    }
+  </svg>
+  <div class="core">
+    <Image
+      src={broken ? cracked : silence}
+      alt=""
+      widths={[176, 352]}
+      sizes="(max-width: 860px) 126px, 176px"
+    />
+    {!sets && <span>{athlete.core}</span>}
+  </div>
+  {
+    dials.map(({ name, color, dark }) => (
+      <span class:list={['name', name.toLowerCase()]} style={`color:${dark ? 'var(--ink-3)' : color}`}>
+        {name}
+      </span>
+    ))
+  }
+  {!sets && <span class="name enabling">{athlete.layer}</span>}
+</div>
+
+<style>
+  .dials {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  circle,
+  path {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .layer {
+    stroke: rgba(247, 247, 242, 0.28);
+    stroke-width: 1.2;
+    stroke-dasharray: 2 9;
+  }
+
+  .ring {
+    stroke: rgba(139, 185, 253, 0.28);
+  }
+
+  .track,
+  .set {
+    stroke: var(--color);
+    stroke-width: 16;
+  }
+
+  .track {
+    opacity: 0.2;
+  }
+
+  .set {
+    stroke-dasharray: calc(var(--set) * 100px) 200px;
+  }
+
+  .knob {
+    fill: var(--bg);
+    stroke: var(--color);
+    stroke-width: 4;
+    transform-origin: 360px 360px;
+    transform: rotate(calc(var(--from) + var(--set) * 63deg));
+  }
+
+  .dials[data-waiting] .set {
+    stroke-dasharray: 50px 200px;
+  }
+
+  .dials[data-waiting] .knob {
+    transform: rotate(calc(var(--from) + 31.5deg));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .set {
+      transition: stroke-dasharray 1.6s ease-in-out;
+    }
+    .knob {
+      transition: transform 1.6s ease-in-out;
+    }
+  }
+
+  .core {
+    position: absolute;
+    left: 50%;
+    top: 35.3%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 24.4%;
+    translate: -50% 0;
+  }
+
+  .core :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .core span {
+    margin-top: 13px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 26px;
+    font-weight: 700;
+  }
+
+  .alone .core {
+    top: 50%;
+    width: 26.4%;
+    translate: -50% -50%;
+  }
+
+  .name {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: var(--semibold);
+    white-space: nowrap;
+  }
+
+  .recovery {
+    --x: 50%;
+    --y: 9.4%;
+  }
+  .nutrition {
+    --x: 90.3%;
+    --y: 37.2%;
+  }
+  .strength {
+    --x: 75.6%;
+    --y: 85%;
+  }
+  .cardio {
+    --x: 24.4%;
+    --y: 85%;
+  }
+  .mobility {
+    --x: 9.7%;
+    --y: 37.2%;
+  }
+
+  .enabling {
+    --x: 50%;
+    --y: 98.5%;
+    padding: 0 24px;
+    background: var(--bg);
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  /* The smaller the ring, the closer its names come: they move up beside the ends of the arcs. */
+  @media (max-width: 1100px) {
+    .name {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .recovery {
+      --y: 9.6%;
+    }
+    .nutrition {
+      --x: 91.2%;
+      --y: 25.6%;
+    }
+    .strength {
+      --x: 82%;
+      --y: 86.7%;
+    }
+    .cardio {
+      --x: 21.6%;
+      --y: 86.7%;
+    }
+    .mobility {
+      --x: 11.7%;
+      --y: 25.6%;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .dials {
+      max-width: 480px;
+    }
+    .core {
+      top: 36.5%;
+      width: 26.3%;
+    }
+    /* The stone alone says it: there is no room for the word inside the ring. */
+    .core span {
+      display: none;
+    }
+    .enabling {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  for (const dials of document.querySelectorAll<HTMLElement>('[data-dials]')) {
+    dials.dataset.waiting = '';
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        delete dials.dataset.waiting;
+        observer.disconnect();
+      },
+      { threshold: 0.6 },
+    ).observe(dials);
+  }
+</script>

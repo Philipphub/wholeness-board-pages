@@ -1,0 +1,21 @@
+---
+// Your dot, as the app's Silence tab shows it.
+---
+
+<div class="dot" aria-hidden="true"></div>
+
+<style>
+  .dot {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, var(--silence) 0 10.5px, transparent 11.5px),
+      radial-gradient(
+        circle closest-side,
+        rgba(139, 185, 253, 0.42),
+        rgba(139, 185, 253, 0.12) 42%,
+        transparent 94%
+      );
+  }
+</style>

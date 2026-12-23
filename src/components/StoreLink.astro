@@ -74,16 +74,13 @@ const { qr = false } = Astro.props;
     }
   }
 
+  /* Plain words: there is nothing to press yet, so it must not look like a button. */
   .soon {
     display: inline-flex;
     align-items: center;
     min-height: 52px;
     margin: 0;
-    padding: 0 22px;
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 600;
+    color: var(--ink-2);
+    font-size: 16px;
   }
 </style>

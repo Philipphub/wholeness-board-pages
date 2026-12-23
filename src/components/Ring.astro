@@ -1,0 +1,69 @@
+---
+// The five pillars as a ring around Silence: they keep it quiet inside.
+import { Image } from 'astro:assets';
+import silence from '../assets/art/silence.webp';
+
+interface Props {
+  /** A blue light inside, for the large picture. */
+  glow?: boolean;
+  sizes: string;
+}
+
+const { glow = false, sizes } = Astro.props;
+
+const colors = ['--recovery', '--nutrition', '--strength', '--cardio', '--mobility'];
+const at = (degrees: number) => {
+  const a = (degrees * Math.PI) / 180;
+  return `${(220 + 212 * Math.cos(a)).toFixed(1)} ${(220 + 212 * Math.sin(a)).toFixed(1)}`;
+};
+const arcs = colors.map((color, i) => {
+  const middle = -90 + i * 72;
+  return { color, d: `M${at(middle - 31)}A212 212 0 0 1 ${at(middle + 31)}` };
+});
+---
+
+<span class:list={['ring', { glow }]}>
+  <svg viewBox="0 0 440 440" aria-hidden="true">
+    {arcs.map(({ color, d }) => <path d={d} style={`stroke:var(${color})`} />)}
+  </svg>
+  <Image src={silence} alt="" widths={[120, 240, 400]} sizes={sizes} />
+</span>
+
+<style>
+  .ring {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+  }
+
+  .glow {
+    border-radius: 50%;
+    background: radial-gradient(
+      circle closest-side,
+      rgba(63, 127, 232, 0.34),
+      rgba(63, 127, 232, 0.05) 72%,
+      transparent 95%
+    );
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke-width: 15;
+    stroke-linecap: round;
+  }
+
+  .ring :global(img) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 45.5%;
+    height: auto;
+    translate: -50% -50%;
+  }
+</style>

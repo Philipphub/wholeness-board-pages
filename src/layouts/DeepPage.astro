@@ -1,0 +1,362 @@
+---
+// An idea in depth, for those who want to go further than its two-minute page: Phil explains it
+// himself, chapter by chapter, with one large picture in each. The page brings the chapters
+// (components/Chapter.astro) and marks every picture that needs the whole width with `data-wide`:
+// the contents beside the text step aside for it.
+import { Image } from 'astro:assets';
+import portrait from '../assets/maker.jpg';
+import End from '../components/End.astro';
+import Field from '../components/Field.astro';
+import Sit from '../components/Sit.astro';
+import type { Chapter, DeepCopy } from '../copy/ideas';
+import type { Flow } from '../lines';
+import '../styles/story.css';
+import Site from './Site.astro';
+
+interface Props {
+  page: DeepCopy;
+  chapters: Chapter[];
+}
+
+const { page, chapters } = Astro.props;
+const { meta, idea, color, title, answer, by, question, opening, intro, end, next } = page;
+
+const wide: Flow = {
+  kind: 'flow',
+  width: 1440,
+  height: 560,
+  x: 720,
+  y: 270,
+  radius: 176,
+  above: 15,
+  below: 16,
+  gap: 18,
+  step: 24,
+  fade: [0.4, 0.04],
+};
+const phone: Flow = {
+  ...wide,
+  width: 390,
+  height: 320,
+  x: 195,
+  y: 160,
+  radius: 100,
+  above: 10,
+  below: 10,
+  gap: 13,
+  step: 12,
+};
+---
+
+<Site title={meta.title} description={meta.description} wide>
+  <main class="story deep">
+    <section class="hero">
+      {
+        [
+          { screen: 'for-wide', flow: wide, sizes: '200px' },
+          { screen: 'for-phone', flow: phone, sizes: '140px' },
+        ].map(({ screen, flow, sizes }) => (
+          <div class:list={['scene', screen]}>
+            <Field class="soft" field={flow} />
+            <div class="stage" style={`--drawn:${flow.width}px;aspect-ratio:${flow.width}/${flow.height}`}>
+              <Image class="stone" src={idea.stone} alt="" widths={[220, 400, 590]} sizes={sizes} loading="eager" />
+            </div>
+          </div>
+        ))
+      }
+      <div class="hero-words column">
+        <p class="label" style={`color:${color}`}><a href={idea.href}>{idea.name}, in depth</a></p>
+        <h1 class:list={{ long: title.light.length > 24 }}>{title.bold} <span>{title.light}</span></h1>
+        {answer && <p class="answer">{answer}</p>}
+        <p class="by">
+          <Image src={portrait} alt="" width={48} height={48} fit="cover" position="top" densities={[1, 2, 3]} />
+          {by}
+        </p>
+      </div>
+    </section>
+
+    <div class="body">
+      <div class="rail column">
+        <nav class="contents" aria-label="On this page">
+          {
+            chapters.map(({ id, short }, i) => (
+              <a href={`#${id}`} aria-current={i === 0 ? 'true' : undefined}>
+                {short}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+      <div class="column">
+        <p class="text opening"><b>{question}</b> {opening}</p>
+        {intro && <p class="text intro">{intro}</p>}
+      </div>
+      <slot />
+    </div>
+
+    <End {...end} />
+
+    <a class="next column" href={next.href ?? next.to.href}>
+      <Image src={next.to.stone} alt="" widths={[220, 440]} sizes="(max-width: 860px) 84px, 200px" />
+      <span>
+        <span class="small">{next.label}</span>
+        <b>{next.to.name}</b>
+      </span>
+    </a>
+  </main>
+  <Sit />
+</Site>
+
+<style>
+  .hero {
+    overflow-x: clip;
+  }
+
+  .hero :global(.stone) {
+    position: absolute;
+    left: 50%;
+    top: 48.2%;
+    width: auto;
+    height: 47.5%;
+    translate: -50% -50%;
+  }
+
+  .hero :global(.for-phone .stone) {
+    top: 50%;
+    height: 45.6%;
+  }
+
+  .hero-words {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -48px;
+    text-align: center;
+  }
+
+  .hero-words .label {
+    padding: 0 20px;
+    background: var(--bg);
+  }
+
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(48px, 5.83vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -0.042em;
+  }
+
+  .answer {
+    margin-top: 28px;
+    color: var(--ink);
+    font-size: clamp(26px, 2.36vw, 34px);
+    line-height: 1.235;
+    font-weight: var(--semibold);
+    letter-spacing: -0.025em;
+  }
+
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+    line-height: 24px;
+  }
+
+  .by :global(img) {
+    border-radius: 50%;
+  }
+
+  .body {
+    position: relative;
+    margin-top: 110px;
+    padding-bottom: 130px;
+    overflow-x: clip;
+  }
+
+  /* The text stands in the middle, and moves aside where the contents need the room. */
+  .deep .body :global(.text) {
+    max-width: 720px;
+    margin-left: max(200px, (100% - 720px) / 2);
+    font-size: 21px;
+    line-height: 34px;
+  }
+
+  .deep .body .opening {
+    color: var(--ink);
+    font-size: 30px;
+    line-height: 44px;
+    font-weight: var(--light);
+    letter-spacing: -0.015em;
+  }
+
+  .opening b {
+    font-weight: var(--semibold);
+  }
+
+  .deep .body .intro {
+    margin-top: 24px;
+  }
+
+  /* The contents: they stand at the top, and with JavaScript they follow the text. */
+  .story .rail {
+    position: absolute;
+    inset: 8px 0 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .contents {
+    width: fit-content;
+    pointer-events: auto;
+  }
+
+  .contents[data-follows] {
+    position: sticky;
+    /* Clear of the bar with the ideas, when it comes back */
+    top: 92px;
+    transition:
+      opacity 200ms ease-out,
+      visibility 200ms;
+  }
+
+  .contents[data-aside] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .contents a {
+    display: block;
+    width: fit-content;
+    padding: 6px 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--ink-3);
+  }
+
+  .contents a[aria-current] {
+    color: var(--ink);
+    font-weight: var(--semibold);
+  }
+
+  .next {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    padding: 84px 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .next :global(img) {
+    width: 200px;
+    height: auto;
+  }
+
+  .next .small {
+    display: block;
+  }
+
+  .next b {
+    display: block;
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: 56px;
+    line-height: 64px;
+    font-weight: 700;
+    letter-spacing: -0.036em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .contents a,
+    .next b {
+      transition: color 150ms ease-out;
+    }
+    .contents a:hover {
+      color: var(--ink);
+    }
+    .next:hover b {
+      color: var(--olive-bright);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero-words {
+      margin-top: 14px;
+    }
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(38px, 12.3vw, 64px);
+      line-height: 1.08;
+    }
+    h1.long {
+      font-size: clamp(34px, 11.2vw, 60px);
+      line-height: 1.09;
+    }
+    .answer {
+      margin-top: 14px;
+      font-size: 24px;
+      line-height: 30px;
+      letter-spacing: -0.02em;
+    }
+    .by {
+      margin-top: 24px;
+      font-size: 16px;
+    }
+    .by :global(img) {
+      width: 40px;
+      height: 40px;
+    }
+    .body {
+      margin-top: 72px;
+      padding-bottom: 72px;
+    }
+    .rail {
+      display: none;
+    }
+    .deep .body :global(.text) {
+      margin-inline: auto;
+      font-size: 19px;
+      line-height: 30px;
+    }
+    .deep .body .opening {
+      font-size: 25px;
+      line-height: 36px;
+    }
+    .deep .body .intro {
+      margin-top: 20px;
+    }
+    .next {
+      gap: 20px;
+      padding: 32px 0;
+    }
+    .next :global(img) {
+      width: 84px;
+    }
+    .next b {
+      margin-top: 4px;
+      font-size: 28px;
+      line-height: 33px;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/contents';
+
+  // The contents follow the text, and step aside while a wide picture passes behind them.
+  const contents = document.querySelector<HTMLElement>('.contents')!;
+  contents.dataset.follows = '';
+
+  const passing = new Set<Element>();
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) passing.add(target);
+        else passing.delete(target);
+      }
+      contents.toggleAttribute('data-aside', passing.size > 0);
+    },
+    { rootMargin: '0px 0px -50% 0px' },
+  );
+  for (const picture of document.querySelectorAll('[data-wide]')) watch.observe(picture);
+</script>

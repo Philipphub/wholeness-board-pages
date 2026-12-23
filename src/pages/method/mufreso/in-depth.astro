@@ -1,0 +1,535 @@
+---
+// Mufreso in depth. The pictures, chapter by chapter: the day that wears you down, the jars, the
+// freezer, soak, blend and boil, his own drawing of the whole system, everything that falls into one
+// pot, the fruit he cuts for the freezer, eighty and twenty, and Phil in his kitchen.
+import { Image } from 'astro:assets';
+import breakfast from '../../../assets/kitchen/breakfast.jpg';
+import breakfastPhone from '../../../assets/kitchen/breakfast-phone.jpg';
+import freezer from '../../../assets/kitchen/freezer.webp';
+import lentils from '../../../assets/kitchen/jar-lentils.webp';
+import muesli from '../../../assets/kitchen/jar-muesli.webp';
+import seeds from '../../../assets/kitchen/jar-seeds.webp';
+import shiitake from '../../../assets/kitchen/jar-shiitake.webp';
+import pot from '../../../assets/kitchen/pot.webp';
+import restock from '../../../assets/kitchen/restock.jpg';
+import restockPhone from '../../../assets/kitchen/restock-phone.jpg';
+import Chapter from '../../../components/Chapter.astro';
+import Light from '../../../components/Light.astro';
+import MufresoFlow from '../../../components/MufresoFlow.astro';
+import Safety from '../../../components/Safety.astro';
+import * as copy from '../../../copy/mufreso-in-depth';
+import DeepPage from '../../../layouts/DeepPage.astro';
+
+const { jars, shares } = copy;
+const shelf = [
+  { src: muesli, alt: jars.alt.muesli },
+  { src: shiitake, alt: jars.alt.shiitake },
+  { src: lentils, alt: jars.alt.lentils },
+  { src: seeds, alt: jars.alt.seeds },
+];
+/** The names fall into the pot in rows that narrow evenly: after which name each row ends. */
+const rows = { wide: [6, 12, 18, 22, 25, 27], phone: [3, 7, 10, 14, 17, 20, 22, 24, 26, 27] };
+---
+
+<DeepPage page={copy.page} chapters={copy.chapters}>
+  <Chapter chapter={copy.problem}>
+    <dl class="day column" data-wide>
+      {
+        copy.day.map(({ time, thought }) => (
+          <div>
+            <dt>{time}</dt>
+            <dd>{thought}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Chapter>
+
+  <Chapter chapter={copy.ingredients}>
+    <div class="jars column" data-wide>
+      <div class="shelf">
+        {
+          shelf.map(({ src, alt }) => (
+            <Image src={src} alt={alt} widths={[310, src.width]} sizes="(max-width: 860px) 230px, 22vw" style={`--share:${src.width}`} />
+          ))
+        }
+      </div>
+      <h3 class="heading">{jars.bold} <span>{jars.light}</span></h3>
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.storage}>
+    <div class="freezer" data-wide>
+      <h3 class="heading column">{copy.freezer.bold} <span>{copy.freezer.light}</span></h3>
+      <Image src={freezer} alt={copy.freezer.alt} widths={[800, 1200, 1640]} sizes="(max-width: 860px) 96vw, 56vw" />
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.liquid}>
+    <ul class="meals" data-wide>
+      {
+        copy.meals.map(({ verb, line, src, alt }) => (
+          <li>
+            <Image src={src} alt={alt} widths={[456, 912]} sizes="(max-width: 860px) 480px, 33vw" />
+            <h3 class="heading">{verb}</h3>
+            <p>{line}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Chapter>
+
+  <Chapter chapter={copy.system}>
+    <MufresoFlow />
+  </Chapter>
+
+  <Chapter chapter={copy.onePot}>
+    <div class="pot" data-wide data-light>
+      <ul role="list">
+        {
+          copy.inThePot.map((name, i) => (
+            <li class:list={{ 'ends-wide': rows.wide.includes(i + 1), 'ends-phone': rows.phone.includes(i + 1) }}>
+              <span style={`--i:${copy.inThePot.length - i}`}>{name}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <Image src={pot} alt={copy.pot.alt} widths={[440, 700, 1100, 1400]} sizes="(max-width: 860px) 74vw, 39vw" />
+      <h3 class="heading">{copy.pot.bold} <span>{copy.pot.light}</span></h3>
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.restocking}>
+    <Light class="photo restock" wide={restock} phone={restockPhone} alt={copy.restock.alt}>
+      <h3 class="heading">{copy.restock.bold} <span>{copy.restock.light}</span></h3>
+    </Light>
+  </Chapter>
+
+  <Chapter chapter={copy.twenty}>
+    <div class="shares" data-wide>
+      <p class="most"><b>{shares.most.share}</b> {shares.most.what}</p>
+      <p class="rest">
+        <b>{shares.rest.share}</b>
+        <span>{shares.rest.what.map((line) => <span>{line} </span>)}</span>
+      </p>
+    </div>
+  </Chapter>
+
+  <Chapter chapter={copy.story}>
+    <Light class="photo breakfast" wide={breakfast} phone={breakfastPhone} alt={copy.breakfast.alt}>
+      <h3 class="heading">{copy.breakfast.bold} <span>{copy.breakfast.light}</span></h3>
+    </Light>
+  </Chapter>
+
+  <Safety {...copy.note} />
+</DeepPage>
+
+<style>
+  .heading {
+    margin: 0;
+    text-align: center;
+  }
+
+  /* 1 The day wears the good intention down. */
+  .day {
+    display: grid;
+    gap: clamp(12px, 1.53vw, 22px);
+    margin-block: 0;
+    padding: 110px 0 132px;
+  }
+
+  .day div {
+    display: grid;
+    grid-template-columns: minmax(64px, 160fr) minmax(0, 1048fr);
+    align-items: baseline;
+    gap: 40px;
+  }
+
+  .day dt {
+    font-size: 21px;
+    line-height: 30px;
+  }
+
+  .day dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(66px, 7.78vw, 112px);
+    line-height: 1.07;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  .day div:nth-child(2) dd {
+    color: #a5a69f;
+    font-weight: 400;
+  }
+
+  .day div:nth-child(3) dd {
+    color: #7f817a;
+    font-weight: 111;
+  }
+
+  /* 2 The jars */
+  .jars {
+    padding: 96px 0 124px;
+  }
+
+  /* All four are equally tall. */
+  .shelf {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.2%;
+    margin-bottom: 64px;
+  }
+
+  .shelf :global(img) {
+    flex: var(--share) 1 0;
+    min-width: 0;
+    height: auto;
+  }
+
+  /* 3 The freezer: its door ends at the edge of the window. */
+  .freezer {
+    display: grid;
+    align-items: center;
+    margin: 96px 0 100px;
+  }
+
+  .freezer > :global(*) {
+    grid-area: 1 / 1;
+  }
+
+  .freezer .heading {
+    z-index: 1;
+    margin-inline: auto;
+    text-align: left;
+    text-wrap: wrap;
+  }
+
+  .freezer .heading span {
+    max-width: none;
+  }
+
+  .freezer :global(img) {
+    justify-self: end;
+    width: min(53vw, 960px);
+    height: auto;
+  }
+
+  /* 4 Soak, blend, boil */
+  .meals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100% - 48px, 1600px);
+    margin: 96px auto 140px;
+    padding: 0;
+    font-size: 21px;
+    line-height: 30px;
+    list-style: none;
+  }
+
+  .meals :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 456 / 620;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .meals .heading {
+    margin: 28px 0 4px;
+    padding-left: 12px;
+    text-align: left;
+  }
+
+  .meals p {
+    margin: 0;
+    padding-left: 12px;
+  }
+
+  /* 6 Everything that goes into one pot. All sizes follow the width, so the rows keep their shape. */
+  .pot {
+    --w: min(100vw, 1440px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 104px auto 132px;
+  }
+
+  .pot ul {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-size: calc(0.028 * var(--w));
+    line-height: 1.45;
+    font-weight: var(--light);
+    letter-spacing: -0.03em;
+    text-align: center;
+    white-space: nowrap;
+    list-style: none;
+    /* The further up, the further away */
+    -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.5), #000 85%);
+    mask-image: linear-gradient(rgb(0 0 0 / 0.5), #000 85%);
+  }
+
+  .pot li {
+    display: inline;
+    font-size: 0;
+  }
+
+  .pot li span {
+    display: inline-block;
+    margin-inline: 0.5em;
+    font-size: calc(0.028 * var(--w));
+  }
+
+  .pot .ends-wide::after {
+    content: '\A';
+    white-space: pre;
+  }
+
+  /* They drop in, the ones closest to the pot first. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pot li span {
+      transition:
+        opacity 0.7s ease-out calc(var(--i) * 45ms),
+        translate 0.7s ease-out calc(var(--i) * 45ms);
+    }
+    .pot[data-waiting] li span {
+      opacity: 0;
+      translate: 0 -0.8em;
+    }
+  }
+
+  .pot :global(img) {
+    width: calc(0.4 * var(--w));
+    height: auto;
+    margin: calc(0.014 * var(--w)) 0 48px;
+  }
+
+  /* 7 and 9 The words stand where the photo fades out. */
+  :global(.photo) {
+    margin-block: 72px 60px;
+  }
+
+  :global(.photo) .heading {
+    position: relative;
+  }
+
+  :global(.restock) .heading {
+    margin-top: -4%;
+  }
+
+  :global(.breakfast) .heading {
+    margin-top: -5%;
+  }
+
+  /* Where the window is wider than the photo, its sides fade out too. */
+  @media (min-width: 1441px), (min-width: 481px) and (max-width: 860px) {
+    :global(.photo .glow) {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    }
+  }
+
+  /* 8 Eighty and twenty, as wide as they are */
+  .shares {
+    display: grid;
+    grid-template-columns: minmax(0, 1111fr) minmax(180px, 269fr);
+    gap: 12px;
+    width: min(100% - 48px, 1392px);
+    margin: 104px auto 140px;
+  }
+
+  .shares p {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: clamp(320px, 32vw, 460px);
+    margin: 0;
+    padding-bottom: 36px;
+    border-radius: 20px;
+  }
+
+  .shares b {
+    letter-spacing: -0.06em;
+  }
+
+  .shares .most {
+    gap: 8px;
+    padding-left: clamp(28px, 3.33vw, 48px);
+    background: var(--mobility);
+    color: var(--olive-ink);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 510;
+  }
+
+  .most b {
+    margin-left: -0.03em;
+    font-size: clamp(150px, 18vw, 260px);
+    line-height: 0.92;
+    font-weight: 700;
+  }
+
+  .shares .rest {
+    gap: 14px;
+    padding-left: 28px;
+    border: 1px solid var(--line-2);
+    font-size: 21px;
+    line-height: 30px;
+  }
+
+  .rest b {
+    color: var(--ink);
+    font-size: clamp(60px, 6.4vw, 92px);
+    line-height: 1;
+    font-weight: var(--light);
+  }
+
+  .rest span span {
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .day {
+      gap: 28px;
+      padding: 48px 0 40px;
+    }
+    .day div {
+      display: block;
+    }
+    .day dt {
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .day dd {
+      max-width: 6em;
+      font-size: min(66px, 16.9vw);
+      line-height: 1;
+    }
+
+    .jars {
+      max-width: 480px;
+      padding: 40px 0 32px;
+    }
+    .shelf {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px 0;
+      margin-bottom: 40px;
+    }
+    /* Two and two, still equally tall */
+    .shelf :global(img) {
+      flex: none;
+      width: calc(var(--share) / 1353 * 97%);
+    }
+    .jars .heading {
+      max-width: 7.2em;
+      margin-inline: auto;
+    }
+
+    .freezer {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 28px;
+      margin: 40px 0 32px;
+    }
+    .freezer :global(img) {
+      align-self: flex-end;
+      width: min(95.9%, 560px);
+    }
+    .freezer .heading {
+      max-width: none;
+    }
+
+    .meals {
+      grid-template-columns: minmax(0, 480px);
+      justify-content: center;
+      gap: 40px;
+      width: calc(100% - 24px);
+      margin-block: 40px 32px;
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .meals :global(img) {
+      aspect-ratio: 1;
+      border-radius: 16px;
+    }
+    .meals .heading {
+      margin: 16px 0 2px;
+      font-size: 44px;
+      line-height: 48px;
+    }
+
+    .pot {
+      --w: min(100vw, 520px);
+      margin-block: 48px 32px;
+    }
+    .pot ul {
+      font-size: calc(0.049 * var(--w));
+      line-height: 1.5;
+    }
+    .pot li span {
+      font-size: calc(0.049 * var(--w));
+    }
+    .pot .ends-wide::after {
+      content: none;
+    }
+    .pot .ends-phone::after {
+      content: '\A';
+      white-space: pre;
+    }
+    .pot :global(img) {
+      width: calc(0.74 * var(--w));
+      margin: calc(0.02 * var(--w)) 0 28px;
+    }
+
+    :global(.photo) {
+      margin-block: 40px 32px;
+    }
+    :global(.restock) .heading {
+      max-width: 7.6em;
+      margin: 4px auto 0;
+    }
+    :global(.breakfast) .heading {
+      margin-top: -3.6%;
+      font-size: min(36px, 9.2vw);
+    }
+
+    .shares {
+      grid-template-columns: minmax(0, 480px);
+      justify-content: center;
+      gap: 10px;
+      width: calc(100% - 24px);
+      margin-block: 40px 32px;
+    }
+    .shares p {
+      border-radius: 16px;
+    }
+    .shares .most {
+      gap: 4px;
+      height: 440px;
+      padding: 0 0 20px 20px;
+      font-size: 19px;
+      line-height: 28px;
+    }
+    .most b {
+      font-size: min(150px, 38.5vw);
+    }
+    .shares .rest {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 20px;
+      height: 110px;
+      padding: 0 16px 0 20px;
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .rest b {
+      font-size: 56px;
+    }
+  }
+</style>

@@ -1,0 +1,332 @@
+---
+// The Method: how the ideas connect. Silence comes first, body and food grow out of it, the ideal
+// week holds all three, and the lines flow around the whole. Each has a page of its own.
+import { Image } from 'astro:assets';
+import sphere from '../../assets/art/sphere.webp';
+import Arc from '../../components/Arc.astro';
+import Field from '../../components/Field.astro';
+import WeekMark from '../../components/WeekMark.astro';
+import {
+  idealWeek,
+  mufresoIdea,
+  silenceAthlete,
+  silencePractice,
+  wholeness,
+} from '../../copy/ideas';
+import { lead, meta, quote } from '../../copy/method';
+import Site from '../../layouts/Site.astro';
+import type { Flow } from '../../lines';
+import '../../styles/story.css';
+
+const field: Flow = {
+  kind: 'flow',
+  width: 1440,
+  height: 480,
+  x: 720,
+  y: 240,
+  radius: 202,
+  above: 9,
+  below: 9,
+  gap: 18,
+  within: 238,
+  step: 24,
+};
+const fieldPhone: Flow = {
+  ...field,
+  width: 390,
+  height: 340,
+  x: 195,
+  y: 170,
+  radius: 136,
+  gap: 13,
+  within: 168,
+  step: 12,
+};
+---
+
+<Site title={meta.title} description={meta.description} wide>
+  <main class="story">
+    <h1 class="column">{lead.bold} <span>{lead.light}</span></h1>
+
+    <div class="map">
+      <section class="idea first">
+        <Arc class="to left" d="M100 0A100 100 0 0 0 0 100" />
+        <Arc class="to right" d="M0 0A100 100 0 0 1 100 100" />
+        <Image src={silencePractice.stone} alt="" widths={[236, 472]} sizes="236px" loading="eager" />
+        <h2>{silencePractice.name}</h2>
+        <p>{silencePractice.long}</p>
+        <a class="more" href={silencePractice.href} aria-label={`Read about ${silencePractice.name}`}>Read</a>
+      </section>
+
+      <div class="pair">
+        <div class="down"></div>
+        {
+          [silenceAthlete, mufresoIdea].map(({ href, name, long, stone }) => (
+            <section class="idea">
+              <Image src={stone} alt="" widths={[184, 368]} sizes="184px" />
+              <h2>{name}</h2>
+              <p>{long}</p>
+              <a class="more" href={href} aria-label={`Read about ${name}`}>Read</a>
+            </section>
+          ))
+        }
+      </div>
+
+      <section class="idea held">
+        <Arc class="to left" d="M0 0A100 100 0 0 0 100 100" />
+        <Arc class="to right" d="M100 0A100 100 0 0 1 0 100" />
+        <WeekMark />
+        <h2>{idealWeek.name}</h2>
+        <p>{idealWeek.long}</p>
+        <a class="more" href={idealWeek.href} aria-label={`Read about ${idealWeek.name}`}>Read</a>
+      </section>
+    </div>
+
+    <section class="whole">
+      {
+        [
+          { screen: 'for-wide', flow: field },
+          { screen: 'for-phone', flow: fieldPhone },
+        ].map(({ screen, flow }) => (
+          <div class:list={['scene', screen]}>
+            <Field field={flow} />
+            <div
+              class="stage"
+              style={`--drawn:${flow.width}px;aspect-ratio:${flow.width}/${flow.height}`}
+            >
+              <Image src={sphere} alt="" widths={[380, 760]} sizes="380px" />
+            </div>
+          </div>
+        ))
+      }
+      <h2>{wholeness.name}</h2>
+      <p>{wholeness.line}</p>
+    </section>
+
+    <blockquote class="quote column">
+      {quote.map((line) => <p>{line}</p>)}
+    </blockquote>
+  </main>
+</Site>
+
+<style>
+  h1 {
+    padding-top: 48px;
+    font-size: clamp(40px, 5.56vw, 80px);
+    line-height: 1.075;
+    letter-spacing: -0.042em;
+    text-align: center;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    font-size: 19px;
+    line-height: 29px;
+    text-wrap: balance;
+  }
+
+  /* The map. Silence stands above the other two, and the lines between them are quarter arcs that
+     reach from the middle of one picture to the next. */
+  .map {
+    --wing: 380px;
+    width: min(100% - 2 * var(--gutter), 1168px);
+    margin: 68px auto 0;
+  }
+
+  .idea {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .idea p {
+    max-width: 500px;
+    margin-top: 10px;
+  }
+
+  .idea :global(img) {
+    width: auto;
+    height: 240px;
+  }
+
+  .first :global(img) {
+    height: 242px;
+  }
+
+  .idea h2 {
+    margin-top: 44px;
+  }
+
+  .idea .more {
+    margin-top: 4px;
+  }
+
+  .pair {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 72px;
+  }
+
+  .pair .idea {
+    width: var(--wing);
+  }
+
+  .held :global(.week) {
+    width: 300px;
+    height: 232px;
+  }
+
+  .held {
+    margin-top: 106px;
+  }
+
+  .held h2 {
+    margin-top: 34px;
+  }
+
+  .idea :global(.to),
+  .down {
+    position: absolute;
+  }
+
+  /* From the first stone's sides, out and down to the other two */
+  .first :global(.to) {
+    top: 122px;
+    width: calc(50% - var(--wing) / 2 - 140px);
+    /* Down to just over the two stones */
+    height: calc(100% - 122px + 52px);
+  }
+
+  .first :global(.left) {
+    left: calc(var(--wing) / 2);
+  }
+
+  .first :global(.right) {
+    right: calc(var(--wing) / 2);
+  }
+
+  /* From under the two, down and in to the week's sides */
+  .held :global(.to) {
+    top: -72px;
+    width: calc(50% - var(--wing) / 2 - 180px);
+    height: 188px;
+  }
+
+  .held :global(.left) {
+    left: calc(var(--wing) / 2);
+  }
+
+  .held :global(.right) {
+    right: calc(var(--wing) / 2);
+  }
+
+  /* And from Silence straight to the week */
+  .down {
+    left: 50%;
+    top: -36px;
+    bottom: -82px;
+    border-left: 1px solid rgba(247, 247, 242, 0.32);
+  }
+
+  .whole {
+    margin-top: 96px;
+    overflow-x: clip;
+    text-align: center;
+  }
+
+  .stage :global(img) {
+    position: absolute;
+    left: 36.8%;
+    top: 10.4%;
+    width: 26.4%;
+    height: auto;
+  }
+
+  .whole p {
+    max-width: 340px;
+    margin: 10px auto 0;
+  }
+
+  .whole h2 {
+    margin-top: 16px;
+  }
+
+  .quote {
+    padding: 150px 0 180px;
+  }
+
+  @media (max-width: 1100px) {
+    .map {
+      --wing: 300px;
+    }
+  }
+
+  /* On a phone the map is one column, joined by short lines. */
+  @media (max-width: 860px) {
+    h1 {
+      padding-top: 24px;
+      text-align: left;
+    }
+    .map {
+      margin-top: 48px;
+    }
+    h2 {
+      font-size: 26px;
+      line-height: 32px;
+    }
+    p {
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .idea :global(img) {
+      height: 180px;
+    }
+    .idea h2 {
+      margin-top: 24px;
+    }
+    .pair {
+      display: block;
+      margin: 0;
+    }
+    .pair .idea,
+    .idea + .idea,
+    .held {
+      width: auto;
+      margin-top: 112px;
+    }
+    .idea :global(.to),
+    .down {
+      display: none;
+    }
+    .pair .idea::before,
+    .held::before {
+      content: '';
+      position: absolute;
+      top: -84px;
+      height: 56px;
+      border-left: 1px solid rgba(247, 247, 242, 0.32);
+    }
+    .held :global(.week) {
+      width: 240px;
+      height: 186px;
+    }
+    .stage :global(img) {
+      left: 17.9%;
+      top: 11.8%;
+      width: 64.2%;
+    }
+    .quote {
+      padding: 96px 0;
+    }
+  }
+</style>

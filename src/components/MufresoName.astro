@@ -1,0 +1,79 @@
+---
+// Mufreso, spelled out: the four parts it is named after, large. On the homepage and on its page.
+import { mufreso } from '../copy/home';
+---
+
+<dl>
+  {
+    mufreso.parts.map(({ bold, rest, role, what }) => (
+      <div>
+        <dt>
+          <b>{bold}</b>{rest}
+        </dt>
+        <dd>
+          <p class="role">{role}</p>
+          <p>{what}</p>
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    margin: 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 760fr) minmax(0, 488fr);
+    align-items: center;
+    padding: 13px 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  dt {
+    color: var(--ink);
+    font-size: clamp(64px, 7.8vw, 112px);
+    line-height: 1.08;
+    font-weight: var(--light);
+    letter-spacing: -0.045em;
+  }
+
+  dt b {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 26px;
+  }
+
+  .role {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: var(--semibold);
+  }
+
+  @media (max-width: 860px) {
+    dl > div {
+      display: block;
+      padding: 14px 0 16px;
+    }
+    dt {
+      font-size: 64px;
+      line-height: 68px;
+    }
+    dd {
+      margin-top: 4px;
+    }
+    .role {
+      margin-bottom: 0;
+      font-size: 17px;
+      line-height: 26px;
+    }
+  }
+</style>

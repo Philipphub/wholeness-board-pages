@@ -8,4 +8,6 @@ export default defineConfig({
   build: { format: 'directory' },
   // Keep the HTML as written, so the spaces between links and words stay where they are.
   compressHTML: false,
+  // The preview shows the site and nothing else.
+  devToolbar: { enabled: false },
 });

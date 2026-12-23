@@ -1,0 +1,224 @@
+---
+// An ideal week, by idea: minutes for what you practice, a tick for what you eat. The numbers are
+// an example, close to the one in the app's screenshots.
+import { Image } from 'astro:assets';
+import { mufresoIdea, silenceAthlete, silencePractice } from '../../copy/ideas';
+
+const DAYS = [
+  ['Mo', 'Monday'],
+  ['Tu', 'Tuesday'],
+  ['We', 'Wednesday'],
+  ['Th', 'Thursday'],
+  ['Fr', 'Friday'],
+  ['Sa', 'Saturday'],
+  ['Su', 'Sunday'],
+];
+
+const daily = Array<true>(7).fill(true);
+
+const groups: {
+  idea: typeof silencePractice;
+  rows: { name: string; color: string; days: (number | true)[] }[];
+}[] = [
+  {
+    idea: silencePractice,
+    rows: [{ name: 'Silence', color: 'var(--silence)', days: [15, 15, 60, 15, 60, 15, 15] }],
+  },
+  {
+    idea: silenceAthlete,
+    rows: [
+      { name: 'Strength', color: 'var(--strength)', days: [0, 90, 0, 0, 0, 0, 60] },
+      { name: 'Cardio', color: 'var(--cardio)', days: [0, 0, 0, 45, 0, 45, 0] },
+      { name: 'Mobility', color: 'var(--mobility)', days: [45, 0, 45, 0, 45, 0, 0] },
+      { name: 'Recovery', color: 'var(--recovery)', days: [10, 0, 10, 0, 10, 10, 60] },
+    ],
+  },
+  {
+    idea: mufresoIdea,
+    rows: [
+      { name: 'Muesli', color: 'var(--muesli)', days: daily },
+      { name: 'Smoothie', color: 'var(--smoothie)', days: daily },
+      { name: 'Meals', color: 'var(--meals)', days: daily },
+    ],
+  },
+];
+---
+
+<table>
+  <caption class="unseen">An example of an ideal week. Practice is in minutes.</caption>
+  <thead>
+    <tr>
+      <td class="idea"></td>
+      <td class="row"></td>
+      {
+        DAYS.map(([short, long]) => (
+          <th scope="col">
+            <abbr title={long}>{short}</abbr>
+          </th>
+        ))
+      }
+    </tr>
+  </thead>
+  {
+    groups.map(({ idea, rows }) => (
+      <tbody>
+        {rows.map((row, i) => (
+          <tr style={`--color:${row.color}`}>
+            {i === 0 && (
+              <th class="idea" scope="rowgroup" rowspan={rows.length}>
+                <span>
+                  <Image src={idea.stone} alt="" height={43} densities={[1, 2]} />
+                  {idea.name}
+                </span>
+              </th>
+            )}
+            <th class="row" scope="row">
+              {row.name}
+            </th>
+            {row.days.map((day) => (
+              <td class:list={['day', { on: day }]}>
+                {day === true ? (
+                  <svg viewBox="0 0 20 20" role="img" aria-label="Yes">
+                    <path d="M4 10.5L8.2 14.6L16 6" />
+                  </svg>
+                ) : (
+                  day || ''
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    ))
+  }
+</table>
+
+<style>
+  table {
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+    border-spacing: 8px;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Room between the ideas */
+  tbody::before {
+    content: '';
+    display: block;
+    height: 12px;
+  }
+
+  .idea {
+    width: 268px;
+    vertical-align: top;
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .idea span {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 52px;
+  }
+
+  .idea :global(img) {
+    width: 40px;
+    height: 43px;
+    object-fit: contain;
+  }
+
+  .row {
+    width: 108px;
+    color: var(--color);
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: var(--semibold);
+  }
+
+  thead th {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: var(--semibold);
+    text-align: center;
+  }
+
+  abbr {
+    text-decoration: none;
+  }
+
+  .day {
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(255, 255, 235, 0.04);
+    color: #121310;
+    font-size: 19px;
+    line-height: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .on {
+    background: var(--color);
+  }
+
+  .day svg {
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 1100px) {
+    .idea {
+      width: 60px;
+      font-size: 0;
+    }
+  }
+
+  @media (max-width: 860px) {
+    table {
+      width: calc(100% + 8px);
+      margin: 0 -4px;
+      border-spacing: 4px;
+    }
+    tbody::before {
+      height: 8px;
+    }
+    .idea {
+      display: none;
+    }
+    .row {
+      width: 72px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    thead th {
+      font-size: 14px;
+    }
+    .day {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .day svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+</style>

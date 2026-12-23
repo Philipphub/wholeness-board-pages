@@ -1,0 +1,128 @@
+---
+// The end of the homepage and of the pages in depth: the whole again, one line, and the sit. The
+// page has to carry Sit.astro once.
+import { Image } from 'astro:assets';
+import sphere from '../assets/art/sphere.webp';
+import type { Flow } from '../lines';
+import '../styles/story.css';
+import Field from './Field.astro';
+import SitButton from './SitButton.astro';
+import StoreLink from './StoreLink.astro';
+
+interface Props {
+  bold: string;
+  light: string;
+  id?: string;
+}
+
+const { bold, light, id } = Astro.props;
+
+const wide: Flow = {
+  kind: 'flow',
+  width: 1440,
+  height: 600,
+  x: 720,
+  y: 300,
+  radius: 164,
+  above: 14,
+  below: 14,
+  gap: 20,
+  step: 24,
+  fade: [0.3, 0.05],
+};
+const phone: Flow = {
+  kind: 'flow',
+  width: 390,
+  height: 344,
+  x: 195,
+  y: 172,
+  radius: 126,
+  above: 13,
+  below: 13,
+  gap: 14,
+  step: 12,
+  fade: [0.36, 0.05],
+};
+---
+
+<section class="end" id={id}>
+  <div class="scene for-wide">
+    <Field class="soft" field={wide} />
+    <div class="stage" style="--drawn:1440px;aspect-ratio:1440/600">
+      <Image class="sphere" src={sphere} alt="" widths={[320, 640]} sizes="320px" />
+    </div>
+  </div>
+  <div class="scene for-phone">
+    <Field class="soft" field={phone} />
+    <div class="stage" style="--drawn:390px;aspect-ratio:390/344">
+      <Image class="sphere" src={sphere} alt="" widths={[320, 640, 792]} sizes="300px" />
+    </div>
+  </div>
+  <div class="words column">
+    <h2 class="heading">{bold} <span>{light}</span></h2>
+    <div class="actions">
+      <SitButton />
+      <StoreLink qr />
+    </div>
+  </div>
+</section>
+
+<style>
+  .end {
+    padding-bottom: 140px;
+    overflow-x: clip;
+  }
+
+  .words {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stage :global(.sphere) {
+    position: absolute;
+    left: 38.9%;
+    top: 23.1%;
+    width: 22.2%;
+    height: auto;
+  }
+
+  .for-phone :global(.sphere) {
+    left: 18.7%;
+    top: 14.2%;
+    width: 62.6%;
+  }
+
+  .heading {
+    margin-top: -40px;
+  }
+
+  .actions {
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+
+  .actions > :global(.soon) {
+    min-height: 56px;
+  }
+
+  @media (max-width: 860px) {
+    .end {
+      padding-bottom: 96px;
+    }
+    .heading {
+      margin-top: 12px;
+    }
+    .actions {
+      margin-top: 28px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .actions {
+      align-items: stretch;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+// Mufreso. Its picture is the name itself, spelled out part by part.
+import MufresoName from '../../components/MufresoName.astro';
+import { mufresoIdea } from '../../copy/ideas';
+import { page, quote } from '../../copy/mufreso';
+import IdeaPage from '../../layouts/IdeaPage.astro';
+---
+
+<IdeaPage page={page} stone={mufresoIdea.stone}>
+  <section class="spelled column" id={page.picture!.id}>
+    <h2 class="unseen">{page.picture!.title}</h2>
+    <MufresoName />
+  </section>
+
+  <blockquote class="quote column">
+    {quote.map((line) => <p>{line}</p>)}
+  </blockquote>
+</IdeaPage>
+
+<style>
+  .spelled {
+    scroll-margin-top: 92px;
+  }
+
+  .quote {
+    padding: 180px 0 200px;
+  }
+
+  @media (max-width: 860px) {
+    .quote {
+      padding: 88px 0;
+    }
+  }
+</style>

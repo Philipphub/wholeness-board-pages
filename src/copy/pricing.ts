@@ -12,7 +12,7 @@ export const meta = {
 export const lead = {
   label: 'Pricing',
   bold: 'Free to plan and log.',
-  light: 'Pro opens Summary.',
+  light: 'Pro keeps you consistent.',
   intro: 'Every week you plan and log stays free, and so does Silence.',
 };
 

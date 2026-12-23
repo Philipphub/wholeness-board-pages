@@ -2,7 +2,7 @@
 // What a wrong address shows. GitHub Pages serves this file for every page it can't find.
 import Site from '../layouts/Site.astro';
 import Olive from '../components/Olive.astro';
-import { menu } from '../site';
+import { menu, method } from '../site';
 ---
 
 <Site
@@ -17,7 +17,7 @@ import { menu } from '../site';
     <p class="line">There is nothing at this address.</p>
     <nav aria-label="Where to go">
       <a class="home" href="/">Go to the homepage</a>
-      {menu.map((link) => <a href={link.href}>{link.label}</a>)}
+      {[method, ...menu].map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
   </main>
 </Site>

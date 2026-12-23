@@ -1,0 +1,144 @@
+---
+// The line field (src/lines.ts), as wide as the window: it fades out at both edges. With `moves`
+// it follows the scroll; until then, and without JavaScript, it is drawn finished.
+import { flowLines, tornLine, tornLines, type Flow, type Torn } from '../lines';
+import type { Drawn } from '../lines-loud';
+
+interface Props {
+  field: Flow | Torn | Drawn;
+  moves?: boolean;
+  class?: string;
+}
+
+const { field, moves = false, class: className, ...rest } = Astro.props;
+
+/** How a light runs: from a little before the picture to a little behind it, in 3 to 5 seconds. */
+const run = (from: number, to: number, i: number) => {
+  const beyond = field.width > 1000 ? 400 : 150;
+  const time = (3 + ((i * 3) % 5) / 2) * (1 + (2 * beyond) / field.width);
+  return (
+    `--long:${to - from}px;--at:${-(700 + from)}px;` +
+    `--start:${beyond - 700}px;--end:${-(700 + field.width + beyond)}px;` +
+    `--time:${time.toFixed(1)}s;--lead:${(-time * ((i * 0.37) % 1)).toFixed(1)}s`
+  );
+};
+---
+
+<div
+  class:list={['field', className]}
+  data-field={moves ? JSON.stringify(field) : undefined}
+  aria-hidden="true"
+  {...rest}
+>
+  <svg viewBox={`0 0 ${field.width} ${field.height}`} style={`--drawn: ${field.width}px`}>
+    {
+      field.kind === 'flow' &&
+        flowLines(field).map(({ d, opacity }) => <path d={d} opacity={opacity.toFixed(3)} />)
+    }
+    {
+      field.kind === 'drawn' &&
+        field.lines.map(({ d, opacity, bold }) => (
+          <path d={d} opacity={opacity.toFixed(3)} style={bold && `stroke-width:${bold}`} />
+        ))
+    }
+    {
+      field.kind === 'torn' &&
+        tornLines(field).map(({ bundle, line, core, opacity }) => {
+          const d = tornLine(field, bundle, line, 1);
+          const at = `${bundle} ${line}`;
+          return core ? (
+            <>
+              <path class="glow" d={d} data-line={at} />
+              <path class="core" d={d} data-line={at} />
+            </>
+          ) : (
+            <path d={d} data-line={at} opacity={opacity} />
+          );
+        })
+    }
+    {
+      field.kind === 'torn' &&
+        field.lights.map(([bundle, line, from, to], i) => (
+          <path
+            class="light"
+            d={tornLine(field, bundle, line, 1)}
+            data-line={`${bundle} ${line}`}
+            style={run(from, to, i)}
+          />
+        ))
+    }
+  </svg>
+</div>
+
+<style>
+  .field {
+    /* clip, not hidden: only the sides are cut, and nothing in here ever scrolls */
+    overflow-x: clip;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  /* Lines that reach past the top and the bottom fade out there too. */
+  .soft {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  svg {
+    width: min(100%, max(var(--drawn), 480px));
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .glow {
+    stroke-width: 9;
+    opacity: 0.1;
+  }
+
+  .core {
+    stroke-width: 1.8;
+    opacity: 0.95;
+  }
+
+  /* A dash that runs along its line. Its length is in the drawing's own units, so it scales. */
+  .light {
+    vector-effect: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: var(--long) 6000px;
+    stroke-dashoffset: var(--at);
+    opacity: calc(var(--tear, 1) * 0.9);
+  }
+
+  .field[data-live] .light {
+    animation: race var(--time) var(--lead) linear infinite;
+  }
+
+  @keyframes race {
+    from {
+      stroke-dashoffset: var(--start);
+    }
+    to {
+      stroke-dashoffset: var(--end);
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/field';
+</script>

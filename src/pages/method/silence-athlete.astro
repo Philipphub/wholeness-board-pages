@@ -1,0 +1,103 @@
+---
+// The Silence Athlete. Its picture is the five dials around Silence, with the three layers named.
+import Dials from '../../components/home/Dials.astro';
+import Sessions from '../../components/Sessions.astro';
+import { silenceAthlete } from '../../copy/ideas';
+import { layers, page, quote } from '../../copy/silence-athlete';
+import IdeaPage from '../../layouts/IdeaPage.astro';
+---
+
+<IdeaPage page={page} stone={silenceAthlete.stone}>
+  <blockquote class="quote column"><p>{quote}</p></blockquote>
+
+  <section class="layers column" id={page.picture!.id}>
+    <h2 class="unseen">{page.picture!.title}</h2>
+    <div class="words">
+      {
+        layers.map(({ name, text }) => (
+          <div>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <Dials />
+  </section>
+
+  <Sessions slot="before-app" />
+</IdeaPage>
+
+<style>
+  .quote {
+    padding: 60px 0 200px;
+  }
+
+  .quote p {
+    max-width: 960px;
+    margin-inline: auto;
+    /* Its first line ends at the colon. */
+    text-wrap: wrap;
+  }
+
+  .layers {
+    display: grid;
+    grid-template-columns: minmax(0, 420fr) minmax(0, 720fr);
+    gap: 108px;
+    align-items: center;
+    padding-bottom: 200px;
+    scroll-margin-top: 92px;
+  }
+
+  .words {
+    display: grid;
+    gap: 44px;
+  }
+
+  h3 {
+    color: var(--ink);
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .words p {
+    margin-top: 10px;
+    font-size: 19px;
+    line-height: 29px;
+  }
+
+  @media (max-width: 1100px) {
+    .layers {
+      gap: 56px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .quote {
+      padding: 0 0 88px;
+    }
+    .layers {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 40px;
+      padding-bottom: 88px;
+      scroll-margin-top: 72px;
+    }
+    .words {
+      gap: 28px;
+    }
+    h3 {
+      font-size: 22px;
+      line-height: 28px;
+    }
+    .words p {
+      margin-top: 6px;
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+</style>

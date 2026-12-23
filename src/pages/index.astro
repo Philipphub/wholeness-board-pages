@@ -1,553 +1,694 @@
 ---
-// The homepage: what the app is for, how it works, and where to get it.
-import Site from '../layouts/Site.astro';
-import Close from '../components/Close.astro';
+// The homepage tells the story once: the whole, the pieces the world pulls it into, the three
+// ideas and the week that bring it together, the app, and Silence again.
+import { Image } from 'astro:assets';
+import mufresoStone from '../assets/art/mufreso.webp';
+import sphere from '../assets/art/sphere.webp';
+import Dot from '../components/Dot.astro';
+import End from '../components/End.astro';
+import Field from '../components/Field.astro';
+import MufresoName from '../components/MufresoName.astro';
 import Screen from '../components/Screen.astro';
-import Slice from '../components/Slice.astro';
+import Sit from '../components/Sit.astro';
+import SitButton from '../components/SitButton.astro';
 import StoreLink from '../components/StoreLink.astro';
-import { close, data, hero, how, meta, pillars, pro, silence, story } from '../copy/home';
+import Dials from '../components/home/Dials.astro';
+import Path from '../components/home/Path.astro';
+import Pieces from '../components/home/Pieces.astro';
+import Week from '../components/home/Week.astro';
+import {
+  app,
+  athlete,
+  end,
+  hero,
+  maker,
+  meta,
+  mufreso,
+  path,
+  pro,
+  problem,
+  silence,
+  week,
+} from '../copy/home';
+import { idealWeek, mufresoIdea, silenceAthlete, silencePractice } from '../copy/ideas';
+import Site from '../layouts/Site.astro';
+import type { Flow } from '../lines';
+import '../styles/story.css';
 
-// How wide each phone is drawn, for the browser's choice of picture. Keep in step with --w below.
-const HERO_SIZES = '(max-width: 720px) 260px, 320px';
-const PILLAR_SIZES = '(max-width: 720px) 240px, (max-width: 900px) 220px, 268px';
-const SILENCE_SIZES = '(max-width: 720px) 240px, 300px';
-const SLICE_SIZES = '(max-width: 720px) 100vw, 370px';
+const lines = { kind: 'flow', gap: 20, step: 24 } as const;
+
+const heroWide: Flow = {
+  ...lines,
+  width: 1440,
+  height: 900,
+  x: 1010,
+  y: 452,
+  radius: 254,
+  above: 23,
+  below: 23,
+  fade: [0.36, 0.05],
+};
+const heroPhone: Flow = {
+  ...lines,
+  width: 390,
+  height: 344,
+  x: 195,
+  y: 172,
+  radius: 126,
+  above: 13,
+  below: 13,
+  gap: 14,
+  step: 12,
+  fade: [0.36, 0.05],
+};
 ---
 
-<Site title={meta.title} description={meta.description}>
-  <main>
+<Site title={meta.title} description={meta.description} wide>
+  <main class="story">
     <section class="hero">
-      <div class="hero-phone">
-        <Screen src={hero.shot} alt={hero.alt} sizes={HERO_SIZES} eager />
+      <div class="scene for-wide">
+        <Field class="behind-words" field={heroWide} />
+        <div class="stage" style="--drawn:1440px;aspect-ratio:1440/900">
+          <Image class="sphere" src={sphere} alt="" widths={[500, 792]} sizes="500px" loading="eager" fetchpriority="high" />
+        </div>
       </div>
-      <div class="hero-words">
-        <h1>{hero.bold}<br /><span>{hero.light}</span></h1>
-        <p class="intro">{hero.intro}</p>
-        <StoreLink />
-        <p class="note">{hero.note}</p>
+      <div class="scene for-phone">
+        <Field class="soft" field={heroPhone} />
+        <div class="stage" style="--drawn:390px;aspect-ratio:390/344">
+          <Image class="sphere" src={sphere} alt="" widths={[320, 640, 792]} sizes="300px" loading="eager" />
+        </div>
+      </div>
+      <div class="hero-words column">
+        <h1>{hero.bold} <span>{hero.light}</span></h1>
+        <p class="text for-wide">{hero.intro}</p>
+        <p class="text for-phone">{hero.introShort}</p>
+        <div class="actions">
+          <SitButton />
+          <StoreLink />
+        </div>
       </div>
     </section>
 
-    <section class="story">
-      {
-        story.map((s) => (
-          <article>
-            <p class="label">{s.part}</p>
-            <h2>
-              {s.bold} <span>{s.light}</span>
-            </h2>
-            <p>{s.sub}</p>
-          </article>
-        ))
-      }
+    <section class="problem">
+      <div class="column centered">
+        <h2 class="heading">{problem.bold} <span>{problem.light}</span></h2>
+        <p class="text">{problem.text}</p>
+      </div>
+      <Pieces />
     </section>
 
-    <section class="block" id="how-it-works">
-      <h2 class="title">{how.title}</h2>
-      <ol class="steps">
-        {
-          how.steps.map((step, i) => (
-            <li>
-              <Slice src={step.shot} alt={step.alt} sizes={SLICE_SIZES} from={step.from} />
-              <div class="step-words">
-                <p class="num">0{i + 1}</p>
-                <h3>{step.name}</h3>
-                <p class="step-line">{step.line}</p>
-                <p>{step.detail}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="after"><a class="more" href={how.more.href}>{how.more.label}</a></p>
-    </section>
-
-    <section class="block">
-      <h2 class="title">{pillars.title}</h2>
-      <ul class="pillars">
-        <li>
-          <div class="pillar-words">
-            <h3>{pillars.silence.name}</h3>
-            <p>{pillars.silence.line}</p>
-          </div>
-          <Screen src={pillars.silence.shot} alt={pillars.silence.alt} sizes={PILLAR_SIZES} />
-        </li>
-        <li>
-          <div class="pillar-words">
-            <h3>{pillars.practice.name}</h3>
-            <p>{pillars.practice.line}</p>
-          </div>
-          <Screen src={pillars.practice.shot} alt={pillars.practice.alt} sizes={PILLAR_SIZES} />
-        </li>
-        <li>
-          <div class="pillar-words">
-            <h3>{pillars.mufreso.name}</h3>
-            <p>{pillars.mufreso.line}</p>
-          </div>
-          <Screen src={pillars.mufreso.shot} alt={pillars.mufreso.alt} sizes={PILLAR_SIZES} />
-        </li>
-      </ul>
-      <p class="after">{pillars.mufresoName}</p>
-      <p class="after">{pillars.foot}</p>
+    <section class="ideas" id="ideas">
+      <div class="column">
+        <h2 class="heading">
+          {path.bold.map((line) => <b>{line} </b>)}<span>{path.light}</span>
+        </h2>
+        <p class="text">{path.text}</p>
+      </div>
+      <Path />
     </section>
 
     <section class="silence">
-      <div class="silence-words">
-        <h2 class="title">{silence.title}</h2>
-        <p>{silence.line}</p>
+      <div class="column centered">
+        <p class="label">{silencePractice.name}</p>
+        <h2 class="heading">{silence.bold} <span>{silence.light}</span></h2>
+        <p class="text">{silence.text}</p>
+        <Dot />
+        <SitButton />
+        <p class="under">{silence.under}</p>
+        <a class="more" href={silencePractice.href}>Read about {silencePractice.name}</a>
+        <p class="safety">{silence.safety}</p>
       </div>
-      <Screen src={silence.shot} alt={silence.alt} sizes={SILENCE_SIZES} />
     </section>
 
-    <section class="block" id="pricing">
-      <h2 class="title">{pro.title}</h2>
+    <section class="block athlete column">
+      <div class="head">
+        <p class="label">{silenceAthlete.name}</p>
+        <h2 class="heading">{athlete.bold} <span>{athlete.light}</span></h2>
+      </div>
+      <div class="picture"><Dials /></div>
+      <div class="words">
+        <p class="text">{athlete.text}</p>
+        <a class="more" href={silenceAthlete.href}>Read about the Silence Athlete</a>
+      </div>
+    </section>
+
+    <section class="block mufreso column">
+      <div class="mufreso-head">
+        <div>
+          <p class="label">{mufresoIdea.name}</p>
+          <h2 class="heading">{mufreso.bold} <span>{mufreso.light}</span></h2>
+          <p class="text">{mufreso.text}</p>
+        </div>
+        <Image class="gem" src={mufresoStone} alt="" widths={[256, 512]} sizes="256px" />
+      </div>
+      <div class="spelled"><MufresoName /></div>
+      <a class="more" href={mufresoIdea.href}>Read about {mufresoIdea.name}</a>
+    </section>
+
+    <section class="block week column">
+      <div class="head">
+        <p class="label">{idealWeek.name}</p>
+        <h2 class="heading">{week.bold} <span>{week.light}</span></h2>
+      </div>
+      <p class="text">{week.text}</p>
+      <div class="grid">
+        <Week />
+        <a class="more" href={idealWeek.href}>Read about your ideal week</a>
+      </div>
+    </section>
+
+    <section class="block app">
+      <div class="column app-head">
+        <h2 class="heading">{app.bold} <span>{app.light}</span></h2>
+        <a class="more" href={app.more.href}>{app.more.label}</a>
+      </div>
+      <ul class="phones">
+        {
+          app.steps.map(({ name, line, shot, alt }) => (
+            <li>
+              <Screen src={shot} alt={alt} sizes="(max-width: 860px) 272px, 360px" />
+              <h3>{name}</h3>
+              <p>{line}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block maker column">
+      <Image class="photo" src={maker.photo} alt={maker.name} width={220} densities={[1, 2, 3]} />
+      <div>
+        <h2 class="heading">{maker.bold} <span>{maker.light}</span></h2>
+        <p class="text">{maker.text}</p>
+        <p class="name">{maker.name}</p>
+      </div>
+    </section>
+
+    <section class="block pro column">
+      <h2 class="heading">{pro.bold} <span>{pro.light}</span></h2>
       <div class="plans">
-        <article>
-          <h3>Free</h3>
-          <p>{pro.free}</p>
-        </article>
-        <article class="plan-pro">
-          <h3>Pro</h3>
-          <p>{pro.pro}</p>
-          <p class="plan-more">{pro.plans}</p>
-        </article>
+        <div>
+          <h3>{pro.free.price}</h3>
+          <p>{pro.free.line}</p>
+        </div>
+        <div>
+          <h3>{pro.pro.price} <span>{pro.pro.per}</span></h3>
+          <p>{pro.pro.line}</p>
+        </div>
       </div>
-      <p class="after"><a class="more" href={pro.more.href}>{pro.more.label}</a></p>
+      <a class="more" href={pro.more.href}>{pro.more.label}</a>
     </section>
 
-    <section class="data">
-      <h2 class="label">{data.title}</h2>
-      {data.lines.map((line) => <p class="data-line">{line}</p>)}
-    </section>
-
-    <Close bold={close.bold} light={close.light} />
+    <End {...end} id="download" />
   </main>
+  <Sit />
 </Site>
 
 <style>
-  h1,
-  h2,
-  h3,
-  p,
-  ol,
   ul {
     margin: 0;
     padding: 0;
-  }
-
-  ol,
-  ul {
     list-style: none;
   }
 
-  /* A word longer than its column breaks instead of running out of it. */
-  h1,
-  h2,
-  h3,
-  p {
-    overflow-wrap: break-word;
-  }
-
-  /* A link from the menu lands with the section's heading clear of the top edge. */
-  section[id] {
-    scroll-margin-top: 24px;
-  }
-
-  /* Hero: one dark panel, the phone on the left and the words on the right */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
-    gap: 24px;
-    margin-top: 8px;
-    padding: 72px 72px 0;
-    /* clip, not hidden: a clipped card must never scroll inside itself */
-    overflow: clip;
-    border-radius: 32px;
-    border: 1px solid var(--line);
-    background:
-      radial-gradient(60% 70% at 24% 78%, rgba(183, 196, 79, 0.16), transparent 70%), var(--panel);
-  }
-
-  .hero-phone {
-    display: flex;
-    justify-content: center;
-    align-self: end;
-    /* The panel cuts the phone off below the day's first meals. */
-    height: 560px;
-  }
-
-  .hero-phone .phone {
-    --w: 320px;
-    align-self: flex-start;
-  }
-
-  .hero-words {
-    padding-bottom: 72px;
-  }
-
-  h1 {
-    color: var(--ink);
-    font-size: clamp(44px, 7.2vw, 88px);
-    line-height: 0.98;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-  }
-
-  h1 span,
-  .story h2 span {
-    font-weight: 300;
-  }
-
-  .intro {
-    max-width: 30em;
-    margin: 28px 0 32px;
-    font-size: 19px;
-    line-height: 1.5;
-  }
-
-  .note {
-    margin-top: 16px;
-    color: var(--ink-3);
-    font-size: 15px;
-  }
-
-  /* The story, four statements */
-  .story {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px 72px;
-    padding: 136px 72px 0;
-  }
-
-  .label {
-    margin-bottom: 14px;
-    color: var(--ink-3);
-    font-size: 13px;
-    line-height: 1.5;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .story h2 {
-    color: var(--ink);
-    font-size: 30px;
-    line-height: 1.18;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .story article > p:last-child {
-    margin-top: 12px;
-    max-width: 26em;
-  }
-
-  /* Section headings */
-  .block {
-    padding-top: 152px;
-  }
-
-  .title {
-    color: var(--ink);
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .block > .title {
-    margin-bottom: 48px;
-    text-align: center;
-  }
-
-  /* How it works: three numbered cards, each a close look at the screen */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .steps li {
-    overflow: clip;
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-  }
-
-  .steps .slice {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .step-words {
-    padding: 28px 28px 32px;
-  }
-
-  .num {
-    color: var(--olive);
-    font: 500 13px/1 var(--mono);
-    letter-spacing: 0.04em;
-  }
-
-  .steps h3 {
-    margin: 14px 0 6px;
-    color: var(--ink);
-    font-size: 26px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .step-line {
-    margin-bottom: 8px;
-    color: var(--ink);
-  }
-
-  .step-words > p:last-child {
-    font-size: 15px;
-  }
-
-  /* Pillars: one card each, the phone rising out of the lower two thirds */
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .pillars li {
+  .centered {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 600px;
-    overflow: clip;
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  }
-
-  .pillar-words {
-    flex: none;
-    align-self: stretch;
-    min-height: 196px;
-    padding: 36px 36px 28px;
-  }
-
-  .pillars h3 {
-    margin-bottom: 10px;
-    color: var(--ink);
-    font-size: 34px;
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .pillars .phone {
-    --w: 268px;
-  }
-
-  .after {
-    max-width: 36em;
-    margin: 28px auto 0;
     text-align: center;
   }
 
-  /* A link to the page that says more: olive, and tall enough for a finger. */
-  .more {
-    display: inline-block;
-    padding: 12px 0;
-    color: var(--olive-bright);
-    font-weight: 600;
+  .label {
+    color: var(--ink-2);
   }
 
-  .more::after {
-    content: ' \2192';
+  .label + .heading,
+  .heading + .text {
+    margin-top: 26px;
   }
 
-  .after + .after {
-    margin-top: 8px;
-    color: var(--ink-3);
+  .stage :global(.sphere) {
+    position: absolute;
+    height: auto;
   }
 
-  /* Silence */
+  /* The whole. The picture starts behind the menu, and the words stand on it. */
+  .hero {
+    display: grid;
+    margin-top: calc(var(--header) * -1);
+    overflow-x: clip;
+  }
+
+  .hero > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .hero .for-wide :global(.sphere) {
+    left: 52.8%;
+    top: 22.2%;
+    width: 34.7%;
+  }
+
+  .for-phone :global(.sphere) {
+    left: 18.7%;
+    top: 14.2%;
+    width: 62.6%;
+  }
+
+  /* The lines stop before the words begin. */
+  .hero :global(.behind-words) {
+    --words: max(0px, (100vw - 1440px) / 2);
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent calc(var(--words) + 33%), #000 60%, #000 90%, transparent),
+      linear-gradient(transparent, #000 22%, #000 80%, transparent);
+    mask-image:
+      linear-gradient(90deg, transparent calc(var(--words) + 33%), #000 60%, #000 90%, transparent),
+      linear-gradient(transparent, #000 22%, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .hero-words {
+    align-self: center;
+    padding: var(--header) 0 24px;
+  }
+
+  h1 {
+    font-size: clamp(58px, 7.2vw, 104px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .hero .text {
+    max-width: 470px;
+    margin-top: 36px;
+  }
+
+  .hero .actions {
+    margin-top: 40px;
+  }
+
+  /* The pieces */
+  .problem {
+    padding-top: 120px;
+    overflow-x: clip;
+  }
+
+  .problem .text {
+    max-width: 680px;
+  }
+
+  /* The lines reach up beside the words. */
+  .problem :global(.scene.for-wide) {
+    margin-top: -72px;
+  }
+
+  /* The three ideas */
+  .ideas {
+    padding: 60px 0 120px;
+    overflow-x: clip;
+  }
+
+  .ideas b {
+    font-weight: inherit;
+  }
+
+  .ideas .text {
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+
+  /* Silence: the page goes dark. */
   .silence {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    align-items: center;
-    height: 560px;
-    margin-top: 152px;
-    padding: 0 72px;
-    overflow: clip;
-    border-radius: 32px;
-    border: 1px solid var(--line);
+    padding: 130px 0 46px;
     background:
-      radial-gradient(50% 60% at 78% 30%, rgba(183, 196, 79, 0.1), transparent 70%), var(--panel);
+      linear-gradient(var(--bg), transparent 24%, transparent 82%, var(--bg)), #000;
   }
 
-  .silence-words p {
-    max-width: 24em;
-    margin-top: 20px;
-    font-size: 19px;
+  .silence .label {
+    color: var(--silence);
   }
 
-  .silence .phone {
-    --w: 300px;
-    align-self: start;
-    justify-self: center;
-    margin-top: 72px;
+  .silence .text {
+    max-width: 620px;
   }
 
-  /* Free and Pro, side by side */
-  .plans {
+  .silence :global(.dot) {
+    margin: -44px 0;
+  }
+
+  .under {
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .safety {
+    margin-top: 74px;
+    color: var(--ink-3);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .block {
+    padding: 110px 0;
+  }
+
+  /* The Silence Athlete: the dials at the left, the words beside them */
+  .athlete {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    max-width: 880px;
-    margin: 0 auto;
+    grid-template: 'picture head' 1fr 'picture text' 1fr / minmax(0, 720fr) minmax(0, 470fr);
+    column-gap: 58px;
   }
 
-  .plans article {
-    padding: 36px;
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    background: var(--panel);
+  .athlete .head {
+    grid-area: head;
+    align-self: end;
   }
 
-  .plans .plan-pro {
-    border-color: rgba(183, 196, 79, 0.34);
+  .athlete .picture {
+    grid-area: picture;
   }
 
-  .plans h3 {
-    margin-bottom: 12px;
+  .athlete .words {
+    grid-area: text;
+    margin-top: 26px;
+  }
+
+  .athlete .more {
+    margin-top: 16px;
+  }
+
+  .athlete .label {
+    color: var(--strength);
+  }
+
+  /* Mufreso: the name, spelled out */
+  .mufreso .label {
+    color: var(--nutrition);
+  }
+
+  .mufreso-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .mufreso-head .text {
+    max-width: 620px;
+  }
+
+  .mufreso-head :global(.gem) {
+    flex: none;
+    width: 256px;
+    height: auto;
+  }
+
+  .spelled {
+    margin: 84px 0 64px;
+  }
+
+  /* The ideal week */
+  .week {
+    display: grid;
+    grid-template: 'head text' auto 'grid grid' auto / minmax(0, 1fr) minmax(0, 0.625fr);
+    column-gap: 40px;
+  }
+
+  .week .head {
+    grid-area: head;
+  }
+
+  .week > .text {
+    grid-area: text;
+    align-self: end;
+    padding-bottom: 8px;
+  }
+
+  .week .grid {
+    grid-area: grid;
+    min-width: 0;
+    margin-top: 64px;
+  }
+
+  .week .more {
+    margin-top: 40px;
+  }
+
+  /* The app */
+  .app-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 40px;
+  }
+
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    width: min(100% - 2 * var(--side), 1248px);
+    margin: 80px auto 0;
+  }
+
+  .phones li {
+    --w: min(360px, 28vw);
+    width: var(--w);
+  }
+
+  .phones :global(.phone) {
+    --w: inherit;
+  }
+
+  .phones h3 {
+    margin-top: 36px;
     color: var(--ink);
     font-size: 26px;
-    line-height: 1.2;
+    line-height: 32px;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
-  .plan-pro h3 {
-    color: var(--olive-bright);
-  }
-
-  .plan-more {
+  .phones p {
     margin-top: 10px;
-    color: var(--ink-3);
-    font-size: 15px;
+    line-height: 26px;
   }
 
-  /* Your data: plain sentences */
-  .data {
-    max-width: 880px;
-    margin: 0 auto;
-    padding-top: 152px;
+  /* Who made it */
+  .maker {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 640px);
+    gap: 64px;
+    align-items: start;
   }
 
-  .data-line {
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
+  .maker :global(.photo) {
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+  }
+
+  .name {
+    margin-top: 28px;
     color: var(--ink);
-    font-size: clamp(20px, 2.4vw, 26px);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
+    font-size: 20px;
+    font-weight: var(--semibold);
   }
 
-  /* Narrower cards wrap their lines once more: keep the three phones on one row. */
+  /* Free and Pro */
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    margin: 64px 0 32px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .plans h3 {
+    color: var(--ink);
+    font-size: clamp(28px, 2.8vw, 40px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .plans h3 span {
+    font-weight: var(--light);
+  }
+
+  .plans p {
+    max-width: 520px;
+    margin-top: 14px;
+    font-size: 19px;
+    line-height: 29px;
+  }
+
+  /* The whole again */
+
+  @media (max-width: 1240px) {
+    .problem :global(.scene.for-wide) {
+      margin-top: 24px;
+    }
+  }
+
   @media (max-width: 1100px) {
-    .pillar-words {
-      min-height: 248px;
+    .hero .text {
+      max-width: 380px;
+      font-size: 18px;
+      line-height: 28px;
     }
   }
 
-  @media (max-width: 900px) {
-    .hero,
-    .silence {
-      padding-left: 40px;
-      padding-right: 40px;
-    }
-    .story {
-      padding-left: 0;
-      padding-right: 0;
-      gap: 48px 40px;
-    }
-    .pillars .phone {
-      --w: 220px;
-    }
-    .pillar-words {
-      padding: 28px 24px 24px;
-    }
-  }
-
-  @media (max-width: 720px) {
+  @media (max-width: 860px) {
     .hero {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 40px 24px 0;
-      border-radius: 24px;
+      display: block;
+      margin-top: 0;
+      padding-bottom: 96px;
     }
     .hero-words {
-      order: -1;
-      padding-bottom: 40px;
+      padding: 12px 0 0;
     }
-    .hero-phone {
-      height: 380px;
+    .hero .text {
+      max-width: 520px;
+      margin-top: 20px;
     }
-    .hero-phone .phone {
-      --w: 260px;
+    .hero .actions {
+      margin-top: 24px;
     }
-    .intro {
-      margin: 20px 0 24px;
-      font-size: 17px;
+
+    .label + .heading {
+      margin-top: 18px;
     }
-    .story {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 44px;
-      padding-top: 88px;
+    .heading + .text {
+      margin-top: 20px;
     }
-    .story h2 {
-      font-size: 26px;
+
+    .problem {
+      padding: 0 0 96px;
     }
-    .block,
-    .data {
-      padding-top: 104px;
-    }
-    .block > .title {
-      margin-bottom: 32px;
+    .problem .centered {
+      align-items: flex-start;
       text-align: left;
     }
-    .steps,
-    .pillars,
-    .plans {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+
+    .ideas {
+      padding: 0 0 96px;
     }
-    .pillars li {
-      height: 480px;
+    /* Each on its own line */
+    .ideas b {
+      display: block;
     }
-    .pillar-words {
-      min-height: 0;
+    .ideas .text {
+      margin-bottom: 44px;
     }
-    .pillars .phone {
-      --w: 240px;
-    }
-    .after {
-      text-align: left;
-    }
+
     .silence {
+      padding: 84px 0 64px;
+    }
+    .silence :global(.dot) {
+      margin: 8px 0;
+    }
+    .silence :global(.pill) {
+      width: min(100%, 420px);
+    }
+    .under {
+      margin-top: 16px;
+    }
+    .safety {
+      max-width: 310px;
+      margin-top: 32px;
+    }
+
+    .block {
+      padding: 0 0 96px;
+    }
+
+    .athlete {
+      grid-template: 'head' auto 'picture' auto 'text' auto / minmax(0, 1fr);
+      padding-top: 64px;
+    }
+    .athlete .picture {
+      margin-top: 24px;
+    }
+    .athlete .words {
+      margin-top: 28px;
+    }
+
+    .mufreso-head :global(.gem) {
+      display: none;
+    }
+    .spelled {
+      margin: 32px 0 20px;
+    }
+
+    .week {
+      grid-template: 'head' auto 'grid' auto 'text' auto / minmax(0, 1fr);
+    }
+    .week .grid {
+      margin-top: 28px;
+    }
+    .week > .text {
+      margin-top: 24px;
+      padding: 0;
+    }
+
+    /* The phones stand in one row, to swipe */
+    .phones {
+      display: flex;
+      justify-content: flex-start;
+      gap: 20px;
+      width: auto;
+      margin-top: 32px;
+      padding: 0 var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 var(--gutter);
+      scrollbar-width: none;
+    }
+    .phones li {
+      --w: 272px;
+      flex: none;
+      scroll-snap-align: start;
+    }
+    .phones h3 {
+      margin-top: 24px;
+      font-size: 21px;
+      line-height: 28px;
+    }
+    .phones p {
+      margin-top: 4px;
+    }
+
+    .maker {
       grid-template-columns: minmax(0, 1fr);
-      height: auto;
-      margin-top: 104px;
-      padding: 40px 24px 0;
-      border-radius: 24px;
+      gap: 28px;
     }
-    .silence-words p {
+    .maker :global(.photo) {
+      width: 132px;
+      border-radius: 18px;
+    }
+
+    .plans {
+      display: block;
+      margin: 24px 0 16px;
+      padding: 0;
+      border: 0;
+    }
+    .plans > div {
+      padding: 20px 0 24px;
+      border-top: 1px solid var(--line-2);
+    }
+    .plans p {
+      margin-top: 6px;
       font-size: 17px;
+      line-height: 26px;
     }
-    /* The panel cuts the phone off under the number of people sitting. */
-    .silence .phone {
-      --w: 240px;
-      margin: 36px 0 -240px;
-    }
-    .plans article {
-      padding: 28px 24px;
-    }
+
   }
+
 </style>

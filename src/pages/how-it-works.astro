@@ -1,56 +1,64 @@
 ---
-// How it works: the weekly loop screen by screen, then what goes in a week.
-import Site from '../layouts/Site.astro';
+// How it works: one week with the app. On a wide screen one phone stands still while the week
+// passes beside it, and its screen changes with every moment. On a phone, and without JavaScript,
+// every moment has a phone of its own.
 import Close from '../components/Close.astro';
-import Panel from '../components/Panel.astro';
+import Screen from '../components/Screen.astro';
 import { close } from '../copy/home';
-import { lead, loop, meta, pillars } from '../copy/how';
+import { after, lead, meta, moments, more, parts } from '../copy/how';
+import Site from '../layouts/Site.astro';
+import '../styles/story.css';
 ---
 
-<Site title={meta.title} description={meta.description}>
-  <main>
-    <header class="lead">
-      <p class="label">{lead.label}</p>
-      <h1>{lead.bold} <span>{lead.light}</span></h1>
-      <p class="intro">{lead.intro}</p>
-    </header>
-
-    <ol class="rows">
-      {
-        loop.steps.map((step, i) => (
-          <li>
-            <Panel shot={step.shot} alt={step.alt} flip={i % 2 === 1} eager={i === 0}>
-              <p class="num">0{i + 1}</p>
-              <h2>{step.name}</h2>
-              <p class="row-line">{step.line}</p>
-              {step.detail && <p>{step.detail}</p>}
-            </Panel>
-          </li>
-        ))
-      }
-    </ol>
-    <p class="after">{loop.after}</p>
-
-    <section class="block">
-      <h2 class="title">{pillars.title}</h2>
-      <ul class="rows">
+<Site title={meta.title} description={meta.description} wide>
+  <main class="story">
+    <div class="passing column">
+      <header class="words lead">
+        <h1>{lead.bold} <span>{lead.light}</span></h1>
+        <p class="text">{lead.intro}</p>
+      </header>
+      <ol>
         {
-          pillars.items.map((pillar, i) => (
-            <li>
-              <Panel shot={pillar.shot} alt={pillar.alt} flip={i % 2 === 0}>
-                <h3>{pillar.name}</h3>
-                <p class="row-line">{pillar.line}</p>
-                <ul class="points">
-                  {pillar.points.map((point) => (
-                    <li>{point}</li>
-                  ))}
-                </ul>
-              </Panel>
+          moments.map(({ bold, light, text, note, shot, alt }, i) => (
+            <li style={`--row:${i + 2}`}>
+              <div class="words">
+                <h2 class="heading">{bold} <span>{light}</span></h2>
+                <p class="text">{text}</p>
+                {note && <p class="note">{note}</p>}
+              </div>
+              <div class="screen">
+                <Screen src={shot} alt={alt} sizes="(max-width: 860px) 300px, 370px" eager={i === 0} />
+              </div>
             </li>
           ))
         }
-      </ul>
-      <p class="after">{pillars.foot}</p>
+      </ol>
+    </div>
+
+    <blockquote class="quote column"><p>{after}</p></blockquote>
+
+    <section class="parts column">
+      <h2 class="heading">{parts.bold} <span>{parts.light}</span></h2>
+      <dl>
+        {
+          parts.groups.map(({ name, unit, categories }) => (
+            <div>
+              <dt>
+                {name && <b>{name} </b>}
+                {unit}
+              </dt>
+              <dd>
+                {categories.map((category) => (
+                  <span style={`color:${category.color}`}>{category.name} </span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="links">
+        {more.map(({ label, href }) => <a class="more" href={href}>{label}</a>)}
+      </p>
     </section>
 
     <Close bold={close.bold} light={close.light} />
@@ -58,163 +66,235 @@ import { lead, loop, meta, pillars } from '../copy/how';
 </Site>
 
 <style>
-  h1,
-  h2,
-  h3,
-  p,
-  ol,
-  ul {
-    margin: 0;
-    padding: 0;
+  .passing {
+    /* As wide as the window is high enough for: the whole phone is always in view. */
+    --phone: min(370px, 32vw, (100vh - var(--header) - 48px) / 2.19);
   }
 
-  ol,
-  ul {
+  ol {
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
 
-  /* A word longer than its column breaks instead of running out of it. */
-  h1,
-  h2,
-  h3,
-  p,
-  li {
-    overflow-wrap: break-word;
-  }
-
-  /* The page's first words */
   .lead {
-    padding: 72px 72px 64px;
-  }
-
-  .label {
-    margin-bottom: 14px;
-    color: var(--ink-3);
-    font-size: 13px;
-    line-height: 1.5;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    padding: 72px 0 40px;
   }
 
   h1 {
-    color: var(--ink);
-    font-size: clamp(44px, 7.2vw, 88px);
-    line-height: 0.98;
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-size: clamp(52px, 7.2vw, 104px);
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
 
-  h1 span {
-    display: block;
-    font-weight: 300;
+  .lead .text {
+    max-width: 420px;
+    margin-top: 34px;
   }
 
-  .intro {
-    max-width: 34em;
-    margin-top: 28px;
-    font-size: 19px;
-    line-height: 1.5;
-  }
-
-  /* One panel per screen */
-  .rows {
+  li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 64px;
+    align-items: center;
+    padding: 60px 0;
+  }
+
+  .words .heading + .text {
+    max-width: 520px;
+    margin-top: 26px;
+  }
+
+  .note {
+    margin-top: 16px;
+    color: var(--ink-3);
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .screen :global(.phone) {
+    --w: var(--phone);
+  }
+
+  @media (min-width: 861px) {
+    /* One phone: all the screens lie on top of each other, and stay while the words pass. */
+    .passing[data-one] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 64px;
+    }
+
+    [data-one] ol,
+    [data-one] li {
+      display: contents;
+    }
+
+    [data-one] .words {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1;
+      grid-row: var(--row, 1);
+      justify-content: center;
+      min-height: 84vh;
+      padding: 0;
+    }
+
+    [data-one] .lead {
+      min-height: calc(100vh - var(--header));
+      padding-bottom: 60px;
+    }
+
+    [data-one] li:not([data-now]) .words {
+      opacity: 0.22;
+    }
+
+    [data-one] .screen {
+      position: sticky;
+      top: calc((100vh - var(--phone) * 2.19) / 2);
+      grid-column: 2;
+      grid-row: 1 / span 8;
+      align-self: start;
+      opacity: 0;
+    }
+
+    [data-one] li[data-now] .screen {
+      opacity: 1;
+    }
+
+    [data-one='moving'] .words {
+      transition: opacity 400ms ease-out;
+    }
+
+    [data-one='moving'] .screen {
+      transition: opacity 500ms ease-in-out;
+    }
+  }
+
+  .quote {
+    padding: 120px 0 160px;
+  }
+
+  .quote p {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  dl {
+    margin: 72px 0 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 24px;
+    padding: 30px 0 34px;
+    border-top: 1px solid var(--line-2);
   }
 
-  .num {
-    margin-bottom: 14px;
-    color: var(--olive);
-    font: 500 13px/1 var(--mono);
-    letter-spacing: 0.04em;
+  dt {
+    padding-top: 12px;
+    line-height: 26px;
   }
 
-  .rows h2,
-  .rows h3 {
+  dt b {
+    display: block;
     color: var(--ink);
-    font-size: clamp(32px, 4.2vw, 44px);
-    line-height: 1.05;
+    font-weight: var(--semibold);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.42em;
+    margin: 0;
+    font-size: clamp(34px, 4.72vw, 68px);
+    line-height: 1.2;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.038em;
   }
 
-  .row-line {
-    max-width: 22em;
-    margin-top: 14px;
-    color: var(--ink);
-    font-size: 19px;
-    line-height: 1.45;
-  }
-
-  .row-line + p {
-    max-width: 26em;
-    margin-top: 8px;
-  }
-
-  .points {
-    max-width: 30em;
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 36px;
     margin-top: 20px;
   }
 
-  .points li {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  .after {
-    max-width: 36em;
-    margin: 28px auto 0;
-    text-align: center;
-  }
-
-  /* Section headings */
-  .block {
-    padding-top: 152px;
-  }
-
-  .title {
-    margin-bottom: 48px;
-    color: var(--ink);
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    text-align: center;
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 860px) {
     .lead {
-      padding-left: 0;
-      padding-right: 0;
+      padding: 32px 0 72px;
     }
-  }
-
-  @media (max-width: 720px) {
-    .lead {
-      padding: 40px 0 48px;
-    }
-    .intro {
+    .lead .text {
       margin-top: 20px;
-      font-size: 17px;
     }
-    .rows {
-      gap: 16px;
+    li {
+      display: block;
+      padding: 0 0 72px;
     }
-    .row-line {
-      font-size: 17px;
+    .words .heading + .text {
+      margin-top: 16px;
     }
-    .block {
-      padding-top: 104px;
+    /* The phone fades out below what the words talk about. */
+    .screen {
+      --phone: min(300px, 78vw);
+      height: calc(var(--phone) * 1.36);
+      margin-top: 32px;
+      overflow: clip;
+      overflow-clip-margin: 1px;
+      -webkit-mask-image: linear-gradient(#000 78%, transparent);
+      mask-image: linear-gradient(#000 78%, transparent);
     }
-    .title {
-      margin-bottom: 32px;
-      text-align: left;
+    .screen :global(.phone) {
+      margin: 0 auto;
+      box-shadow: inset 0 0 0 1px var(--line-2);
     }
-    .after {
-      text-align: left;
+    .quote {
+      padding: 24px 0 104px;
+    }
+    dl {
+      margin-top: 36px;
+    }
+    dl > div {
+      display: block;
+      padding: 18px 0 22px;
+    }
+    dt {
+      padding: 0 0 6px;
+    }
+    dt b {
+      display: inline;
+    }
+    dd {
+      font-size: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-one='moving'] .words,
+    [data-one='moving'] .screen {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  // The moment in the middle of the window is the one the phone shows.
+  const passing = document.querySelector<HTMLElement>('.passing')!;
+  const moments = [...passing.querySelectorAll('li')];
+  const words = moments.map((moment) => moment.querySelector('.words')!);
+
+  function show() {
+    // Worked out from where the words stand, so a jump past all of them lands right too.
+    const now = words.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight / 2);
+    moments.forEach((moment, i) => moment.toggleAttribute('data-now', i === Math.max(0, now)));
+  }
+
+  passing.dataset.one = '';
+  show();
+  // Only from here on do the screens fade: the first one is simply there.
+  void passing.offsetHeight;
+  passing.dataset.one = 'moving';
+
+  const middle = new IntersectionObserver(show, { rootMargin: '-50% 0px -50% 0px' });
+  for (const part of passing.querySelectorAll('.words')) middle.observe(part);
+</script>
