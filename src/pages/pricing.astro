@@ -52,7 +52,14 @@ import { buying, free, lead, meta, pro, shows } from '../copy/pricing';
         <h2 class="panel-title">{shows.title}</h2>
         <p class="panel-line">{shows.line}</p>
         <ul class="points">
-          {shows.points.map((point) => <li>{point}</li>)}
+          {
+            shows.points.map((point) => (
+              <li>
+                <strong>{point.name}</strong>
+                {point.text}
+              </li>
+            ))
+          }
         </ul>
       </Panel>
       <p class="after">{shows.preview}</p>
@@ -191,6 +198,14 @@ import { buying, free, lead, meta, pro, shows } from '../copy/pricing';
     border-top: 1px solid var(--line);
     font-size: 15px;
     line-height: 1.5;
+  }
+
+  /* What Pro shows: the question, then what answers it, as on the app's Pro screen */
+  .points strong {
+    display: block;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
   }
 
   /* The two prices: the plan on the left, what it costs on the right */

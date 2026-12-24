@@ -45,11 +45,14 @@ export const shows = {
   title: 'Summary, with Pro',
   line: 'See whether your weeks stay whole.',
   points: [
-    'Practice, Mufreso and Supplements over the months, each against your plan',
-    'Every category week by week, next to what you planned for it',
-    'The weekdays that carry your routine',
-    'How your lifts progress, exercise by exercise',
-    'Export any range as text',
+    { name: 'What stays consistent', text: 'Week by week and by weekday, against your plan' },
+    { name: 'Where your time goes', text: 'Hours per practice, session length and time of day' },
+    {
+      name: 'How meals and supplements go',
+      text: 'Meals off plan, and food costs once you add prices',
+    },
+    { name: 'How your lifts progress', text: 'Exercise by exercise, over the months' },
+    { name: 'Export months at once', text: 'As plain text. Single days and weeks export free.' },
   ],
   preview:
     'To see it first, tap Preview Pro: the example weeks show a sample plan’s year, and nothing is saved.',
