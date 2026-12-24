@@ -91,7 +91,7 @@ export const groups: { name: string; items: Answer[] }[] = [
     items: [
       {
         q: 'What does Pro add?',
-        a: 'Summary for Practice, Mufreso and Supplements. Every week, logging, routines and Silence stay free. To see it first, tap Preview Pro with example weeks on the Pro screen or the Summary tab.',
+        a: 'Summary for Practice, Mufreso and Supplements. Every week, logging, routines and Silence stay free. To see it first, tap Preview Pro on the Pro screen or the Summary tab.',
         link: { label: 'Pricing', href: '/pricing/' },
       },
       {

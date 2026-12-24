@@ -52,7 +52,7 @@ export const shows = {
     'Export any range as text',
   ],
   preview:
-    'To see it first, tap Preview Pro with example weeks: they show a sample plan’s year, and nothing is saved.',
+    'To see it first, tap Preview Pro: the example weeks show a sample plan’s year, and nothing is saved.',
   shot: summary,
   alt: 'Summary: the share of planned practice sessions done in the last month, as a line over the weeks.',
 };
