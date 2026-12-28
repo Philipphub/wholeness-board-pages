@@ -344,7 +344,7 @@ const phone: Flow = {
       margin-top: 10px;
     }
     .app :global(.phone) {
-      --w: 300px;
+      --w: min(300px, 100vw - 2 * var(--side));
       margin: 26px auto 0;
     }
     .cut :global(.phone) {
