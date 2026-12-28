@@ -60,7 +60,7 @@ const phone: Flow = { ...level, width: 390, height: 408, y: 204, gap: 15, above:
       <p class="from"><WeekMark /> <b>{carries.from}</b></p>
       <svg class="arrow for-wide" viewBox="0 0 110 28"><path d="M1 14H108M95 2L108 14L95 26"></path></svg>
       <svg class="arrow for-phone" viewBox="0 0 24 56"><path d="M12 1V54M2 43L12 54L22 43"></path></svg>
-      {carries.copies.map((name) => <p class="copy"><WeekMark /> <span>{name}</span></p>)}
+      {carries.copies.map((name, i) => <p class="copy" style={`--copy:${i}`} data-light="whole"><WeekMark /> <span>{name}</span></p>)}
     </div>
   </section>
 
@@ -219,6 +219,17 @@ const phone: Flow = { ...level, width: 390, height: 408, y: 204, gap: 15, above:
 
   .copy:nth-of-type(4) :global(.week) {
     opacity: 0.36;
+  }
+
+  /* The next weeks are empty until they come into view. Then his fills them, one after the other. */
+  @media (prefers-reduced-motion: no-preference) {
+    .copy :global(.on) {
+      transition: fill 0.5s ease-out calc(250ms + var(--copy) * 450ms + var(--day) * 45ms);
+    }
+    .copy[data-waiting] :global(.on) {
+      fill: rgba(255, 255, 235, 0.04);
+      transition: none;
+    }
   }
 
   .arrow {
@@ -471,3 +482,7 @@ const phone: Flow = { ...level, width: 390, height: 408, y: 204, gap: 15, above:
     }
   }
 </style>
+
+<script>
+  import '../../scripts/light';
+</script>

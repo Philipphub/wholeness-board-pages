@@ -43,7 +43,7 @@ const dials = athlete.dials.map((dial, i) => {
 
 <div
   class:list={['dials', { alone: sets }]}
-  data-dials
+  data-light="whole"
   role="img"
   aria-label={alt ?? `${athlete.core} at the core. Around it five dials: ${dials.map(({ name }) => name).join(', ')}.${layer ? ` Around everything, ${athlete.layer}.` : ''}`}
 >
@@ -266,15 +266,5 @@ const dials = athlete.dials.map((dial, i) => {
 </style>
 
 <script>
-  for (const dials of document.querySelectorAll<HTMLElement>('[data-dials]')) {
-    dials.dataset.waiting = '';
-    new IntersectionObserver(
-      ([entry], observer) => {
-        if (!entry.isIntersecting) return;
-        delete dials.dataset.waiting;
-        observer.disconnect();
-      },
-      { threshold: 0.6 },
-    ).observe(dials);
-  }
+  import '../../scripts/light';
 </script>

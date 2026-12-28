@@ -1,7 +1,8 @@
 ---
 // Phil's ideal week as a table: minutes for what he practices, a tick for what he eats. It stands in
 // three places. The homepage groups it by idea, the ideal week's page adds the hours of each, and the
-// Silence Athlete's page shows the body alone, with what every row adds up to.
+// Silence Athlete's page shows the body alone, with what every row adds up to. On the homepage it fills
+// in once, when it comes into view: Silence first, then the body, then food.
 import { Image } from 'astro:assets';
 import { mufresoIdea, silenceAthlete, silencePractice } from '../copy/ideas';
 import { body, DAYS, food, hours, silence } from '../copy/my-week';
@@ -11,9 +12,14 @@ interface Props {
   sums?: boolean;
   /** Without the ideas and the food: the name of the fifth row, and where it leads. */
   own?: { row: string; color: string; long: string; short: string; href: string };
+  /** It fills in when it comes into view. */
+  fills?: boolean;
 }
 
-const { sums = false, own } = Astro.props;
+const { sums = false, own, fills = false } = Astro.props;
+
+/** When a day fills in, in milliseconds: idea by idea, row by row, from Monday to Sunday. */
+const when = (idea: number, row: number, day: number) => idea * 430 + row * 70 + day * 45;
 
 const groups = [
   { idea: silencePractice, rows: silence, sum: `${hours(...silence)} a week` },
@@ -22,7 +28,7 @@ const groups = [
 ];
 ---
 
-<table class:list={{ athlete: own }}>
+<table class:list={{ athlete: own }} data-light={fills ? 'whole' : undefined}>
   <caption class="unseen">Phil’s ideal week right now. Practice is in minutes.</caption>
   <thead>
     <tr>
@@ -39,7 +45,7 @@ const groups = [
     </tr>
   </thead>
   {
-    groups.map(({ idea, rows, sum }) => (
+    groups.map(({ idea, rows, sum }, g) => (
       <tbody>
         {rows.map((row, i) => (
           <tr style={`--color:${row.color}`}>
@@ -57,8 +63,11 @@ const groups = [
             <th class="row" scope="row">
               {row.name}
             </th>
-            {row.days.map((day) => (
-              <td class:list={['day', { on: day }]}>
+            {row.days.map((day, d) => (
+              <td
+                class:list={['day', { on: day }]}
+                style={fills && day ? `--when:${when(g, i, d)}ms` : undefined}
+              >
                 {day === true ? (
                   <svg viewBox="0 0 20 20" role="img" aria-label="Yes">
                     <path d="M4 10.5L8.2 14.6L16 6" />
@@ -192,6 +201,20 @@ const groups = [
 
   .on {
     background: var(--color);
+  }
+
+  /* An empty day takes its colour, and what stands in it comes with it. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-light] .on {
+      transition:
+        background-color 0.5s ease-out var(--when),
+        color 0.5s ease-out var(--when);
+    }
+    [data-waiting] .on {
+      background: rgba(255, 255, 235, 0.04);
+      color: transparent;
+      transition: none;
+    }
   }
 
   .day svg {
@@ -334,3 +357,7 @@ const groups = [
     }
   }
 </style>
+
+<script>
+  import '../scripts/light';
+</script>

@@ -1,6 +1,6 @@
 ---
-// The end of the homepage and of the pages in depth: the whole again, one line, and the sit. The
-// page has to carry Sit.astro once.
+// The end of the homepage and of the pages in depth: the whole again, with the lights that drift
+// around it as on the first screen, one line, and the sit. The page has to carry Sit.astro once.
 import { Image } from 'astro:assets';
 import sphere from '../assets/art/sphere.webp';
 import type { Flow } from '../lines';
@@ -29,6 +29,9 @@ const wide: Flow = {
   gap: 20,
   step: 24,
   fade: [0.3, 0.05],
+  drift: {
+    lights: [[-1, 0.04], [1, 0.04], [-3, 0.18], [4, 0.3], [-2, 0.46], [1, 0.48], [3, 0.62], [-4, 0.74], [2, 0.88]],
+  },
 };
 const phone: Flow = {
   kind: 'flow',
@@ -42,6 +45,7 @@ const phone: Flow = {
   gap: 14,
   step: 12,
   fade: [0.36, 0.05],
+  drift: { lights: [[-1, 0.1], [1, 0.1], [-3, 0.36], [2, 0.6], [-2, 0.62], [4, 0.84]] },
 };
 ---
 

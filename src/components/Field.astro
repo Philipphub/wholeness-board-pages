@@ -1,11 +1,11 @@
 ---
 // The line field (src/lines.ts), as wide as the window: it fades out at both edges. With `moves`
 // it follows the scroll; until then, and without JavaScript, it is drawn finished.
-import { flowLines, tornLine, tornLines, type Flow, type Torn } from '../lines';
-import type { Drawn } from '../lines-loud';
+import { drifts, flowLines, tornLine, tornLines, type Flow, type Torn } from '../lines';
+import { stormLines, type Drawn, type Eye } from '../lines-loud';
 
 interface Props {
-  field: Flow | Torn | Drawn;
+  field: Flow | Torn | Eye | Drawn;
   moves?: boolean;
   class?: string;
 }
@@ -22,11 +22,25 @@ const run = (from: number, to: number, i: number) => {
     `--time:${time.toFixed(1)}s;--lead:${(-time * ((i * 0.37) % 1)).toFixed(1)}s`
   );
 };
+
+/** A drifting light has no hard ends: faint dashes with the same middle, each shorter than the last. */
+const wide = field.width > 1000;
+const GLOW = [1, 0.8, 0.61, 0.43, 0.26, 0.1].map((share) => share * (wide ? 260 : 116));
+const slow = wide ? 52 : 20;
+const drifting = field.kind === 'flow' ? drifts(field) : [];
+const drift = ({ start, end, lead }: (typeof drifting)[number], long: number) => {
+  const time = (end - start) / slow;
+  return (
+    `--long:${long.toFixed(0)}px;--start:${(long / 2 - start).toFixed(0)}px;--end:${(long / 2 - end).toFixed(0)}px;` +
+    `--time:${time.toFixed(1)}s;--lead:${(-time * lead).toFixed(1)}s`
+  );
+};
 ---
 
 <div
-  class:list={['field', className]}
+  class:list={['field', { lit: drifting.length }, className]}
   data-field={moves ? JSON.stringify(field) : undefined}
+  data-lights={field.kind === 'torn' || drifting.length ? '' : undefined}
   aria-hidden="true"
   style={`--drawn: ${field.width}px`}
   {...rest}
@@ -37,8 +51,8 @@ const run = (from: number, to: number, i: number) => {
         flowLines(field).map(({ d, opacity }) => <path d={d} opacity={opacity.toFixed(3)} />)
     }
     {
-      field.kind === 'drawn' &&
-        field.lines.map(({ d, opacity, bold }) => (
+      (field.kind === 'drawn' || field.kind === 'storm') &&
+        (field.kind === 'storm' ? stormLines(field) : field.lines).map(({ d, opacity, bold }) => (
           <path d={d} opacity={opacity.toFixed(3)} style={bold && `stroke-width:${bold}`} />
         ))
     }
@@ -69,6 +83,13 @@ const run = (from: number, to: number, i: number) => {
         ))
     }
   </svg>
+  {
+    drifting.length > 0 && (
+      <svg class="drift" viewBox={`0 0 ${field.width} ${field.height}`}>
+        {drifting.map((light) => GLOW.map((long) => <path d={light.d} style={drift(light, long)} />))}
+      </svg>
+    )
+  }
 </div>
 
 <style>
@@ -146,6 +167,45 @@ const run = (from: number, to: number, i: number) => {
 
   .field[data-live] .light {
     animation: race var(--time) var(--lead) linear infinite;
+  }
+
+  /* The lights that drift lie over the lines, in a layer of their own, so the lines are not drawn
+     again with every step. Nobody sees them until field.ts lets them go. */
+  .lit {
+    display: grid;
+  }
+
+  .lit svg {
+    grid-area: 1 / 1;
+  }
+
+  .drift {
+    opacity: 0;
+    transition: opacity 2.4s ease-out;
+    will-change: opacity;
+  }
+
+  .drift path {
+    vector-effect: none;
+    stroke-width: 1.2;
+    stroke-dasharray: var(--long) 9000px;
+    stroke-dashoffset: var(--start);
+    opacity: 0.115;
+    animation: race var(--time) var(--lead) linear infinite paused;
+  }
+
+  .field[data-live] .drift {
+    opacity: 1;
+  }
+
+  .field[data-live] .drift path {
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drift {
+      display: none;
+    }
   }
 
   @keyframes race {
