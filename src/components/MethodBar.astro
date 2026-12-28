@@ -180,7 +180,7 @@ const depths = idea && [
     }
   }
 
-  /* The pictures leave before the names do. */
+  /* All the names have to fit in one row: the pictures leave before the names do. */
   @media (max-width: 1360px) {
     .inside img,
     .inside :global(svg) {
@@ -191,7 +191,8 @@ const depths = idea && [
     }
   }
 
-  /* Where all the names no longer fit, they run on past the edge, to swipe. */
+  /* Where all the names no longer fit, they run on past the edge, to swipe. That leaves room for
+     the pictures again. */
   @media (max-width: 1080px) {
     .inside {
       width: auto;
@@ -201,6 +202,20 @@ const depths = idea && [
     }
     .inside > nav:first-child {
       padding: 0 var(--side);
+    }
+    .inside > nav:first-child a {
+      gap: 8px;
+    }
+    .inside img,
+    .inside :global(svg) {
+      display: block;
+    }
+    .inside img {
+      height: 20px;
+    }
+    .inside :global(svg) {
+      width: 24px;
+      height: 18px;
     }
     /* What swipes sideways also moves up and down if anything stands out below it, even 1px. */
     .inside > nav:first-child a[aria-current]::after {
