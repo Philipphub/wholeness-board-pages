@@ -7,7 +7,10 @@ export const meta = {
 
 export const lead = {
   bold: 'Wholeness is already in you.',
-  light: 'This is one way to live it.',
+  light: 'This\u00a0is\u00a0one\u00a0way to\u00a0live\u00a0it.',
 };
 
-export const quote = ['Start with Silence. Ask the question.', 'And trust what emerges.'];
+export const end = {
+  bold: 'Start with Silence. Ask\u00a0the\u00a0question.',
+  light: 'And trust what\u00a0emerges.',
+};

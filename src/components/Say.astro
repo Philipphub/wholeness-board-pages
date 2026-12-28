@@ -1,0 +1,15 @@
+---
+// The words under a heading: first what most people know or hear, quiet, then what this page says
+// to it, bright. Its children are small text or links that belong to them.
+import type { Say } from '../copy/ideas';
+
+type Props = Say;
+
+const { quiet, clear } = Astro.props;
+---
+
+<div class="say">
+  {quiet && <p class="text">{quiet}</p>}
+  {clear && <p class="text clear">{clear}</p>}
+  <slot />
+</div>

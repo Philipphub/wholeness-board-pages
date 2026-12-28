@@ -1,11 +1,10 @@
-// The words of Mufreso in depth, from docs/method/mufreso-in-depth.md in the app repo. Phil speaks
-// here himself. A paragraph may hold <b>.
+// The words of Mufreso in depth. Phil speaks here himself. A paragraph may hold <b>.
 import type { ImageMetadata } from 'astro';
 import blend from '../assets/kitchen/blend.jpg';
 import boil from '../assets/kitchen/boil.jpg';
 import soak from '../assets/kitchen/soak.jpg';
 import type { DeepCopy } from './ideas';
-import { mufresoIdea, silenceAthlete } from './ideas';
+import { mufresoIdea, silencePractice } from './ideas';
 
 export const page: DeepCopy = {
   meta: {
@@ -14,23 +13,22 @@ export const page: DeepCopy = {
       'Mufreso in depth: how Phil eats healthy without a diet, with a few jars, a full freezer and something liquid, so eating well stays easy for a lifetime.',
   },
   idea: mufresoIdea,
-  color: 'var(--mobility)',
   title: { bold: 'I don’t diet.', light: 'I build infrastructure that lasts.' },
-  answer: 'Eat healthy for a lifetime.',
+  answer: 'Eat well for life.',
   by: 'By Phil, 5 minutes to read',
   question: 'What should I eat?',
   opening:
     'Many people try one diet after another and quit each time. Mufreso is not a diet. It builds eating habits that last, because it stays easy: you stock good ingredients, add liquid, and eat.',
   intro:
     'I’ve done parts of it for more than ten years, and all of it for more than two. I no longer stand there every day wondering what to eat and how to prepare it. I only maintain the system. That’s a huge relief for my mind.',
-  end: { bold: 'Eat healthy', light: 'for a lifetime.' },
-  next: { label: 'Next, in depth', to: silenceAthlete, href: '/method/silence-athlete/in-depth/' },
+  end: { bold: 'Eat well', light: 'for life.' },
+  next: { label: 'Next, in depth', to: silencePractice, href: '/method/silence-practice/in-depth/' },
 };
 
 export const problem = {
   id: 'problem',
-  short: 'The problem',
-  title: 'Out of sync',
+  short: 'Eat well',
+  title: 'Eat well in a world built against it',
   before: [
     'We live in a modern world that is out of sync with our natural eating habits. Unhealthy foods are not only common, they’re almost encouraged. That pressure is almost invisible, and it pushes us toward poor eating habits without us even realizing it.',
   ],
@@ -49,8 +47,8 @@ export const day = [
 
 export const ingredients = {
   id: 'ingredients',
-  short: 'Ingredients',
-  title: 'Ingredients, not meals',
+  short: 'No more wondering',
+  title: 'No more wondering what to cook',
   before: [
     'Most of us ask: what meal should I cook today? I flip that thinking around and start with the ingredients. The system takes care of them and forms the meals.',
   ],
@@ -72,8 +70,8 @@ export const jars = {
 
 export const storage = {
   id: 'storage',
-  short: 'Storage',
-  title: 'Food that waits for you',
+  short: 'Food that waits for you',
+  title: 'Good food that\u00a0waits\u00a0for\u00a0you',
   before: [
     'The dry ingredients go into jars. Fruit, vegetables and herbs go into the freezer, right after grocery shopping. After that, nothing forces you to use them quickly.',
   ],
@@ -84,15 +82,15 @@ export const storage = {
 };
 
 export const freezer = {
-  bold: 'If the freezer is empty,',
+  bold: 'If the freezer\nis empty,',
   light: 'the system breaks.',
-  alt: 'Phil’s open freezer: three drawers full of frozen fruit, vegetables and herbs.',
+  alt: 'A freezer drawer from above, full of frozen mango, berries, apple, vegetables and herbs in clear boxes.',
 };
 
 export const liquid = {
   id: 'liquid',
-  short: 'Liquid',
-  title: 'Just add liquid',
+  short: 'Real meals',
+  title: 'Real meals without cooking skills',
   before: [
     'Muesli, smoothie and one-pot have one thing in common: they are all liquid-based. So you put ingredients together instead of doing complex cooking. And there is one for each part of the day.',
   ],
@@ -124,8 +122,8 @@ export const meals: { verb: string; line: string; src: ImageMetadata; alt: strin
 
 export const system = {
   id: 'one-system',
-  short: 'One system',
-  title: 'One system',
+  short: 'One system that lasts',
+  title: 'Four simple parts, one system that lasts',
   before: [
     'None of this is new. On its own, each part is pretty ordinary. But when you combine them, you get one seamless setup. I took the first letters and put them together: <b>Mu</b>esli, <b>Fre</b>ezer, <b>S</b>moothie, <b>O</b>ne-pot.',
   ],
@@ -143,8 +141,8 @@ export const flow = {
 
 export const onePot = {
   id: 'one-pot',
-  short: 'One pot',
-  title: 'How much fits into one pot',
+  short: 'Better, not more work',
+  title: 'Eat better without\u00a0more\u00a0work',
   before: [
     'When everything is already waiting, dried or frozen, one more ingredient costs almost no extra effort. So over time, my meals kept growing. This is what one evening can look like for me now.',
   ],
@@ -195,8 +193,8 @@ export const pot = {
 
 export const restocking = {
   id: 'restocking',
-  short: 'Restocking',
-  title: 'Cut, freeze, restock',
+  short: 'One hour on the weekend',
+  title: 'One hour on the\u00a0weekend keeps\u00a0it\u00a0running',
   before: [
     'The beginning takes the most effort: you find your ingredients and set up your jars and containers. Once everything is in place, it runs. On the weekend I refill what is empty. That takes me thirty minutes to an hour.',
     'The one skill you need is some basic cutting, for the fruit that goes into the freezer. That’s it.',
@@ -214,8 +212,8 @@ export const restock = {
 
 export const twenty = {
   id: 'other-twenty',
-  short: 'The other 20%',
-  title: 'Gummy bears included',
+  short: 'Friends and gummy bears',
+  title: 'Room for friends and\u00a0gummy\u00a0bears',
   before: [
     'You don’t have to do everything. If you meet a friend in the evening, have your muesli and your smoothie, and skip the one-pot. Your ingredients will change over the years, too. The system stays.',
   ],
@@ -231,8 +229,8 @@ export const shares = {
 
 export const story = {
   id: 'story',
-  short: 'How it grew',
-  title: 'How it grew',
+  short: 'One piece at a time',
+  title: 'Build it one\u00a0piece at\u00a0a\u00a0time',
   before: [
     'The pieces came together gradually, one by one. Muesli came first, more than ten years ago, then the smoothie, then a freezer of its own. The one-pot came last and made it complete. Silence played a crucial role in this. It led me to discover the method.',
   ],

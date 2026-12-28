@@ -3,8 +3,9 @@
 // short page and the same idea in depth. It moves away while you read and comes back when you
 // scroll up. Without JavaScript it stands at the top.
 import { Image } from 'astro:assets';
-import { idealWeek, ideas, inDepth } from '../copy/ideas';
+import { idealWeek, ideas, inDepth, wholenessHub } from '../copy/ideas';
 import { method } from '../site';
+import HubMark from './HubMark.astro';
 import WeekMark from './WeekMark.astro';
 
 const path = Astro.url.pathname;
@@ -34,6 +35,10 @@ const depths = idea && [
       <a href={idealWeek.href} aria-current={here(idealWeek.href)}>
         <WeekMark />
         {idealWeek.name}
+      </a>
+      <a href={wholenessHub.href} aria-current={here(wholenessHub.href)}>
+        <HubMark tiny />
+        {wholenessHub.name}
       </a>
     </nav>
     {
@@ -111,8 +116,8 @@ const depths = idea && [
     height: 22px;
   }
 
-  .inside :global(.week) {
-    width: 25px;
+  .inside :global(svg) {
+    width: 26px;
     height: 20px;
   }
 
@@ -166,9 +171,10 @@ const depths = idea && [
     }
   }
 
-  @media (max-width: 1080px) {
+  /* The pictures leave before the names do. */
+  @media (max-width: 1360px) {
     .inside img,
-    .inside :global(.week) {
+    .inside :global(svg) {
       display: none;
     }
     .inside > nav:first-child {
@@ -176,8 +182,8 @@ const depths = idea && [
     }
   }
 
-  @media (max-width: 860px) {
-    /* The names run on past the edge, to swipe. */
+  /* Where all the names no longer fit, they run on past the edge, to swipe. */
+  @media (max-width: 1080px) {
     .inside {
       width: auto;
       height: 52px;
@@ -185,7 +191,7 @@ const depths = idea && [
       scrollbar-width: none;
     }
     .inside > nav:first-child {
-      padding: 0 var(--gutter);
+      padding: 0 var(--side);
     }
     .inside .depths {
       display: none;

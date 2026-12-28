@@ -8,21 +8,20 @@ import green from '../../../assets/art/splinter-mufreso-2.webp';
 import silence from '../../../assets/art/silence.webp';
 import blue from '../../../assets/art/splinter-silence-2.webp';
 import Chapter from '../../../components/Chapter.astro';
+import Covered from '../../../components/Covered.astro';
 import Field from '../../../components/Field.astro';
-import Ring from '../../../components/Ring.astro';
+import Seasons from '../../../components/Seasons.astro';
+import Storm from '../../../components/Storm.astro';
 import Dials from '../../../components/home/Dials.astro';
 import * as copy from '../../../copy/silence-athlete-in-depth';
 import DeepPage from '../../../layouts/DeepPage.astro';
-import { broken, storm, surface } from '../../../lines-loud';
+import { broken, surface } from '../../../lines-loud';
 
-const { health, market, maxed, tuned, seasons } = copy;
+const { health, market, maxed, tuned } = copy;
 const splinters = [amber, green, blue];
-const percent = (share: number) => `${Math.round(share * 1000) / 10}%`;
 
 const surfaceWide = surface(1440, 640, 34, 1, 420);
 const surfacePhone = surface(390, 220, 18, 0.42, -60);
-const stormWide = storm({ width: 1440, height: 760, x: 720, y: 380, radius: 245, count: 22, gap: 17, scale: 1 });
-const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144, count: 17, gap: 13, scale: 0.5 });
 ---
 
 <DeepPage page={copy.page} chapters={copy.chapters}>
@@ -84,33 +83,12 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
   <Chapter chapter={copy.vessel}>
     <div class="storm" data-wide>
       <h3 class="heading column">{copy.storm.bold} <span>{copy.storm.light}</span></h3>
-      <div class="scene for-wide">
-        <Field class="soft" field={stormWide} />
-        <div class="stage" style="--drawn:1440px;aspect-ratio:1440/760">
-          <div class="eye"><Ring glow sizes="200px" /></div>
-        </div>
-      </div>
-      <div class="scene for-phone">
-        <Field class="soft" field={stormPhone} />
-        <div class="stage" style="--drawn:390px;aspect-ratio:390/420">
-          <div class="eye"><Ring glow sizes="140px" /></div>
-        </div>
-      </div>
+      <Storm />
     </div>
   </Chapter>
 
   <Chapter chapter={copy.sports}>
-    <ul class="covered column" data-wide>
-      {
-        copy.covered.map(({ name, color, share, note }) => (
-          <li style={`--color:${color}`}>
-            <b>{name}</b>
-            <span class="bar"><span style={`width:${percent(share)}`} /></span>
-            <span class="note">{note}</span>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="covered column" data-wide><Covered shares={copy.covered} /></div>
   </Chapter>
 
   <Chapter chapter={copy.room}>
@@ -127,22 +105,8 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
       </ul>
     </div>
     <div class="seasons" slot="under">
-      {
-        seasons.bars.map(({ name, inside }) => (
-          <div>
-            <span>{name}</span>
-            <div class="year">
-              <span class="inside" style={`flex-grow:${inside}`}>{seasons.inside}</span>
-              <span class="outside" style={`flex-grow:${1 - inside}`}>
-                {/* In winter the room outside is too narrow for the word. */}
-                <span class:list={{ unseen: inside > 0.8 }}>
-                  {seasons.outside.short}<span class="for-wide">{seasons.outside.rest}</span>
-                </span>
-              </span>
-            </div>
-          </div>
-        ))
-      }
+      <Seasons deep />
+      <a class="more" href={copy.build.href}>{copy.build.label}</a>
     </div>
   </Chapter>
 
@@ -183,15 +147,6 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
   .surface > * {
     grid-area: 1 / 1;
     min-width: 0;
-  }
-
-  /* They begin where the words end. */
-  .surface :global(.fast) {
-    --drawing: min(100vw, 1440px);
-    --from: calc((100vw - var(--drawing)) / 2 + 0.42 * var(--drawing));
-    --to: calc((100vw - var(--drawing)) / 2 + 0.68 * var(--drawing));
-    -webkit-mask-image: linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(100% - 4 * var(--edge)), transparent calc(100% - var(--edge)));
-    mask-image: linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(100% - 4 * var(--edge)), transparent calc(100% - var(--edge)));
   }
 
   .pulls {
@@ -328,63 +283,13 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
     text-align: center;
   }
 
-  .storm .scene {
-    margin-top: 40px;
-  }
-
-  .eye {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 30.56%;
-    translate: -50% -50%;
-  }
-
-  .for-phone .eye {
-    width: 65.1%;
+  .storm .heading {
+    margin-bottom: 40px;
   }
 
   /* 6 What a sport covers */
   .covered {
     padding: 72px 0 132px;
-  }
-
-  .covered li {
-    display: grid;
-    grid-template-columns: minmax(0, 264fr) minmax(0, 640fr) minmax(0, 344fr);
-    align-items: center;
-    min-height: 92px;
-    border-bottom: 1px solid rgba(255, 255, 235, 0.12);
-  }
-
-  .covered li:first-child {
-    border-top: 1px solid rgba(255, 255, 235, 0.12);
-  }
-
-  .covered b {
-    color: var(--color);
-    font-size: clamp(28px, 2.78vw, 40px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-  }
-
-  .bar {
-    height: 20px;
-    border-radius: 10px;
-    background: rgba(247, 247, 242, 0.08);
-  }
-
-  .bar span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color);
-  }
-
-  .note {
-    padding-left: clamp(24px, 3.3vw, 48px);
-    font-size: 19px;
-    line-height: 28px;
   }
 
   /* 7 The room */
@@ -428,44 +333,13 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
   }
 
   .seasons {
-    display: grid;
-    gap: 24px;
     padding-top: 44px;
+  }
+
+  .seasons .more {
+    margin-top: 26px;
     font-size: 17px;
-    line-height: 24px;
-  }
-
-  .year {
-    display: flex;
-    gap: 6px;
-    margin-top: 14px;
-    color: var(--ink);
-    font-weight: var(--semibold);
-  }
-
-  .year > span {
-    flex-basis: 0;
-    min-width: 0;
-    height: 56px;
-    border-radius: 12px;
-    line-height: 56px;
-    white-space: nowrap;
-  }
-
-  .inside {
-    padding-left: 20px;
-    background: var(--strength);
-    color: var(--olive-ink);
-  }
-
-  .outside {
-    position: relative;
-    border: 1px solid rgba(247, 247, 242, 0.32);
-    line-height: 54px !important;
-  }
-
-  .outside > span:not(.unseen) {
-    padding-left: 20px;
+    line-height: 26px;
   }
 
   @media (max-width: 1100px) {
@@ -542,29 +416,12 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
     .storm {
       padding: 64px 0 28px;
     }
-    .storm .scene {
-      margin-top: 24px;
+    .storm .heading {
+      margin-bottom: 24px;
     }
 
     .covered {
       padding: 40px 0 28px;
-    }
-    .covered li {
-      grid-template-columns: 1fr auto;
-      gap: 12px 16px;
-      align-items: baseline;
-      padding: 16px 0 20px;
-      border-bottom: 0;
-      border-top: 1px solid rgba(255, 255, 235, 0.12);
-    }
-    .covered .bar {
-      grid-area: 2 / 1 / auto / -1;
-      height: 16px;
-    }
-    .note {
-      padding: 0;
-      font-size: 16px;
-      line-height: 24px;
     }
 
     .room {
@@ -592,17 +449,10 @@ const stormPhone = storm({ width: 390, height: 420, x: 195, y: 210, radius: 144,
     }
 
     .seasons {
-      gap: 18px;
       padding-top: 32px;
-      font-size: 16px;
-      line-height: 22px;
     }
-    .year {
-      margin-top: 10px;
-    }
-    .inside,
-    .outside > span:not(.unseen) {
-      padding-left: 14px;
+    .seasons .more {
+      margin-top: 20px;
     }
   }
 </style>

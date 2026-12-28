@@ -1,9 +1,11 @@
 ---
-// What opens under "Method" in the menu: the three ideas and the ideal week, each with its picture.
+// What opens under "Method" in the menu: the three ideas, the ideal week and the Hub, each with its
+// picture.
 // On a phone the same links stand inside the open menu.
 import { Image } from 'astro:assets';
-import { idealWeek, ideas } from '../copy/ideas';
+import { idealWeek, pages } from '../copy/ideas';
 import { method } from '../site';
+import HubMark from './HubMark.astro';
 import WeekMark from './WeekMark.astro';
 
 interface Props {
@@ -20,19 +22,21 @@ const { here } = Astro.props;
   </a>
   <ul>
     {
-      [...ideas, idealWeek].map((idea) => (
+      pages.map((idea) => (
         <li>
           <a href={idea.href} aria-current={here(idea.href)}>
             <span class="mark">
               {'stone' in idea ? (
                 <Image src={idea.stone} alt="" widths={[96, 192, 288]} sizes="96px" />
-              ) : (
+              ) : idea === idealWeek ? (
                 <WeekMark />
+              ) : (
+                <HubMark />
               )}
             </span>
             <span>
               <b>{idea.name}</b>
-              <span class="line">{idea.short}</span>
+              <span class="line">{idea.menu}</span>
             </span>
           </a>
         </li>
@@ -45,7 +49,7 @@ const { here } = Astro.props;
   .panel {
     inset: calc(var(--header) - 8px) max((100vw - 1248px) / 2, var(--side)) auto auto;
     position: absolute;
-    width: min(960px, 100vw - 2 * var(--side));
+    width: min(1190px, 100vw - 2 * var(--side));
     margin: 0;
     padding: 20px;
     border: 1px solid var(--line-2);
@@ -65,7 +69,7 @@ const { here } = Astro.props;
 
   ul {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     margin: 0;
     padding: 0;
@@ -94,7 +98,7 @@ const { here } = Astro.props;
     height: 96px;
   }
 
-  .mark :global(.week) {
+  .mark :global(svg) {
     width: 112px;
     height: auto;
   }
@@ -155,9 +159,9 @@ const { here } = Astro.props;
     }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -193,8 +197,11 @@ const { here } = Astro.props;
     .mark :global(img) {
       height: 38px;
     }
-    .mark :global(.week) {
+    .mark :global(svg) {
       width: 40px;
+    }
+    .mark :global(.hub) {
+      --wall: 13;
     }
     b {
       font-size: 17px;

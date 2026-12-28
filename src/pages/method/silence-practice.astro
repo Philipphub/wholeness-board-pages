@@ -1,18 +1,77 @@
 ---
-// Silence practice. Its picture is the dark room with one dot, and the one-minute sit starts there.
+// Silence practice, for two minutes: nothing to do wrong, a free mind, the sunrise that does the work,
+// the compass that finds north, and how to begin. In its dark room the one-minute sit starts.
+import compassWide from '../../assets/light/compass.jpg';
+import compassPhone from '../../assets/light/compass-phone.jpg';
+import sunrise from '../../assets/light/sunrise.jpg';
+import sunrisePhone from '../../assets/light/sunrise-phone.jpg';
+import Before from '../../components/Before.astro';
 import Dot from '../../components/Dot.astro';
+import Light from '../../components/Light.astro';
+import Points from '../../components/Points.astro';
+import Rules from '../../components/Rules.astro';
+import Say from '../../components/Say.astro';
 import Sit from '../../components/Sit.astro';
 import SitButton from '../../components/SitButton.astro';
 import { silencePractice } from '../../copy/ideas';
-import { page, room, safety } from '../../copy/silence-practice';
+import * as copy from '../../copy/silence-practice';
 import IdeaPage from '../../layouts/IdeaPage.astro';
+
+const { wrong, free, radiance, compass, start, room } = copy;
 ---
 
-<IdeaPage page={page} stone={silencePractice.stone}>
-  <section class="safety column" slot="first">
-    <h2>{safety.title}</h2>
-    <p>{safety.text}</p>
+<IdeaPage page={copy.page} stone={silencePractice.stone}>
+  <section class="part column">
+    <h2 class="heading">{wrong.title}</h2>
+    <Say {...wrong} />
+    <Points points={wrong.points} />
   </section>
+
+  <section class="part beside column">
+    <div>
+      <h2 class="heading">{free.title}</h2>
+      <Say {...free} />
+    </div>
+    <Rules lines={free.lines} />
+  </section>
+
+  <section class="radiance">
+    <div class="words column">
+      <h2 class="heading">{radiance.title}</h2>
+      <p class="text clear">{radiance.text}</p>
+    </div>
+    <Light wide={sunrise} phone={sunrisePhone} alt="" />
+  </section>
+
+  <section class="compass">
+    <div class="words column">
+      <h2 class="heading">{compass.bold} <span>{compass.light}</span></h2>
+      <Say {...compass}><a class="more" href={compass.more.href}>{compass.more.label}</a></Say>
+    </div>
+    <div class="needle"><Light wide={compassWide} phone={compassPhone} alt="" /></div>
+  </section>
+
+  <section class="part start column">
+    <h2 class="heading">{start.bold} <span>{start.light}</span></h2>
+    <Say {...start} />
+    <ol class="steps" role="list">
+      {
+        start.steps.map(({ when, title, text, share }) => (
+          <li>
+            <div class="bar">
+              <span style={`width:${(share * 100).toFixed(2)}%`} />
+            </div>
+            <p>{when}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="text clear after">{start.after}</p>
+  </section>
+
+  <Before {...copy.safety} />
 
   <section class="room">
     <Dot />
@@ -26,25 +85,77 @@ import IdeaPage from '../../layouts/IdeaPage.astro';
 </IdeaPage>
 
 <style>
-  .safety {
+  .radiance {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 340fr) minmax(0, 860fr);
-    gap: 48px;
-    margin-bottom: 120px;
-    padding: 28px 0;
-    border-block: 1px solid var(--line-2);
-    font-size: 18px;
-    line-height: 28px;
   }
 
-  .safety h2 {
-    color: var(--ink);
-    font-size: inherit;
-    font-weight: var(--semibold);
+  .radiance > :global(*) {
+    grid-area: 1 / 1;
   }
 
-  .safety p {
-    max-width: 760px;
+  .radiance .words {
+    z-index: 1;
+    padding-top: 110px;
+    text-align: center;
+  }
+
+  .radiance .heading {
+    max-width: 660px;
+    margin-inline: auto;
+  }
+
+  .radiance .text {
+    max-width: 700px;
+    margin: 26px auto 0;
+  }
+
+  .radiance > :global(.light) {
+    margin-top: 100px;
+  }
+
+  .compass {
+    --w: min(100vw, 1440px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 760px;
+    overflow: clip;
+  }
+
+  .compass .words {
+    z-index: 1;
+  }
+
+  .compass :global(.say) {
+    max-width: 560px;
+  }
+
+  .needle {
+    position: absolute;
+    left: calc(50% - var(--w) / 12);
+    top: 50%;
+    width: calc(var(--w) * 2 / 3);
+    translate: 0 -50%;
+  }
+
+  .bar {
+    height: 4px;
+    margin-bottom: 28px;
+    border-radius: 2px;
+    background: rgba(255, 255, 235, 0.16);
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--silence);
+  }
+
+  .after {
+    max-width: 620px;
+    margin-top: 64px;
   }
 
   .room {
@@ -52,26 +163,67 @@ import IdeaPage from '../../layouts/IdeaPage.astro';
     flex-direction: column;
     align-items: center;
     gap: 40px;
-    margin-bottom: 120px;
+    margin-bottom: 60px;
     padding: 180px 0 152px;
     background: linear-gradient(var(--bg), transparent 24%, transparent 80%, var(--bg)), #000;
   }
 
-  @media (max-width: 860px) {
-    .safety {
-      display: block;
-      margin-bottom: 72px;
-      padding: 20px 0;
-      font-size: 16px;
-      line-height: 25px;
+  @media (max-width: 1100px) and (min-width: 861px) {
+    .compass :global(.say) {
+      max-width: 46%;
     }
-    .safety p {
-      margin-top: 4px;
+  }
+
+  @media (max-width: 860px) {
+    .radiance,
+    .compass {
+      display: block;
+      min-height: 0;
+    }
+    .radiance .words {
+      padding-top: 96px;
+      text-align: left;
+    }
+    .radiance .heading {
+      max-width: none;
+    }
+    .radiance .text {
+      margin: 20px 0 0;
+    }
+    .radiance > :global(.light) {
+      margin-top: 20px;
+    }
+    .compass {
+      padding-top: 56px;
+    }
+    .compass :global(.say) {
+      max-width: none;
+    }
+    .needle {
+      position: static;
+      width: auto;
+      translate: none;
+    }
+    .start {
+      padding-top: 64px !important;
+    }
+    .bar {
+      margin-bottom: 20px;
+    }
+    .after {
+      margin-top: 40px;
     }
     .room {
-      gap: 28px;
-      margin-bottom: 72px;
-      padding: 64px 0 96px;
+      gap: 32px;
+      margin-bottom: 0;
+      padding: 90px 0 96px;
+    }
+    .room .quote p {
+      font-size: min(32px, 8.2vw);
+      line-height: 1.25;
+    }
+    .room > :global(.pill) {
+      width: min(100% - 2 * var(--side), 480px);
     }
   }
 </style>

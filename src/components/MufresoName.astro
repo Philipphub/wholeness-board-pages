@@ -1,5 +1,5 @@
 ---
-// Mufreso, spelled out: the four parts it is named after, large. On the homepage and on its page.
+// Mufreso, spelled out: the four parts it is named after, on the homepage.
 import { mufreso } from '../copy/home';
 ---
 
@@ -29,16 +29,16 @@ import { mufreso } from '../copy/home';
     display: grid;
     grid-template-columns: minmax(0, 760fr) minmax(0, 488fr);
     align-items: center;
-    padding: 13px 0;
+    min-height: 104px;
     border-top: 1px solid var(--line-2);
   }
 
   dt {
     color: var(--ink);
-    font-size: clamp(64px, 7.8vw, 112px);
-    line-height: 1.08;
+    font-size: 56px;
+    line-height: 64px;
     font-weight: var(--light);
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
   }
 
   dt b {
@@ -51,21 +51,24 @@ import { mufreso } from '../copy/home';
   }
 
   .role {
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     color: var(--ink);
-    font-size: 22px;
-    line-height: 30px;
+    font-size: 20px;
+    line-height: 28px;
     font-weight: var(--semibold);
   }
 
   @media (max-width: 860px) {
     dl > div {
       display: block;
-      padding: 14px 0 16px;
+      min-height: 0;
+      padding: 12px 0 14px;
     }
     dt {
-      font-size: 64px;
-      line-height: 68px;
+      margin-bottom: 2px;
+      font-size: 32px;
+      line-height: 38px;
+      letter-spacing: -0.035em;
     }
     dd {
       margin-top: 4px;

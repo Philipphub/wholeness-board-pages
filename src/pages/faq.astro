@@ -1,31 +1,29 @@
 ---
 // The FAQ: common questions in four groups, every answer in view.
-import Site from '../layouts/Site.astro';
 import { groups, lead, meta, more } from '../copy/faq';
+import Site from '../layouts/Site.astro';
+import '../styles/story.css';
 ---
 
-<Site title={meta.title} description={meta.description}>
-  <main>
-    <header class="lead">
-      <p class="label">{lead.label}</p>
+<Site title={meta.title} description={meta.description} wide>
+  <main class="story">
+    <header class="lead column">
       <h1>{lead.bold} <span>{lead.light}</span></h1>
     </header>
 
     {
       groups.map((group) => (
-        <section class="group">
-          <h2 class="label">{group.name}</h2>
-          <div class="answers">
-            {group.items.map((item) => (
+        <section class="group column">
+          <h2>{group.name}</h2>
+          <div>
+            {group.items.map(({ q, a, link }) => (
               <article>
-                <h3>{item.q}</h3>
-                <p>{item.a}</p>
-                {item.link && (
-                  <p>
-                    <a class="more" href={item.link.href}>
-                      {item.link.label}
-                    </a>
-                  </p>
+                <h3>{q}</h3>
+                <p>{a}</p>
+                {link && (
+                  <a class="more" href={link.href}>
+                    {link.label}
+                  </a>
                 )}
               </article>
             ))}
@@ -34,12 +32,12 @@ import { groups, lead, meta, more } from '../copy/faq';
       ))
     }
 
-    <section class="group">
-      <h2 class="label">{more.title}</h2>
-      <div class="answers">
+    <section class="group column">
+      <h2>{more.title}</h2>
+      <div>
         <article>
           <p>{more.text}</p>
-          <p><a class="more plain" href={`mailto:${more.email}`}>{more.email}</a></p>
+          <a class="more" href={`mailto:${more.email}`}>{more.email}</a>
         </article>
       </div>
     </section>
@@ -47,125 +45,92 @@ import { groups, lead, meta, more } from '../copy/faq';
 </Site>
 
 <style>
-  h1,
-  h2,
-  h3,
-  p {
-    margin: 0;
-    padding: 0;
-    /* A word longer than its column breaks instead of running out of it. */
-    overflow-wrap: break-word;
-  }
-
-  /* The page's first words */
   .lead {
-    padding: 72px 72px 24px;
-  }
-
-  .label {
-    color: var(--ink-3);
-    font-size: 13px;
-    line-height: 1.5;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .lead .label {
-    margin-bottom: 14px;
+    padding: 112px 0 110px;
   }
 
   h1 {
-    color: var(--ink);
-    font-size: clamp(40px, 6.4vw, 80px);
-    line-height: 0.98;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-  }
-
-  h1 span {
-    display: block;
-    font-weight: 300;
+    font-size: clamp(52px, 7.2vw, 104px);
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
 
   /* A group: its name on the left, its questions on the right */
   .group {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-    gap: 0 48px;
-    margin: 0 72px;
-    padding-top: 72px;
+    grid-template-columns: 360px minmax(0, 824px);
+    gap: 64px;
+    padding-bottom: 96px;
   }
 
-  .group > .label {
-    /* On the first question's line. */
-    padding-top: 26px;
+  h2 {
+    color: var(--ink);
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
-  .answers article {
-    padding: 22px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  /* The link's own room for a finger is the space under it. */
-  .answers article:has(.more) {
-    padding-bottom: 10px;
+  article {
+    padding: 26px 0;
+    border-top: 1px solid var(--line-2);
   }
 
   h3 {
+    margin-bottom: 8px;
     color: var(--ink);
     font-size: 21px;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    line-height: 30px;
+    font-weight: var(--semibold);
+    letter-spacing: -0.01em;
   }
 
-  h3 + p {
-    max-width: 34em;
-    margin-top: 8px;
+  p {
+    max-width: 680px;
+    font-size: 19px;
+    line-height: 29px;
+    /* A long address breaks instead of running out of its column. */
+    overflow-wrap: break-word;
   }
 
-  /* A link to the page with the details: olive, and tall enough for a finger. */
+  /* Tall enough for a finger, and still close to its answer */
   .more {
-    display: inline-block;
-    padding: 12px 0;
-    color: var(--olive-bright);
-    font-size: 15px;
-    font-weight: 600;
+    margin: 2px 0 -10px;
   }
 
-  .more::after {
-    content: ' \2192';
+  @media (max-width: 1100px) {
+    .group {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 40px;
+    }
+    h2 {
+      font-size: 32px;
+      line-height: 38px;
+    }
   }
 
-  .more.plain::after {
-    content: none;
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 860px) {
     .lead {
-      padding-left: 0;
-      padding-right: 0;
+      padding: 32px 0 64px;
     }
     .group {
-      margin: 0;
-      gap: 0 32px;
+      display: block;
+      padding-bottom: 64px;
     }
-  }
-
-  @media (max-width: 720px) {
-    .lead {
-      padding: 40px 0 8px;
+    h2 {
+      margin-bottom: 20px;
     }
-    .group {
-      grid-template-columns: minmax(0, 1fr);
-      padding-top: 56px;
-    }
-    .group > .label {
-      padding: 0 0 14px;
+    article {
+      padding: 18px 0;
     }
     h3 {
-      font-size: 19px;
+      margin-bottom: 6px;
+      font-size: 18px;
+      line-height: 26px;
+    }
+    p {
+      font-size: 17px;
+      line-height: 26px;
     }
   }
 </style>

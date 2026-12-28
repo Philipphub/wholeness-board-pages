@@ -1,9 +1,8 @@
-// The words of the Silence Athlete in depth, from docs/method/silence-athlete-in-depth.md in the app
-// repo. Phil speaks here himself. A paragraph may hold <b>.
+// The words of the Silence Athlete in depth. Phil speaks here himself. A paragraph may hold <b>.
 import roomSit from '../assets/room-sit.jpg';
 import roomTrain from '../assets/room-train.jpg';
 import type { DeepCopy } from './ideas';
-import { silenceAthlete, silencePractice } from './ideas';
+import { mufresoIdea, silenceAthlete } from './ideas';
 
 export const page: DeepCopy = {
   meta: {
@@ -12,20 +11,19 @@ export const page: DeepCopy = {
       'The Silence Athlete in depth: what wholeness means for Phil in a fast world, with Silence at the center, five pillars around it and a room of twenty square meters.',
   },
   idea: silenceAthlete,
-  color: 'var(--strength)',
   title: { bold: 'I don’t max out.', light: 'I tune.' },
   by: 'By Phil, 5 minutes to read',
   question: 'What does wholeness mean for you?',
   opening:
     'This is my own answer. It came out of years of Silence practice: small counterbalances in how I move, eat, rest, work and train. Over time they added up to a way of living. I call it the Silence Athlete.',
   end: { bold: 'Start with Silence. Ask the question.', light: 'And trust what emerges.' },
-  next: { label: 'Next, in depth', to: silencePractice, href: '/method/silence-practice/in-depth/' },
+  next: { label: 'Next, in depth', to: mufresoIdea, href: '/method/mufreso/in-depth/' },
 };
 
 export const world = {
   id: 'fast-world',
-  short: 'The fast world',
-  title: 'A world that never slows down',
+  short: 'Stay whole',
+  title: 'Stay whole in\u00a0a\u00a0fast\u00a0world',
   before: [
     'We live in a Modern Accelerated Society, MAS for short. It has to keep speeding up just to keep itself alive. The idea of social acceleration comes from the sociologist Hartmut Rosa.',
     'MAS has shaped us since birth, around the clock, and with AI it moves faster than ever. Almost everything around us now works against body and mind.',
@@ -45,8 +43,8 @@ export const pulls = [
 
 export const answers = {
   id: 'two-answers',
-  short: 'Two answers',
-  title: 'Two answers, both incomplete',
+  short: 'The whole, not pieces',
+  title: 'Get the whole, not just pieces',
   before: [
     'Our society has two big answers to this. The first is the health system, one of the greatest accomplishments in human history. When something acute happens, a crash, a fracture, an infection, it saves your life. We need it. But it cannot keep you whole over a lifetime.',
     'The second is the wellness market: gyms, yoga studios, diet plans, tracking apps. Each one has its own narrow goal. Slowly, your body becomes fragmented.',
@@ -66,8 +64,8 @@ export const market = {
 
 export const why = {
   id: 'why',
-  short: 'The why',
-  title: 'The why comes first',
+  short: 'Your own why',
+  title: 'Find your own why',
   before: [
     'Everybody knows what to do. There is so much knowledge out there about the body. But no one on earth can tell you why to do it.',
   ],
@@ -86,8 +84,8 @@ export const advice = [
 
 export const dials = {
   id: 'dials',
-  short: 'The dials',
-  title: '“How on earth can I do all this?”',
+  short: 'All five, tuned',
+  title: 'Keep all five without burning out',
   before: [
     'Around Silence, five essential pillars appeared again and again: Recovery, Nutrition, Strength, Cardio and Mobility. I didn’t design them on paper, and none of them is new. What’s missing is how to hold all five together across a lifetime, without burning out on one and neglecting the others.',
     '<b>The answer: you don’t max them out. You tune them.</b>',
@@ -115,8 +113,8 @@ export const tuned = {
 
 export const vessel = {
   id: 'vessel',
-  short: 'The vessel',
-  title: 'The body is the vessel',
+  short: 'Sit longer',
+  title: 'A strong body lets you sit longer',
   before: [
     'In a monastery, everything supports Silence: set times to sit, healthy meals, physical work, few distractions. The monks don’t need a fitness routine. The structure keeps their bodies working.',
   ],
@@ -130,8 +128,8 @@ export const storm = { bold: 'We don’t live in monasteries.', light: 'We live 
 
 export const sports = {
   id: 'sports',
-  short: 'Your sports',
-  title: 'Your sports are anchors',
+  short: 'Keep your sport',
+  title: 'Keep the sport you love',
   before: [
     'Most people already have a sport they love. You don’t have to give it up. Disciplines are not enemies of wholeness, they are anchors.',
     'I practice martial arts and play football from time to time. This is what they cover for me, and what they leave open.',
@@ -150,10 +148,10 @@ export const covered = [
 
 export const room = {
   id: 'room',
-  short: 'The room',
-  title: 'Twenty square meters',
+  short: 'My Wholeness Hub',
+  title: 'My Wholeness Hub',
   before: [
-    'To make all of this possible, I brought it as close to me as I could. My room is my Wholeness Hub: a corner for Silence, a squat rack, a bench, dumbbells, an indoor bike, floor space and my bed.',
+    'To make all of this possible, I brought it as close to me as I could. My room is my Wholeness Hub: twenty square meters with a corner for Silence, a squat rack, a bench, dumbbells, an indoor bike, floor space and my bed.',
   ],
   after: [
     'Commercial gyms have 50 machines, but the human body only needs the essentials. And the room doesn’t cage me, it grounds me. How much happens in it shifts with the seasons. Some weeks I need more solitude, other weeks more community. Silence determines the ratio.',
@@ -182,10 +180,12 @@ export const seasons = {
   ],
 };
 
+export const build = { label: 'Build your own Wholeness Hub', href: '/method/wholeness-hub/' };
+
 export const yours = {
   id: 'your-answer',
-  short: 'Your answer',
-  title: 'Your answer may look different',
+  short: 'Make it your own',
+  title: 'Make it your own',
   before: [
     'None of this is a prescription. It is what emerged for me, in my situation, and it keeps evolving. Maybe you arrive at four areas, or eight. Maybe your hub is outdoors. Maybe running is your anchor.',
     'What matters is the question. For me, Silence is the only thing I’ve found that lets me ask it honestly, and actually hear the answer.',

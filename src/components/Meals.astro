@@ -1,0 +1,99 @@
+---
+// Soak, blend, boil: the three things to do, each with its meal. On the Mufreso page and in depth.
+import { Image } from 'astro:assets';
+import { meals } from '../copy/mufreso-in-depth';
+
+interface Props {
+  /** As wide as the words, instead of nearly as wide as the window */
+  column?: boolean;
+}
+
+const { column = false } = Astro.props;
+---
+
+<ul class:list={['meals', { narrow: column }]} role="list" data-wide>
+  {
+    meals.map(({ verb, line, src, alt }) => (
+      <li>
+        <Image src={src} alt={alt} widths={[456, 912]} sizes="(max-width: 860px) 480px, 33vw" />
+        <h3 class="heading">{verb}</h3>
+        <p>{line}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .meals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100% - 48px, 1600px);
+    margin: 0 auto;
+    padding: 0;
+    font-size: 21px;
+    line-height: 30px;
+    list-style: none;
+  }
+
+  .meals :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 456 / 620;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .meals .heading {
+    margin: 28px 0 4px;
+    padding-left: 12px;
+    text-align: left;
+  }
+
+  p {
+    margin: 0;
+    padding-left: 12px;
+  }
+
+  .narrow {
+    gap: 33px;
+    width: min(100% - 2 * var(--side), 1248px);
+  }
+
+  .narrow :global(img) {
+    aspect-ratio: 394 / 536;
+  }
+
+  .narrow .heading {
+    margin-top: 24px;
+  }
+
+  .narrow .heading,
+  .narrow p {
+    padding-left: 0;
+  }
+
+  @media (max-width: 860px) {
+    .meals {
+      grid-template-columns: minmax(0, 480px);
+      justify-content: center;
+      gap: 40px;
+      width: calc(100% - 24px);
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .meals :global(img) {
+      aspect-ratio: 1;
+      border-radius: 16px;
+    }
+    .narrow .heading,
+    .narrow p {
+      padding-left: 12px;
+    }
+    .meals .heading {
+      margin: 16px 0 2px;
+      font-size: 44px;
+      line-height: 48px;
+    }
+  }
+</style>

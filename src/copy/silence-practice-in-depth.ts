@@ -1,7 +1,6 @@
-// The words of Silence practice in depth, from docs/method/radiance-of-silence-in-depth.md in the app
-// repo. Phil speaks here himself. A paragraph may hold <b> and a link.
+// The words of Silence practice in depth. Phil speaks here himself. A paragraph may hold <b> and a link.
 import type { DeepCopy } from './ideas';
-import { mufresoIdea, silencePractice } from './ideas';
+import { silenceAthlete, silencePractice } from './ideas';
 
 export const page: DeepCopy = {
   meta: {
@@ -10,20 +9,19 @@ export const page: DeepCopy = {
       'Silence practice in depth: why Phil stopped looking for the right technique, what total freedom means, and how Silence does the work.',
   },
   idea: silencePractice,
-  color: 'var(--silence)',
   title: { bold: 'I don’t meditate.', light: 'I practice Silence.' },
   by: 'By Phil, 5 minutes to read',
   question: 'Am I doing this right?',
   opening:
     'When I started, I felt overwhelmed by how much is out there about meditation. And with every new method, the same doubt arose. Today it doesn’t even feel right to say that I meditate. I say: I practice Silence.',
   end: { bold: 'Sail, my friend,', light: 'and live the truth you discover.' },
-  next: { label: 'Next, in depth', to: mufresoIdea, href: '/method/mufreso/in-depth/' },
+  next: { label: 'Next, in depth', to: silenceAthlete, href: '/method/silence-athlete/in-depth/' },
 };
 
 export const marketplace = {
   id: 'marketplace',
-  short: 'The marketplace',
-  title: 'The Mindfulness Marketplace',
+  short: 'Stop chasing techniques',
+  title: 'You can stop chasing techniques',
   before: [
     'It feels like there is a marketplace for mindfulness. And in this market, you’re sold an endless supply of techniques.',
   ],
@@ -44,8 +42,8 @@ export const doubt = [
 
 export const radiance = {
   id: 'radiance',
-  short: 'The Radiance',
-  title: 'Silence is not empty',
+  short: 'Silence does the work',
+  title: 'Silence does the work with you',
   before: [
     '“Just sitting” felt a little cold to me, empty, like an act of endurance. If Silence is just an empty space, all the work falls on you. You have to be the good observer, the perfectly still one.',
   ],
@@ -63,8 +61,8 @@ export const sunrise = {
 
 export const intersection = {
   id: 'intersection',
-  short: 'The Intersection',
-  title: 'Where two forces meet',
+  short: 'A heroic act',
+  title: 'Just sitting down is a heroic act',
   before: [
     'We live in a Modern Accelerated Society, MAS for short: a system that has no choice but to accelerate, just to keep itself alive. I first got this insight from the work of the sociologist Hartmut Rosa. <a href="/method/silence-athlete/in-depth/#fast-world">More about MAS</a>',
     'So when you sit in Silence, you are not just facing your own thoughts. You are facing MAS in its full force, as it lives inside you. I had to learn this the hard way. It’s like facing Goliath without knowing that it’s Goliath.',
@@ -102,8 +100,8 @@ export const letting = [
 
 export const clouds = {
   id: 'clouds',
-  short: 'The clouds',
-  title: 'Where the clouds come from',
+  short: 'No still mind needed',
+  title: 'You don’t need a still mind',
   before: [
     'When you try to mold your mind to some goal or state, you create clouds. They block the Radiance of Silence. The more control you try to assert, the cloudier it gets. Sometimes it even starts to rain and thunder, and leaves you frustrated and disappointed. That happened to me, too many times already.',
   ],
@@ -126,8 +124,8 @@ export const letBe = {
 
 export const compass = {
   id: 'compass',
-  short: 'The Compass',
-  title: 'The Compass of Silence',
+  short: 'Find your direction',
+  title: 'Find your direction again',
   before: [
     'I believe that we are all born with a perfect instrument of guidance: the quiet inner knowing that steers us to the things that are good for us. I call it the Compass of Silence.',
     'In MAS, it is constantly disrupted. The needle spins wildly and pulls us in many unwanted directions. When you practice Silence, it gradually realigns with its true north: the Radiance of Silence.',
@@ -147,8 +145,8 @@ export const north = {
 
 export const vessel = {
   id: 'vessel',
-  short: 'The vessel',
-  title: 'Build your vessel',
+  short: 'A practice that lasts',
+  title: 'Build a practice that lasts',
   before: [
     'To practice regularly, you need a strong vessel: a place, a posture and a schedule that reliably bring you to Silence. This is a long-term practice, not a quick-fix pill for peace and wisdom. For me, it has been more than a decade so far, and most probably it will remain a lifelong practice.',
   ],
@@ -161,13 +159,13 @@ export const vessel = {
 export const facts = [
   { big: 'A couch', line: 'where I started' },
   { big: 'A stool', line: 'where I sit now' },
-  { big: '3 hours', line: 'a week, one at a time' },
+  { big: '3 hours', line: 'live each week, plus 15 minutes on the other four mornings' },
 ];
 
 export const yours = {
   id: 'your-own-way',
-  short: 'Your own way',
-  title: 'Walk through the door yourself',
+  short: 'Make it fit your life',
+  title: 'Make it fit your own life',
   before: [
     'The traditions I’ve come to know are a miracle, and they still shine brightly to this day. I am very grateful for them. They are containers built around Silence, each for its own time and society. But today no one has the same lifestyle as anyone else anymore. So copying and pasting them doesn’t work well.',
   ],
