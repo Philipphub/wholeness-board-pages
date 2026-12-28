@@ -53,6 +53,15 @@ const depths = idea && [
       )
     }
   </div>
+  {/* On a phone, the name of this page is in view from the start. It has to happen here, before
+      anything is drawn: from the script below, Safari on iPhone kept showing the first names. */}
+  <script is:inline>
+    {
+      const inside = document.currentScript.previousElementSibling;
+      const current = inside.querySelector('a[aria-current]');
+      if (current) inside.scrollLeft = current.offsetLeft - (inside.clientWidth - current.offsetWidth) / 2;
+    }
+  </script>
 </div>
 {
   depths && (
@@ -193,6 +202,10 @@ const depths = idea && [
     .inside > nav:first-child {
       padding: 0 var(--side);
     }
+    /* What swipes sideways also moves up and down if anything stands out below it, even 1px. */
+    .inside > nav:first-child a[aria-current]::after {
+      bottom: 0;
+    }
     .inside .depths {
       display: none;
     }
@@ -227,9 +240,4 @@ const depths = idea && [
     },
     { passive: true },
   );
-
-  // On a phone, the name of this page is in view from the start.
-  const inside = bar.querySelector<HTMLElement>('.inside')!;
-  const current = bar.querySelector<HTMLElement>('nav a[aria-current]');
-  if (current) inside.scrollLeft = current.offsetLeft - (inside.clientWidth - current.offsetWidth) / 2;
 </script>
