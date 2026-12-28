@@ -50,6 +50,10 @@ const heroWide: Flow = {
   above: 23,
   below: 23,
   fade: [0.36, 0.05],
+  drift: {
+    from: 430,
+    lights: [[-1, 0.02], [1, 0.02], [-3, 0.2], [4, 0.34], [-1, 0.5], [2, 0.5], [-5, 0.66], [3, 0.8], [-2, 0.88]],
+  },
 };
 const heroPhone: Flow = {
   ...lines,
@@ -63,6 +67,7 @@ const heroPhone: Flow = {
   gap: 14,
   step: 12,
   fade: [0.36, 0.05],
+  drift: { lights: [[-1, 0.1], [1, 0.1], [-3, 0.36], [2, 0.6], [-2, 0.62], [4, 0.84]] },
 };
 ---
 
@@ -197,7 +202,7 @@ const heroPhone: Flow = {
       </div>
       <Say quiet={week.quiet} clear={week.clear} />
       <div class="grid">
-        <Week />
+        <Week fills />
         <a class="more" href={idealWeek.href}>Read about your ideal week</a>
       </div>
     </section>

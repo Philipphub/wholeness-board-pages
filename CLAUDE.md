@@ -56,13 +56,19 @@ design and all the wording live in Paper, in the file "Wholeness Board", page "W
 - `src/components/Light.astro` is a picture made of light, or a photo that fades into the dark, one
   for a wide screen and one for a phone. The pictures of light are in `src/assets/light/`. They come up out of the dark
   once, when they come into view (`src/scripts/light.ts`)
+- **What moves, and what never does.** Only the world moves: the lines flow, tear and storm, and the
+  week fills in. The sphere, the stones and the words never move by themselves. `src/scripts/light.ts` holds back
+  whatever waits for its moment (`data-light`): the pictures of light, the pot, the dials, the week on
+  the homepage (`<Week fills />`) and the next weeks on the ideal week's page
 - What the pictures stand for: the sphere is wholeness, already in everyone. The three stones are
   what you practice: Silence practice (blue), the Silence Athlete (amber), Mufreso (green). The
   lines are the life we live in: torn on the surface, still underneath, and flowing around the
   whole. The ideal week is always drawn as a week, never as lines
 - `src/lines.ts` works out the lines, `src/components/Field.astro` draws them at build time, and
-  `src/scripts/field.ts` moves them with the scroll. Without JavaScript, or for someone who asks
-  their device for less motion, they stand finished. Nothing on the site spins
+  `src/scripts/field.ts` moves them with the scroll: they tear, they settle, and the storm around the
+  ring rises. Around the sphere at the top of the homepage and in `End.astro`, faint lights drift
+  along them (`drift` in the field). Without JavaScript, or for someone who asks their device for
+  less motion, everything stands finished. Nothing on the site spins
 - `src/components/Sit.astro` is the one-minute sit, once per page; any `data-sit` button opens it.
   Its countdown looks like the app's own timer
 - The section about Phil is a small photo beside his words, `maker` in `src/copy/home.ts`. No links

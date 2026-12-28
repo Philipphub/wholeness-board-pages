@@ -94,6 +94,16 @@ export interface Flow {
   step: number;
   /** The brightness of the innermost lines and of the outermost. Left out: shaded as in the film. */
   fade?: [number, number];
+  /** Faint lights that drift along the lines, part around the sphere and close again behind it. */
+  drift?: Drift;
+}
+
+export interface Drift {
+  /** Where they begin, if not a little before the picture: words stand there. */
+  from?: number;
+  /** The line, counted from the sphere's middle (-1 is the first above it, 1 the first below), and
+   *  how far along its way the light is at the start, 0 to 1. */
+  lights: [line: number, lead: number][];
 }
 
 /** The height over the sphere's centre, at `x` from it, of a line that lies at `level` far away. */
@@ -140,6 +150,31 @@ export function flowPoints(f: Flow): { points: Point[]; opacity: number }[] {
   };
 
   return [...side(-1, f.above).reverse(), ...side(1, f.below)];
+}
+
+/** How long a line is up to `x`. */
+function along(points: Point[], x: number) {
+  let long = 0;
+  for (let i = 1; i < points.length && points[i - 1][0] < x; i++) {
+    const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
+    long += Math.hypot(x1 - x0, y1 - y0) * Math.min(1, (x - x0) / (x1 - x0));
+  }
+  return long;
+}
+
+/** The way of each drifting light: its line, and where on it the light begins and ends. */
+export function drifts(f: Flow) {
+  const rows = flowPoints(f);
+  const beyond = f.width > 1000 ? 400 : 60;
+  return (f.drift?.lights ?? []).map(([line, lead]) => {
+    const { points } = rows[f.above + (line < 0 ? line : line - 1)];
+    return {
+      d: draw(points),
+      start: along(points, f.drift!.from ?? -beyond),
+      end: along(points, f.width + beyond),
+      lead,
+    };
+  });
 }
 
 export function flowLines(f: Flow): Line[] {

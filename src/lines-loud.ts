@@ -1,6 +1,7 @@
 // The lines at their loudest, for the pages in depth: life on the surface, which gets faster and
 // wilder (`surface`), a line that runs level until it breaks (`broken`), and the storm around a ring
-// that stays quiet inside (`storm`). They are drawn once, at build time, and do not move.
+// that stays quiet inside (`storm`). They are drawn at build time. Only the storm moves: it rises
+// with the scroll (scripts/field.ts).
 import { draw, flowPoints, type Line } from './lines';
 
 export interface Drawn {
@@ -89,7 +90,9 @@ export function broken(width: number, height: number, at: number): Drawn {
   return { kind: 'drawn', width, height, lines };
 }
 
-interface Eye {
+/** The storm around a ring. */
+export interface Eye {
+  kind: 'storm';
   width: number;
   height: number;
   x: number;
@@ -100,11 +103,19 @@ interface Eye {
   scale: number;
 }
 
+interface Gust {
+  opacity: number;
+  bold?: number;
+  /** The points of the calm line, each with how far the storm can reach there. */
+  points: { x: number; y: number; reach: number }[];
+  wave: (x: number) => number;
+}
+
 /** Lines that part around a ring: calm where they touch it, wild away from it. */
-export function storm({ width, height, x, y, radius, count, gap, scale }: Eye): Drawn {
+export function gusts({ width, height, x, y, radius, count, gap, scale }: Eye): Gust[] {
   const next = chance(5);
   const beyond = width > 1000 ? 700 : 180;
-  const lines: Drawn['lines'] = [];
+  const lines: Gust[] = [];
   const around = flowPoints({
     kind: 'flow',
     width,
@@ -119,27 +130,41 @@ export function storm({ width, height, x, y, radius, count, gap, scale }: Eye): 
     fade: [0.5, 0.16],
   });
   around.forEach(({ points, opacity }, i) => {
-    const wild = points
+    const line = points
       .filter(([px]) => px > -beyond && px < width + beyond)
-      .map(([px, py]): Point => {
-        const t = smooth(0, 190 * scale, Math.hypot(px - x, py - y) - radius);
-        const u = px / scale;
-        // Outside the picture the points lie too far apart for the finest wave.
-        const fine = px < 0 || px > width ? 0 : 5 * Math.sin(u / 13 + i * 1.1);
-        const wave =
-          26 * Math.sin(u / 88 + i * 0.9) * Math.sin(u / 230 + i * 0.37) +
-          15 * Math.sin(u / 33 + i * 2.3) +
-          fine;
-        return [px, py + t * scale * wave];
-      });
-    lines.push({ d: draw(wild), opacity });
+      .map(([px, py]) => ({
+        x: px,
+        y: py,
+        reach: scale * smooth(0, 190 * scale, Math.hypot(px - x, py - y) - radius),
+      }));
+    const wave = (px: number) => {
+      const u = px / scale;
+      // Outside the picture the points lie too far apart for the finest wave.
+      const fine = px < 0 || px > width ? 0 : 5 * Math.sin(u / 13 + i * 1.1);
+      return (
+        26 * Math.sin(u / 88 + i * 0.9) * Math.sin(u / 230 + i * 0.37) +
+        15 * Math.sin(u / 33 + i * 2.3) +
+        fine
+      );
+    };
+    lines.push({ points: line, wave, opacity });
     for (const [side, at] of [0.1, 0.72].entries()) {
       if ((i + side) % 4) continue;
       const from = width * (at + 0.14 * next());
       const to = from + width * (0.025 + 0.025 * next());
-      const piece = wild.filter(([px]) => px >= from && px <= to);
-      if (piece.length > 1) lines.push({ d: draw(piece), opacity: 0.95, bold: 2.3 });
+      const piece = line.filter(({ x: px }) => px >= from && px <= to);
+      if (piece.length > 1) lines.push({ points: piece, wave, opacity: 0.95, bold: 2.3 });
     }
   });
-  return { kind: 'drawn', width, height, lines };
+  return lines;
 }
+
+/** One line of the storm. `rage` 0 is the calm field, 1 the storm at its height; on the way there
+ *  its waves roll in. */
+export function gustLine({ points, wave }: Gust, scale: number, rage = 1) {
+  const roll = 150 * scale * (1 - rage);
+  return draw(points.map(({ x, y, reach }): Point => [x, y + rage * reach * wave(x + roll)]));
+}
+
+export const stormLines = (f: Eye): Drawn['lines'] =>
+  gusts(f).map((gust) => ({ d: gustLine(gust, f.scale), opacity: gust.opacity, bold: gust.bold }));

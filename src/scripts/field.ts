@@ -1,7 +1,10 @@
 // Moves the line fields with the scroll. Fields marked with data-field start out as the build drew
 // them, finished; here they follow the page: the torn field from whole to torn, the still one from
-// the last of the noise to rest. Nothing moves for people who ask their device for less motion.
+// the last of the noise to rest, the storm from calm to its height. The lights on the lines
+// (data-lights) run by themselves, in CSS, while someone can see them. Nothing moves for people who
+// ask their device for less motion.
 import { clamp, draw, flowPoints, tornLine, tornY, unrest, type Flow, type Torn } from '../lines';
+import { gustLine, gusts, type Eye } from '../lines-loud';
 
 interface Moving {
   field: HTMLElement;
@@ -75,18 +78,46 @@ function settling(scene: HTMLElement, field: HTMLElement, f: Flow): Moving {
   };
 }
 
+function raging(scene: HTMLElement, field: HTMLElement, f: Eye): Moving {
+  const paths = [...field.querySelectorAll('path')];
+  const lines = gusts(f);
+  return {
+    field,
+    // Most of the ring is in view before the storm gets loud.
+    goal: () => scrolled(scene, 0.62, 0.42),
+    now: -1,
+    show(rage) {
+      lines.forEach((line, i) => {
+        paths[i].setAttribute('d', gustLine(line, f.scale, rage));
+        // The pieces that race ahead are not there before the storm is.
+        if (line.bold) paths[i].setAttribute('opacity', (line.opacity * rage).toFixed(3));
+      });
+    },
+  };
+}
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const moving: Moving[] = [];
 
   for (const field of document.querySelectorAll<HTMLElement>('[data-field]')) {
-    const f: Torn | Flow = JSON.parse(field.dataset.field!);
+    const f: Torn | Flow | Eye = JSON.parse(field.dataset.field!);
     const scene = field.closest<HTMLElement>('[data-scene]')!;
-    moving.push(f.kind === 'torn' ? tearing(scene, field, f) : settling(scene, field, f));
-    // The lights race only while someone can see them.
-    new IntersectionObserver(([entry]) =>
-      field.toggleAttribute('data-live', entry.isIntersecting),
-    ).observe(field);
+    moving.push(
+      f.kind === 'torn'
+        ? tearing(scene, field, f)
+        : f.kind === 'storm'
+          ? raging(scene, field, f)
+          : settling(scene, field, f),
+    );
   }
+
+  // The lights run only while someone can see them.
+  const lit = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      target.toggleAttribute('data-live', isIntersecting);
+    }
+  });
+  for (const field of document.querySelectorAll('[data-lights]')) lit.observe(field);
 
   let waiting = false;
   const frame = () => {

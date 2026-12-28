@@ -27,9 +27,20 @@ const rows = [...silence, ...body, ...food].map(({ color, days }, i) => ({
           width="39"
           height="24"
           rx="5"
-          style={`fill:${day === '1' ? color : 'rgba(255, 255, 235, 0.04)'}`}
+          class={day === '1' ? 'on' : undefined}
+          style={day === '1' ? `--color:${color};--day:${i}` : undefined}
         />
       )),
     )
   }
 </svg>
+
+<style>
+  rect {
+    fill: rgba(255, 255, 235, 0.04);
+  }
+
+  .on {
+    fill: var(--color);
+  }
+</style>
