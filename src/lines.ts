@@ -94,16 +94,18 @@ export interface Flow {
   step: number;
   /** The brightness of the innermost lines and of the outermost. Left out: shaded as in the film. */
   fade?: [number, number];
-  /** Faint lights that drift along the lines, part around the sphere and close again behind it. */
+  /** Lights that drift along the lines, by turns over the sphere and beneath it. */
   drift?: Drift;
 }
 
+/** The lines lie still; the light moves. Each swell of light runs on the lines closest to the sphere,
+ *  one over it, the next beneath it, so they never pass it together. */
 export interface Drift {
   /** Where they begin, if not a little before the picture: words stand there. */
   from?: number;
-  /** The line, counted from the sphere's middle (-1 is the first above it, 1 the first below), and
-   *  how far along its way the light is at the start, 0 to 1. */
-  lights: [line: number, lead: number][];
+  /** How many swells are on their way at once, an even number, and how many lines each one lights. */
+  swells: number;
+  deep: number;
 }
 
 /** The height over the sphere's centre, at `x` from it, of a line that lies at `level` far away. */
@@ -162,17 +164,24 @@ function along(points: Point[], x: number) {
   return long;
 }
 
-/** The way of each drifting light: its line, and where on it the light begins and ends. */
+/** Every light: its line, where on it the light begins and ends, how far along it is at the start,
+ *  and how bright it is. The closer to the sphere, the brighter, and a little further ahead. */
 export function drifts(f: Flow) {
+  const { from, swells, deep } = f.drift ?? { swells: 0, deep: 0 };
   const rows = flowPoints(f);
   const beyond = f.width > 1000 ? 400 : 60;
-  return (f.drift?.lights ?? []).map(([line, lead]) => {
-    const { points } = rows[f.above + (line < 0 ? line : line - 1)];
+  return Array.from({ length: swells * deep }, (_, i) => {
+    const swell = Math.floor(i / deep);
+    const out = i % deep;
+    const beneath = swell % 2 === 1;
+    const line = beneath ? f.above + out : f.above - 1 - out;
+    const { points } = rows[line];
     return {
-      d: draw(points),
-      start: along(points, f.drift!.from ?? -beyond),
+      line,
+      start: along(points, from ?? -beyond),
       end: along(points, f.width + beyond),
-      lead,
+      lead: (swell + (beneath ? 0.42 : 0.5)) / swells - out * 0.02,
+      bright: 1 - (0.7 * out) / deep,
     };
   });
 }

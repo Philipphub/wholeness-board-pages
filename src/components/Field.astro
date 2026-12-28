@@ -23,18 +23,11 @@ const run = (from: number, to: number, i: number) => {
   );
 };
 
-/** A drifting light has no hard ends: faint dashes with the same middle, each shorter than the last. */
+/** The lights that drift around the sphere. All of them take the same time, so they keep taking
+ *  turns above and below it. field.ts lays them on their lines. */
 const wide = field.width > 1000;
-const GLOW = [1, 0.8, 0.61, 0.43, 0.26, 0.1].map((share) => share * (wide ? 260 : 116));
-const slow = wide ? 52 : 20;
 const drifting = field.kind === 'flow' ? drifts(field) : [];
-const drift = ({ start, end, lead }: (typeof drifting)[number], long: number) => {
-  const time = (end - start) / slow;
-  return (
-    `--long:${long.toFixed(0)}px;--start:${(long / 2 - start).toFixed(0)}px;--end:${(long / 2 - end).toFixed(0)}px;` +
-    `--time:${time.toFixed(1)}s;--lead:${(-time * lead).toFixed(1)}s`
-  );
-};
+const time = Math.max(0, ...drifting.map(({ start, end }) => end - start)) / (wide ? 78 : 32);
 ---
 
 <div
@@ -85,8 +78,17 @@ const drift = ({ start, end, lead }: (typeof drifting)[number], long: number) =>
   </svg>
   {
     drifting.length > 0 && (
-      <svg class="drift" viewBox={`0 0 ${field.width} ${field.height}`}>
-        {drifting.map((light) => GLOW.map((long) => <path d={light.d} style={drift(light, long)} />))}
+      <svg
+        class="drift"
+        viewBox={`0 0 ${field.width} ${field.height}`}
+        style={`--time:${time.toFixed(1)}s;--light:${wide ? 340 : 160}px;--glow:${wide ? 7 : 5}`}
+      >
+        {drifting.map(({ line, start, end, lead, bright }) => (
+          <path
+            data-on={line}
+            style={`--from:${start.toFixed(0)}px;--to:${end.toFixed(0)}px;--lead:${(-time * lead).toFixed(2)}s;--bright:${bright.toFixed(2)}`}
+          />
+        ))}
       </svg>
     )
   }
@@ -181,17 +183,25 @@ const drift = ({ start, end, lead }: (typeof drifting)[number], long: number) =>
 
   .drift {
     opacity: 0;
-    transition: opacity 2.4s ease-out;
+    transition: opacity 1.6s ease-out;
     will-change: opacity;
   }
 
+  /* field.ts makes each light of several dashes with the same middle: --share and --strong. */
   .drift path {
+    --long: calc(var(--light) * var(--share, 1));
+    --start: calc(var(--long) / 2 - var(--from));
+    --end: calc(var(--long) / 2 - var(--to));
     vector-effect: none;
-    stroke-width: 1.2;
+    stroke-width: 1.7;
     stroke-dasharray: var(--long) 9000px;
     stroke-dashoffset: var(--start);
-    opacity: 0.115;
+    opacity: calc(var(--bright) * var(--strong, 0));
     animation: race var(--time) var(--lead) linear infinite paused;
+  }
+
+  .drift .glow {
+    stroke-width: var(--glow);
   }
 
   .field[data-live] .drift {
