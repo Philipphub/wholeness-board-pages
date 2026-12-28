@@ -101,6 +101,15 @@ const run = (from: number, to: number, i: number) => {
     mask-composite: intersect;
   }
 
+  /* Lines beside words: they begin where the words end. */
+  .fast {
+    --drawing: min(100vw, 1440px);
+    --from: calc((100vw - var(--drawing)) / 2 + 0.42 * var(--drawing));
+    --to: calc((100vw - var(--drawing)) / 2 + 0.68 * var(--drawing));
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(100% - 4 * var(--edge)), transparent calc(100% - var(--edge)));
+    mask-image: linear-gradient(90deg, transparent var(--from), #000 var(--to), #000 calc(100% - 4 * var(--edge)), transparent calc(100% - var(--edge)));
+  }
+
   svg {
     width: min(100%, max(var(--drawn), 480px));
     height: auto;

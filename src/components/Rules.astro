@@ -1,0 +1,58 @@
+---
+// Four short lines beside a heading, each one light, then bold.
+interface Props {
+  lines: { light: string; bold: string }[];
+}
+
+const { lines } = Astro.props;
+---
+
+<ul role="list">
+  {lines.map(({ light, bold }) => <li><p>{light} <b>{bold}</b></p></li>)}
+</ul>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    min-height: 96px;
+    border-top: 1px solid var(--line-2);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  p {
+    color: var(--ink);
+    font-size: clamp(24px, 2.22vw, 32px);
+    line-height: 1.25;
+    font-weight: var(--light);
+    letter-spacing: -0.035em;
+  }
+
+  b {
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    li {
+      min-height: 0;
+      padding: 20px 0;
+    }
+    p {
+      font-size: 26px;
+      line-height: 33px;
+      letter-spacing: -0.03em;
+    }
+    b {
+      display: block;
+    }
+  }
+</style>

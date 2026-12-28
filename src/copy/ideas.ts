@@ -1,12 +1,12 @@
 // The ideas Wholeness Board is built on, by the names the site gives them. The homepage, the Method
-// page and the footer share them. The words come from the briefs in the app repo's docs/method/.
+// page and the footer share them. All words on this site come from Phil's design in Paper.
 //
 // The sphere is wholeness: it opens and closes the site, because it is already in everyone. The
-// three stones are what you practice. Your ideal week brings them together, and is always drawn
-// as a week.
+// three stones are what you practice. Your ideal week gives it a time and is always drawn as a
+// week. The Wholeness Hub gives it a place and is always drawn as a room.
 //
-// Each idea and the ideal week have a page of their own. Its words are in the file of the same
-// name beside this one, in the shape of IdeaCopy.
+// Each of the five has a page of its own. Its words are in the file of the same name beside this
+// one, in the shape of IdeaCopy.
 import type { ImageMetadata } from 'astro';
 import athlete from '../assets/art/athlete.webp';
 import mufreso from '../assets/art/mufreso.webp';
@@ -16,6 +16,10 @@ export interface Idea {
   /** Its own page */
   href: string;
   name: string;
+  /** The idea's colour, for its name over a headline. */
+  color: string;
+  /** In the menu. */
+  menu: string;
   /** On the homepage, under its stone. */
   short: string;
   /** On the Method page. */
@@ -26,24 +30,30 @@ export interface Idea {
 export const silencePractice: Idea = {
   href: '/method/silence-practice/',
   name: 'Silence practice',
+  color: 'var(--silence)',
+  menu: 'Sit with total freedom. No technique, no state to reach.',
   short: 'Sit with total freedom. No technique, no state to reach.',
-  long: 'Regularly exposing yourself to Silence with total freedom, and trusting Silence to do the work.',
+  long: 'Find your direction again, with your mind exactly as it is. Silence does the work.',
   stone: silence,
 };
 
 export const silenceAthlete: Idea = {
   href: '/method/silence-athlete/',
   name: 'The Silence Athlete',
-  short: 'Five pillars around Silence. Tuned, not maxed out.',
-  long: 'Silence at the center, a few essential body practices around it, each one tuned rather than maxed out.',
+  color: 'var(--strength)',
+  menu: 'What your body really needs. The essentials, for life.',
+  short: 'The essentials your body needs for life, with Silence at the center.',
+  long: 'The essentials your body needs for life, with Silence at the center.',
   stone: athlete,
 };
 
 export const mufresoIdea: Idea = {
   href: '/method/mufreso/',
   name: 'Mufreso',
+  color: 'var(--nutrition)',
+  menu: 'Eat well for life. Stock good ingredients, just add liquid.',
   short: 'A stocked kitchen, so eating well needs no daily decision.',
-  long: 'Healthy eating as a stocked system: dry and frozen ingredients, made ready with liquid.',
+  long: 'An ingredient-based nutrition system, built around muesli, smoothie and one-pot. Just add liquid.',
   stone: mufreso,
 };
 
@@ -55,53 +65,70 @@ export const inDepth = ({ href }: Idea) => `${href}in-depth/`;
 export const idealWeek = {
   href: '/method/ideal-week/',
   name: 'Your ideal week',
-  /** In the menu. */
-  short: 'Written down once, improved every week.',
+  color: 'var(--olive-bright)',
+  menu: 'Habits that last. Written down once, improved every week.',
   long: 'What you eat, how you train, when you practice Silence. Written down once, improved every week.',
 };
+
+export const wholenessHub = {
+  href: '/method/wholeness-hub/',
+  name: 'The Wholeness Hub',
+  color: 'var(--ink-2)',
+  menu: 'One room for all of it. Start with one corner.',
+  long: 'The week gives your habits a time.\nThe Hub gives them a place.',
+};
+
+/** Every page of the Method, in the order of the menus and the footer. */
+export const pages = [...ideas, idealWeek, wholenessHub];
 
 export const wholeness = {
   name: 'Wholeness',
   line: 'Walk the path and you become whole. Keep walking and you stay whole.',
 };
 
-/** A part of an idea's page: a heading and its paragraphs. A paragraph can open in bold. */
-export interface Part {
-  id: string;
-  title: string;
-  text: (string | { bold: string; rest: string })[];
-}
-
-/** The words of an idea's page, in page order. */
+/** The words around the sections of an idea's page (layouts/IdeaPage.astro). */
 export interface IdeaCopy {
   meta: { title: string; description: string };
-  name: { bold: string; light?: string };
+  idea: { name: string; color: string };
+  /** The promise of the page, then its light half. */
+  title: { bold: string; light: string };
   intro: string;
-  before: Part[];
-  /** The page's own large picture, between the two halves of the text, if the contents list it. */
-  picture?: { id: string; title: string };
-  after: Part[];
-  not: string[];
+  /** Where it shows up in the app. */
   app: {
-    light: string;
+    bold: string;
+    light?: string;
     text: string;
     shot: ImageMetadata;
     alt: string;
     /** Under the words, small. */
     note?: string;
+    /** On a phone, only the upper half of the picture: the page showed this screen before. */
+    cut?: boolean;
   };
-  /** The same idea in depth, for those who want to go further: its page, and a photo from Phil's own
-      home that leads there, drawn for a wide screen and for a phone (components/Further.astro). */
-  deep?: { page: DeepCopy; wide: ImageMetadata; phone: ImageMetadata; alt: string };
-  next: { label: string; to: Idea | typeof idealWeek };
+  /** The same idea in depth, for those who want to go further: its page, one line about it, and a
+      photo from Phil's own home that leads there, drawn for a wide screen and for a phone
+      (components/Further.astro). */
+  deep?: { page: DeepCopy; line: string; wide: ImageMetadata; phone: ImageMetadata; alt: string };
+  next: { label: string; to: (typeof pages)[number]; line?: string };
+}
+
+/** What most people know or hear, then what this page says to it. */
+export interface Say {
+  quiet?: string;
+  clear?: string;
+}
+
+/** One of three short points under a section. */
+export interface Point {
+  title: string;
+  text: string;
+  more?: { label: string; href: string };
 }
 
 /** What every page in depth has around its chapters (layouts/DeepPage.astro). */
 export interface DeepCopy {
   meta: { title: string; description: string };
   idea: Idea;
-  /** The idea's colour, for its name over the headline */
-  color: string;
   /** What most people do, then what Phil does instead. */
   title: { bold: string; light: string };
   /** One line right under the title. */

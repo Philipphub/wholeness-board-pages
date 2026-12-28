@@ -3,7 +3,7 @@
 // wide screen it reads from left to right, with every part where he drew it. On a phone it reads from
 // top to bottom, and the names of the single parts are left to screen readers.
 import { Image } from 'astro:assets';
-import freezer from '../assets/kitchen/freezer-faded.webp';
+import freezer from '../assets/kitchen/freezer-open.webp';
 import lentils from '../assets/kitchen/jar-lentils.webp';
 import jarMuesli from '../assets/kitchen/jar-muesli.webp';
 import seeds from '../assets/kitchen/jar-seeds.webp';
@@ -124,6 +124,11 @@ const arrows = [
     top: calc(var(--y) * var(--u));
     width: calc(var(--w) * var(--u));
     height: auto;
+  }
+
+  /* Its dark edges disappear in the page. */
+  .drawing :global(.freezer) {
+    mix-blend-mode: lighten;
   }
 
   h3 {
@@ -254,8 +259,8 @@ const arrows = [
     }
     .storage :global(.freezer) {
       left: calc(172 * var(--u));
-      top: 0;
-      width: calc(182 * var(--u));
+      top: calc(4 * var(--u));
+      width: calc(170 * var(--u));
     }
     .storage :global(.seeds),
     .storage :global(.shiitake) {

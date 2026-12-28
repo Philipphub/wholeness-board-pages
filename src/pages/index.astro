@@ -1,36 +1,39 @@
 ---
 // The homepage tells the story once: the whole, the pieces the world pulls it into, the three
-// ideas and the week that bring it together, the app, and Silence again.
+// ideas one by one, the week and the room that bring them together, the app, and Silence again.
 import { Image } from 'astro:assets';
-import mufresoStone from '../assets/art/mufreso.webp';
 import sphere from '../assets/art/sphere.webp';
-import Dot from '../components/Dot.astro';
 import End from '../components/End.astro';
 import Field from '../components/Field.astro';
+import Figures from '../components/Figures.astro';
 import MufresoName from '../components/MufresoName.astro';
 import Screen from '../components/Screen.astro';
+import Say from '../components/Say.astro';
 import Sit from '../components/Sit.astro';
 import SitButton from '../components/SitButton.astro';
 import StoreLink from '../components/StoreLink.astro';
+import Week from '../components/Week.astro';
 import Dials from '../components/home/Dials.astro';
 import Path from '../components/home/Path.astro';
 import Pieces from '../components/home/Pieces.astro';
-import Week from '../components/home/Week.astro';
 import {
   app,
   athlete,
   end,
   hero,
+  hub,
   maker,
   meta,
   mufreso,
   path,
   pro,
   problem,
+  room,
   silence,
   week,
 } from '../copy/home';
-import { idealWeek, mufresoIdea, silenceAthlete, silencePractice } from '../copy/ideas';
+import { idealWeek, mufresoIdea, silenceAthlete, silencePractice, wholenessHub } from '../copy/ideas';
+import { body, hours } from '../copy/my-week';
 import Site from '../layouts/Site.astro';
 import type { Flow } from '../lines';
 import '../styles/story.css';
@@ -80,8 +83,7 @@ const heroPhone: Flow = {
       </div>
       <div class="hero-words column">
         <h1>{hero.bold} <span>{hero.light}</span></h1>
-        <p class="text for-wide">{hero.intro}</p>
-        <p class="text for-phone">{hero.introShort}</p>
+        <p class="text">{hero.intro}</p>
         <div class="actions">
           <SitButton />
           <StoreLink />
@@ -107,42 +109,85 @@ const heroPhone: Flow = {
       <Path />
     </section>
 
-    <section class="silence">
-      <div class="column centered">
-        <p class="label">{silencePractice.name}</p>
-        <h2 class="heading">{silence.bold} <span>{silence.light}</span></h2>
-        <p class="text">{silence.text}</p>
-        <Dot />
-        <SitButton />
-        <p class="under">{silence.under}</p>
+    <section class="block column">
+      <div class="opens">
+        <div class="words">
+          <p class="label" style={`color:${silencePractice.color}`}>{silencePractice.name}</p>
+          <h2 class="heading">{silence.bold} <span>{silence.light}</span></h2>
+          <Say quiet={silence.quiet} clear={silence.clear} />
+        </div>
+        <Image class="gem" src={silencePractice.stone} alt="" widths={[310, 644]} sizes="310px" />
+      </div>
+      <div class="practice">
+        <div>
+          <h2 class="heading">{silence.practice.title}</h2>
+          <p class="text clear">{silence.practice.text}</p>
+          <div class="sit">
+            <SitButton />
+            <p>{silence.practice.under}</p>
+          </div>
+        </div>
+        <figure>
+          <div class="stool">
+            <Image src={room[0].src} alt={silence.photo.alt} widths={[940, 1255]} sizes="(max-width: 860px) 269vw, 1300px" />
+          </div>
+          <figcaption><span>{silence.photo.line}</span> {maker.name}</figcaption>
+        </figure>
+      </div>
+      <Figures figures={silence.figures} ruled />
+      <div class="last">
         <a class="more" href={silencePractice.href}>Read about {silencePractice.name}</a>
         <p class="safety">{silence.safety}</p>
       </div>
     </section>
 
-    <section class="block athlete column">
-      <div class="head">
-        <p class="label">{silenceAthlete.name}</p>
-        <h2 class="heading">{athlete.bold} <span>{athlete.light}</span></h2>
+    <section class="block column">
+      <div class="opens">
+        <div class="words">
+          <p class="label" style={`color:${silenceAthlete.color}`}>{silenceAthlete.name}</p>
+          <h2 class="heading">{athlete.bold} <span>{athlete.light}</span></h2>
+          <Say quiet={athlete.quiet} clear={athlete.clear} />
+        </div>
+        <Image class="gem" src={silenceAthlete.stone} alt="" widths={[244, 488]} sizes="244px" />
       </div>
-      <div class="picture"><Dials /></div>
-      <div class="words">
-        <p class="text">{athlete.text}</p>
+      <div class="tuning">
+        <div class="picture"><Dials /></div>
+        <h2 class="heading">{athlete.tuning.bold} <span>{athlete.tuning.light}</span></h2>
+        <p class="text">{athlete.tuning.text}</p>
+      </div>
+      <div class="now">
+        <h3>{athlete.now.title}</h3>
+        <p>{athlete.now.season}</p>
+        <Figures figures={body.map((row) => ({ big: hours(row), line: row.name.toLowerCase(), color: row.color }))} pairs />
+        <p class="text">{athlete.now.under}</p>
+      </div>
+      <div class="last">
         <a class="more" href={silenceAthlete.href}>Read about the Silence Athlete</a>
       </div>
     </section>
 
-    <section class="block mufreso column">
-      <div class="mufreso-head">
-        <div>
-          <p class="label">{mufresoIdea.name}</p>
+    <section class="block column">
+      <div class="opens">
+        <div class="words">
+          <p class="label" style={`color:${mufresoIdea.color}`}>{mufresoIdea.name}</p>
           <h2 class="heading">{mufreso.bold} <span>{mufreso.light}</span></h2>
-          <p class="text">{mufreso.text}</p>
+          <Say quiet={mufreso.quiet} clear={mufreso.clear} />
         </div>
-        <Image class="gem" src={mufresoStone} alt="" widths={[256, 512]} sizes="256px" />
+        <Image class="gem" src={mufresoIdea.stone} alt="" widths={[256, 512]} sizes="256px" />
       </div>
       <div class="spelled"><MufresoName /></div>
-      <a class="more" href={mufresoIdea.href}>Read about {mufresoIdea.name}</a>
+      <div class="healthy">
+        <h2 class="heading">{mufreso.healthy.bold} <span>{mufreso.healthy.light}</span></h2>
+        <blockquote>
+          <p>{mufreso.healthy.quote}</p>
+          <footer>{maker.name}</footer>
+        </blockquote>
+      </div>
+      <Figures figures={mufreso.figures} ruled />
+      <p class="text enough">{mufreso.under}</p>
+      <div class="last">
+        <a class="more" href={mufresoIdea.href}>{mufreso.more}</a>
+      </div>
     </section>
 
     <section class="block week column">
@@ -150,10 +195,31 @@ const heroPhone: Flow = {
         <p class="label">{idealWeek.name}</p>
         <h2 class="heading">{week.bold} <span>{week.light}</span></h2>
       </div>
-      <p class="text">{week.text}</p>
+      <Say quiet={week.quiet} clear={week.clear} />
       <div class="grid">
         <Week />
         <a class="more" href={idealWeek.href}>Read about your ideal week</a>
+      </div>
+    </section>
+
+    <section class="block hub">
+      <div class="column">
+        <p class="label">{wholenessHub.name}</p>
+        <h2 class="heading">{hub.bold} <span>{hub.light}</span></h2>
+        <Say quiet={hub.quiet} clear={hub.clear} />
+      </div>
+      <div class="photos">
+        {
+          room.map(({ src, alt }) => (
+            <Image src={src} alt={alt} widths={[732, 1255]} sizes="(max-width: 860px) 100vw, 50vw" />
+          ))
+        }
+      </div>
+      <div class="column">
+        <Figures figures={hub.figures} />
+        <p class="text clear best"><b>{hub.best.bold}</b> {hub.best.rest}</p>
+        <p class="text">{hub.under}</p>
+        <a class="more" href={wholenessHub.href}>{hub.more}</a>
       </div>
     </section>
 
@@ -162,7 +228,7 @@ const heroPhone: Flow = {
         <h2 class="heading">{app.bold} <span>{app.light}</span></h2>
         <a class="more" href={app.more.href}>{app.more.label}</a>
       </div>
-      <ul class="phones">
+      <ul class="phones" data-swipe>
         {
           app.steps.map(({ name, line, shot, alt }) => (
             <li>
@@ -173,13 +239,14 @@ const heroPhone: Flow = {
           ))
         }
       </ul>
+      <div class="dots" aria-hidden="true">{app.steps.map(() => <i />)}</div>
     </section>
 
     <section class="block maker column">
       <Image class="photo" src={maker.photo} alt={maker.name} width={220} densities={[1, 2, 3]} />
       <div>
         <h2 class="heading">{maker.bold} <span>{maker.light}</span></h2>
-        <p class="text">{maker.text}</p>
+        <Say quiet={maker.quiet} clear={maker.clear} />
         <p class="name">{maker.name}</p>
       </div>
     </section>
@@ -225,6 +292,10 @@ const heroPhone: Flow = {
   .label + .heading,
   .heading + .text {
     margin-top: 26px;
+  }
+
+  h3 {
+    color: var(--ink);
   }
 
   .stage :global(.sphere) {
@@ -321,95 +392,170 @@ const heroPhone: Flow = {
     margin-bottom: 40px;
   }
 
-  /* Silence: the page goes dark. */
-  .silence {
-    padding: 130px 0 46px;
-    background:
-      linear-gradient(var(--bg), transparent 24%, transparent 82%, var(--bg)), #000;
-  }
-
-  .silence .label {
-    color: var(--silence);
-  }
-
-  .silence .text {
-    max-width: 620px;
-  }
-
-  .silence :global(.dot) {
-    margin: -44px 0;
-  }
-
-  .under {
-    margin-top: 22px;
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .safety {
-    margin-top: 74px;
-    color: var(--ink-3);
-    font-size: 14px;
-    line-height: 20px;
-  }
-
   .block {
     padding: 110px 0;
   }
 
-  /* The Silence Athlete: the dials at the left, the words beside them */
-  .athlete {
-    display: grid;
-    grid-template: 'picture head' 1fr 'picture text' 1fr / minmax(0, 720fr) minmax(0, 470fr);
-    column-gap: 58px;
-  }
-
-  .athlete .head {
-    grid-area: head;
-    align-self: end;
-  }
-
-  .athlete .picture {
-    grid-area: picture;
-  }
-
-  .athlete .words {
-    grid-area: text;
-    margin-top: 26px;
-  }
-
-  .athlete .more {
-    margin-top: 16px;
-  }
-
-  .athlete .label {
-    color: var(--strength);
-  }
-
-  /* Mufreso: the name, spelled out */
-  .mufreso .label {
-    color: var(--nutrition);
-  }
-
-  .mufreso-head {
+  /* Each idea opens with its words and its stone. */
+  .opens {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 40px;
   }
 
-  .mufreso-head .text {
-    max-width: 620px;
+  .opens .words {
+    max-width: 920px;
   }
 
-  .mufreso-head :global(.gem) {
+  .opens :global(.gem) {
     flex: none;
-    width: 256px;
-    height: auto;
+    width: auto;
+    height: clamp(220px, 22.9vw, 330px);
   }
 
+  .last {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 40px;
+    margin-top: 74px;
+  }
+
+  .safety {
+    color: var(--ink-3);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* Silence: the practice, and where Phil sits */
+  .practice {
+    display: grid;
+    grid-template-columns: minmax(0, 760fr) minmax(0, 488fr);
+    align-items: center;
+    margin: 84px 0 56px;
+  }
+
+  .practice .heading {
+    max-width: 8.6em;
+  }
+
+  .practice .sit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 36px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  /* Only the stool, out of the photo of the whole wall */
+  .stool {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 488 / 480;
+    border-radius: 20px;
+  }
+
+  .stool :global(img) {
+    width: 266.4%;
+    max-width: none;
+    height: auto;
+    position: absolute;
+    left: -83.2%;
+    top: -47.5%;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    line-height: 26px;
+  }
+
+  figcaption span {
+    color: var(--ink);
+  }
+
+  /* The Silence Athlete: the dials at the left, the words beside them, then Phil's own hours */
+  .tuning {
+    display: grid;
+    grid-template: 'picture head' 1fr 'picture text' 1fr / minmax(0, 720fr) minmax(0, 470fr);
+    column-gap: 58px;
+    margin: 84px 0;
+  }
+
+  .tuning .picture {
+    grid-area: picture;
+  }
+
+  .tuning .heading {
+    grid-area: head;
+    align-self: end;
+  }
+
+  .tuning .text {
+    grid-area: text;
+  }
+
+  .now {
+    padding-top: 36px;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .now h3 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: var(--semibold);
+  }
+
+  .now h3 + p {
+    margin: 2px 0 40px;
+    line-height: 26px;
+  }
+
+  .now .text {
+    margin-top: 40px;
+  }
+
+  /* Mufreso: the name, spelled out, then why he keeps to it */
   .spelled {
-    margin: 84px 0 64px;
+    margin: 84px 0;
+  }
+
+  .healthy {
+    display: grid;
+    grid-template-columns: minmax(0, 760fr) minmax(0, 488fr);
+    margin-bottom: 56px;
+  }
+
+  .healthy .heading {
+    max-width: 10.6em;
+  }
+
+  blockquote {
+    padding-top: 12px;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 34px;
+    text-wrap: pretty;
+  }
+
+  blockquote footer {
+    margin-top: 20px;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  .enough {
+    margin-top: 56px;
   }
 
   /* The ideal week */
@@ -423,7 +569,7 @@ const heroPhone: Flow = {
     grid-area: head;
   }
 
-  .week > .text {
+  .week > :global(.say) {
     grid-area: text;
     align-self: end;
     padding-bottom: 8px;
@@ -437,6 +583,32 @@ const heroPhone: Flow = {
 
   .week .more {
     margin-top: 40px;
+  }
+
+  /* The room */
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100% - 48px, 1600px);
+    margin: 64px auto;
+  }
+
+  .photos :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 690 / 500;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .best {
+    max-width: 590px;
+    margin: 64px 0 16px;
+  }
+
+  .hub .more {
+    margin-top: 26px;
   }
 
   /* The app */
@@ -479,10 +651,14 @@ const heroPhone: Flow = {
     line-height: 26px;
   }
 
+  .dots {
+    display: none;
+  }
+
   /* Who made it */
   .maker {
     display: grid;
-    grid-template-columns: 220px minmax(0, 640px);
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 64px;
     align-items: start;
   }
@@ -529,8 +705,6 @@ const heroPhone: Flow = {
     font-size: 19px;
     line-height: 29px;
   }
-
-  /* The whole again */
 
   @media (max-width: 1240px) {
     .problem :global(.scene.for-wide) {
@@ -589,54 +763,135 @@ const heroPhone: Flow = {
       margin-bottom: 44px;
     }
 
-    .silence {
-      padding: 84px 0 64px;
-    }
-    .silence :global(.dot) {
-      margin: 8px 0;
-    }
-    .silence :global(.pill) {
-      width: min(100%, 420px);
-    }
-    .under {
-      margin-top: 16px;
-    }
-    .safety {
-      max-width: 310px;
-      margin-top: 32px;
-    }
-
     .block {
       padding: 0 0 96px;
     }
 
-    .athlete {
-      grid-template: 'head' auto 'picture' auto 'text' auto / minmax(0, 1fr);
-      padding-top: 64px;
+    .opens {
+      display: block;
     }
-    .athlete .picture {
-      margin-top: 24px;
-    }
-    .athlete .words {
-      margin-top: 28px;
-    }
-
-    .mufreso-head :global(.gem) {
+    .opens :global(.gem) {
       display: none;
     }
+    .last {
+      margin-top: 20px;
+    }
+    .last .more {
+      width: 100%;
+    }
+    .block :global(.say) {
+      gap: 14px;
+    }
+
+    /* The photo comes first, then the practice. */
+    .practice {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 48px;
+      margin: 36px 0 40px;
+    }
+    .practice .heading + .text {
+      margin-top: 16px;
+    }
+    .practice .sit {
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .practice .sit :global(.pill) {
+      width: 100%;
+    }
+    .stool {
+      aspect-ratio: 1;
+    }
+    figcaption {
+      margin-top: 14px;
+    }
+
+    .tuning {
+      display: block;
+      margin: 48px 0;
+    }
+    /* The heading, the dials, then the words */
+    .tuning {
+      display: flex;
+      flex-direction: column;
+    }
+    .tuning .heading {
+      order: -1;
+      align-self: start;
+    }
+    .tuning .picture {
+      margin: 20px 0;
+    }
+    .now {
+      padding: 0;
+      border: 0;
+    }
+    .now h3 {
+      font-size: 18px;
+    }
+    .now h3 + p {
+      margin-bottom: 20px;
+    }
+    .now .text {
+      margin-top: 20px;
+    }
+
     .spelled {
-      margin: 32px 0 20px;
+      margin: 32px 0 44px;
+    }
+    .healthy {
+      display: block;
+      margin-bottom: 36px;
+    }
+    blockquote {
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .healthy blockquote {
+      padding-top: 32px;
+    }
+    blockquote footer {
+      margin-top: 12px;
+    }
+    .enough {
+      margin-top: 20px;
     }
 
     .week {
-      grid-template: 'head' auto 'grid' auto 'text' auto / minmax(0, 1fr);
+      grid-template: 'head' auto 'text' auto 'grid' auto / minmax(0, 1fr);
+    }
+    .week > :global(.say) {
+      margin-top: 20px;
+      padding: 0;
     }
     .week .grid {
-      margin-top: 28px;
+      margin-top: 32px;
     }
-    .week > .text {
-      margin-top: 24px;
-      padding: 0;
+    .week .more {
+      margin-top: 20px;
+    }
+
+    .photos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      width: calc(100% - 2 * var(--side));
+      margin: 32px auto;
+    }
+    .photos :global(img) {
+      aspect-ratio: 342 / 228;
+      border-radius: 18px;
+    }
+    .photos :global(img:last-child) {
+      aspect-ratio: 342 / 256;
+    }
+    .best {
+      margin: 20px 0 14px;
+    }
+    .hub .more {
+      margin-top: 10px;
     }
 
     /* The phones stand in one row, to swipe */
@@ -664,6 +919,27 @@ const heroPhone: Flow = {
     }
     .phones p {
       margin-top: 4px;
+      font-size: 16px;
+      line-height: 23px;
+    }
+
+    /* Which of them you see */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--line-2);
+      transition: background-color 150ms ease-out;
+    }
+    .dots i:nth-child(1):not([data-off]),
+    .dots i[data-on] {
+      background: var(--ink);
     }
 
     .maker {
@@ -694,3 +970,21 @@ const heroPhone: Flow = {
   }
 
 </style>
+
+<script>
+  // The dots under the phones follow the swipe.
+  const phones = document.querySelector<HTMLElement>('[data-swipe]')!;
+  const dots = [...phones.nextElementSibling!.children] as HTMLElement[];
+  phones.addEventListener(
+    'scroll',
+    () => {
+      const far = phones.scrollLeft / (phones.scrollWidth - phones.clientWidth);
+      const at = Math.round(far * (dots.length - 1));
+      dots.forEach((dot, i) => {
+        dot.toggleAttribute('data-on', i === at);
+        dot.toggleAttribute('data-off', i !== at);
+      });
+    },
+    { passive: true },
+  );
+</script>

@@ -1,0 +1,336 @@
+---
+// Phil's ideal week as a table: minutes for what he practices, a tick for what he eats. It stands in
+// three places. The homepage groups it by idea, the ideal week's page adds the hours of each, and the
+// Silence Athlete's page shows the body alone, with what every row adds up to.
+import { Image } from 'astro:assets';
+import { mufresoIdea, silenceAthlete, silencePractice } from '../copy/ideas';
+import { body, DAYS, food, hours, silence } from '../copy/my-week';
+
+interface Props {
+  /** The hours of each idea, under its name */
+  sums?: boolean;
+  /** Without the ideas and the food: the name of the fifth row, and where it leads. */
+  own?: { row: string; color: string; long: string; short: string; href: string };
+}
+
+const { sums = false, own } = Astro.props;
+
+const groups = [
+  { idea: silencePractice, rows: silence, sum: `${hours(...silence)} a week` },
+  { idea: silenceAthlete, rows: body, sum: `${hours(...body)} a week` },
+  ...(own ? [] : [{ idea: mufresoIdea, rows: food, sum: 'Every day' }]),
+];
+---
+
+<table class:list={{ athlete: own }}>
+  <caption class="unseen">Phil’s ideal week right now. Practice is in minutes.</caption>
+  <thead>
+    <tr>
+      {!own && <td class="idea"></td>}
+      <td class="row"></td>
+      {
+        DAYS.map(([short, long]) => (
+          <th scope="col">
+            <abbr title={long}>{short}</abbr>
+          </th>
+        ))
+      }
+      {own && <td class="sum"></td>}
+    </tr>
+  </thead>
+  {
+    groups.map(({ idea, rows, sum }) => (
+      <tbody>
+        {rows.map((row, i) => (
+          <tr style={`--color:${row.color}`}>
+            {!own && i === 0 && (
+              <th class="idea" scope="rowgroup" rowspan={rows.length}>
+                <span class="of">
+                  <Image src={idea.stone} alt="" height={43} densities={[1, 2]} />
+                  <span>
+                    {idea.name}
+                    {sums && <small>{sum}</small>}
+                  </span>
+                </span>
+              </th>
+            )}
+            <th class="row" scope="row">
+              {row.name}
+            </th>
+            {row.days.map((day) => (
+              <td class:list={['day', { on: day }]}>
+                {day === true ? (
+                  <svg viewBox="0 0 20 20" role="img" aria-label="Yes">
+                    <path d="M4 10.5L8.2 14.6L16 6" />
+                  </svg>
+                ) : (
+                  day || ''
+                )}
+              </td>
+            ))}
+            {own && <td class="sum">{hours(row)}</td>}
+          </tr>
+        ))}
+      </tbody>
+    ))
+  }
+  {
+    own && (
+      <tbody>
+        <tr style={`--color:${own.color}`}>
+          <th class="row" scope="row">
+            {own.row}
+          </th>
+          <td class="own" colspan="7">
+            <a href={own.href}>
+              <span class="for-wide">{own.long}</span>
+              <span class="for-phone">{own.short}</span>
+            </a>
+          </td>
+          <td class="sum"></td>
+        </tr>
+      </tbody>
+    )
+  }
+</table>
+{
+  sums && (
+    <dl class="for-phone">
+      {groups.map(({ idea, sum }) => (
+        <div>
+          <dt>{idea.name}</dt>
+          <dd>{sum}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  table {
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+    border-spacing: 8px;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Room between the ideas */
+  tbody::before {
+    content: '';
+    display: block;
+    height: 12px;
+  }
+
+  .idea {
+    width: 276px;
+    vertical-align: top;
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .of {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 52px;
+  }
+
+  small {
+    display: block;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .idea :global(img) {
+    width: 40px;
+    height: 43px;
+    object-fit: contain;
+  }
+
+  .row {
+    width: 116px;
+    color: var(--color);
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: var(--semibold);
+  }
+
+  thead th {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: var(--semibold);
+    text-align: center;
+  }
+
+  abbr {
+    text-decoration: none;
+  }
+
+  .day {
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(255, 255, 235, 0.04);
+    color: #121310;
+    font-size: 19px;
+    line-height: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .on {
+    background: var(--color);
+  }
+
+  .day svg {
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The body alone: no ideas at the left, and the sum of each row at the right */
+  .athlete tbody::before {
+    content: none;
+  }
+
+  .athlete .row {
+    width: 124px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .athlete .day,
+  .own {
+    height: 56px;
+  }
+
+  .sum {
+    width: 212px;
+    color: var(--color);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: var(--light);
+    letter-spacing: -0.035em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .own {
+    border: 1px solid var(--color);
+    border-radius: 12px;
+    color: var(--color);
+    line-height: 24px;
+    font-weight: var(--semibold);
+    text-align: center;
+  }
+
+  .own a {
+    display: block;
+    padding: 15px 0;
+  }
+
+  dl {
+    margin: 12px 0 0;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-top: 1px solid var(--line-2);
+    line-height: 26px;
+  }
+
+  dl div:last-child {
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  dt {
+    color: var(--ink);
+    font-weight: var(--semibold);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .idea {
+      width: 60px;
+      font-size: 0;
+    }
+    .sum {
+      width: 110px;
+      font-size: 24px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    table {
+      width: calc(100% + 8px);
+      margin: 0 -4px;
+      border-spacing: 4px;
+    }
+    tbody::before {
+      height: 8px;
+    }
+    .idea {
+      display: none;
+    }
+    .row {
+      width: 72px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    thead th {
+      font-size: 14px;
+    }
+    .day {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .day svg {
+      width: 14px;
+      height: 14px;
+    }
+    .athlete .row {
+      width: 72px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .athlete .day,
+    .own {
+      height: 34px;
+      border-radius: 8px;
+    }
+    .own {
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .own a {
+      padding: 7px 0;
+    }
+    .sum {
+      display: none;
+    }
+  }
+</style>

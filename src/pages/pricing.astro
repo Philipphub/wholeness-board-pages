@@ -1,350 +1,361 @@
 ---
 // Pricing: what is free, what Pro costs and shows, and how buying it works.
-import Site from '../layouts/Site.astro';
-import Close from '../components/Close.astro';
-import Panel from '../components/Panel.astro';
-import { close } from '../copy/home';
+import End from '../components/End.astro';
+import Screen from '../components/Screen.astro';
+import Sit from '../components/Sit.astro';
+import { end } from '../copy/home';
 import { buying, free, lead, meta, pro, shows } from '../copy/pricing';
+import Site from '../layouts/Site.astro';
+import '../styles/story.css';
 ---
 
-<Site title={meta.title} description={meta.description}>
-  <main>
-    <header class="lead">
-      <p class="label">{lead.label}</p>
+<Site title={meta.title} description={meta.description} wide>
+  <main class="story">
+    <header class="lead column">
       <h1>{lead.bold} <span>{lead.light}</span></h1>
-      <p class="intro">{lead.intro}</p>
+      <p class="text">{lead.intro}</p>
     </header>
 
-    <div class="plans">
-      <section class="plan">
+    <div class="plans column">
+      <section>
         <h2>{free.name}</h2>
-        <p class="plan-line">{free.price}</p>
-        <ul class="points">
+        <p class="line">{free.price}</p>
+        <ul class="rows">
           {free.points.map((point) => <li>{point}</li>)}
         </ul>
-        <p class="plan-foot">{free.foot}</p>
+        <p class="foot">{free.foot}</p>
       </section>
 
-      <section class="plan plan-pro">
+      <section class="pro">
         <h2>{pro.name}</h2>
-        <p class="plan-line">{pro.line}</p>
+        <p class="line">{pro.line}</p>
         <ul class="prices">
           {
-            pro.plans.map((plan) => (
+            pro.plans.map(({ name, trial, price, per }) => (
               <li>
-                <span class="price-name">
-                  {plan.name}
-                  {plan.trial && <span class="trial">{plan.trial}</span>}
+                <span class="name">
+                  {name} {trial && <span class="trial">{trial}</span>}
                 </span>
                 <span class="price">
-                  <strong>{plan.price}</strong> {plan.per}
+                  {price} <span>{per}</span>
                 </span>
               </li>
             ))
           }
         </ul>
-        <p class="plan-foot">{pro.foot}</p>
+        <p class="foot">{pro.foot}</p>
       </section>
     </div>
 
-    <section class="block">
-      <Panel shot={shows.shot} alt={shows.alt}>
-        <h2 class="panel-title">{shows.title}</h2>
-        <p class="panel-line">{shows.line}</p>
-        <ul class="points">
-          {
-            shows.points.map((point) => (
-              <li>
-                <strong>{point.name}</strong>
-                {point.text}
-              </li>
-            ))
-          }
-        </ul>
-      </Panel>
-      <p class="after">{shows.preview}</p>
+    <section class="shows column">
+      <h2 class="heading">{shows.bold} <span>{shows.light}</span></h2>
+      <ul class="rows">
+        {
+          shows.points.map(({ name, text }) => (
+            <li>
+              <strong>{name}</strong>
+              {text}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="screen">
+        <Screen src={shows.shot} alt={shows.alt} sizes="(max-width: 860px) 300px, 360px" />
+      </div>
+      <p class="preview">{shows.preview}</p>
     </section>
 
-    <section class="buying">
-      <h2 class="label">{buying.title}</h2>
+    <section class="buying column">
+      <h2>{buying.title}</h2>
       <dl>
         {
-          buying.items.map((item) => (
-            <div class="fact">
-              <dt>{item.name}</dt>
-              <dd>{item.text}</dd>
+          buying.items.map(({ name, text }) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
             </div>
           ))
         }
       </dl>
-      <p><a class="more" href={buying.more.href}>{buying.more.label}</a></p>
+      <p class="terms"><a class="more" href={buying.more.href}>{buying.more.label}</a></p>
     </section>
 
-    <Close bold={close.bold} light={close.light} />
+    <End {...end} />
   </main>
+  <Sit />
 </Site>
 
 <style>
-  h1,
-  h2,
-  p,
-  ul,
-  dl,
-  dt,
-  dd {
-    margin: 0;
-    padding: 0;
-  }
-
-  ul {
-    list-style: none;
-  }
-
-  /* A word longer than its column breaks instead of running out of it. */
-  h1,
-  h2,
-  p,
-  li,
-  dt,
-  dd {
-    overflow-wrap: break-word;
-  }
-
-  /* The page's first words */
   .lead {
-    padding: 72px 72px 64px;
-  }
-
-  .label {
-    margin-bottom: 14px;
-    color: var(--ink-3);
-    font-size: 13px;
-    line-height: 1.5;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    padding: 112px 0 110px;
   }
 
   h1 {
+    font-size: clamp(52px, 7.2vw, 104px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .lead .text {
+    max-width: 620px;
+    margin-top: 34px;
+  }
+
+  h2:not(.heading) {
     color: var(--ink);
-    font-size: clamp(40px, 6.4vw, 80px);
-    line-height: 0.98;
+    font-size: 40px;
+    line-height: 48px;
     font-weight: 700;
-    letter-spacing: -0.035em;
-  }
-
-  h1 span {
-    display: block;
-    font-weight: 300;
-  }
-
-  .intro {
-    max-width: 34em;
-    margin-top: 28px;
-    font-size: 19px;
-    line-height: 1.5;
+    letter-spacing: -0.03em;
   }
 
   /* Free and Pro, side by side */
   .plans {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 64px;
+    padding-bottom: 160px;
   }
 
-  .plan {
-    display: flex;
-    flex-direction: column;
-    padding: 44px 48px;
-    border-radius: 32px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-  }
-
-  .plan-pro {
-    border-color: rgba(183, 196, 79, 0.34);
-  }
-
-  .plan h2,
-  .panel-title {
-    color: var(--ink);
-    font-size: clamp(32px, 4.2vw, 44px);
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .plan-pro h2 {
+  .pro h2 {
     color: var(--olive-bright);
   }
 
-  .plan-line,
-  .panel-line {
-    max-width: 22em;
-    margin-top: 14px;
+  .line {
+    margin: 10px 0 28px;
     color: var(--ink);
     font-size: 19px;
-    line-height: 1.45;
+    line-height: 29px;
   }
 
-  .points {
-    max-width: 30em;
-    margin-top: 20px;
+  .rows,
+  .prices {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line-2);
+    list-style: none;
   }
 
-  .points li,
-  .prices li {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-    font-size: 15px;
-    line-height: 1.5;
+  .rows li {
+    padding: 15px 0;
+    border-top: 1px solid var(--line-2);
+    line-height: 26px;
   }
 
-  /* What Pro shows: the question, then what answers it, as on the app's Pro screen */
-  .points strong {
+  .rows strong {
     display: block;
+    margin-bottom: 2px;
     color: var(--ink);
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 19px;
+    line-height: 29px;
+    font-weight: var(--semibold);
   }
 
   /* The two prices: the plan on the left, what it costs on the right */
-  .prices {
-    margin-top: 20px;
-  }
-
   .prices li {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 4px 16px;
-    padding: 16px 0;
+    gap: 2px 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line-2);
+    color: var(--ink);
   }
 
-  .price-name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-    /* A row of its own may shrink, and a long name breaks inside it. */
-    min-width: 0;
-    overflow-wrap: anywhere;
-    color: var(--ink);
-    font-size: 17px;
-    font-weight: 600;
+  .name {
+    font-size: 19px;
+    line-height: 29px;
+    font-weight: var(--semibold);
   }
 
   .trial {
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(183, 196, 79, 0.34);
+    margin-left: 12px;
     color: var(--olive-bright);
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
   }
 
-  .price strong {
-    color: var(--ink);
-    font-size: 26px;
+  .price {
+    font-size: 40px;
+    line-height: 48px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
   }
 
-  /* The last line of a card sits at its lower edge, so the two cards end alike. */
-  .plan-foot {
-    margin-top: auto;
-    padding-top: 24px;
-    color: var(--ink-3);
-    font-size: 15px;
+  .price span {
+    font-weight: var(--light);
   }
 
-  .block {
-    padding-top: 24px;
+  .foot {
+    max-width: 560px;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 24px;
   }
 
-  .after {
-    max-width: 36em;
-    margin: 28px auto 0;
-    text-align: center;
+  /* What Pro shows: the words at the left, one phone beside all of them */
+  .shows {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) auto;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 64px;
+    justify-content: space-between;
+    padding-bottom: 160px;
+  }
+
+  .shows .rows {
+    max-width: 592px;
+    margin-top: 40px;
+  }
+
+  .screen {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+  }
+
+  .screen :global(.phone) {
+    --w: min(360px, 32vw);
+  }
+
+  .preview {
+    max-width: 592px;
+    margin-top: 22px;
+    line-height: 26px;
   }
 
   /* Buying Pro: plain sentences, the name of each on the left */
   .buying {
-    max-width: 880px;
-    margin: 0 auto;
-    padding-top: 152px;
+    padding-bottom: 120px;
   }
 
-  .fact {
+  dl {
+    margin: 36px 0 0;
+  }
+
+  dl > div {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-    gap: 4px 32px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
+    grid-template-columns: 360px minmax(0, 720px);
+    gap: 64px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line-2);
+    font-size: 19px;
+    line-height: 29px;
   }
 
   dt {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: var(--semibold);
   }
 
-  /* A link to the page that says more: olive, and tall enough for a finger. */
-  .more {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 12px 0;
-    color: var(--olive-bright);
-    font-weight: 600;
+  dd {
+    margin: 0;
+    white-space: pre-line;
   }
 
-  .more::after {
-    content: ' \2192';
+  .terms {
+    padding-top: 20px;
+    border-top: 1px solid var(--line-2);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
+    dl > div {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 860px) {
     .lead {
-      padding-left: 0;
-      padding-right: 0;
+      padding: 32px 0 64px;
     }
-    .plan {
-      padding: 36px 32px;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .lead {
-      padding: 40px 0 48px;
-    }
-    .intro {
+    .lead .text {
       margin-top: 20px;
-      font-size: 17px;
+    }
+    h2:not(.heading) {
+      font-size: 32px;
+      line-height: 38px;
     }
     .plans {
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 56px;
+      padding-bottom: 96px;
     }
-    .plan {
-      padding: 32px 24px;
-      border-radius: 24px;
+    .line {
+      margin: 6px 0 20px;
+      font-size: 18px;
+      line-height: 28px;
     }
-    .plan-line,
-    .panel-line {
+    .rows li {
+      padding: 13px 0;
+      text-wrap: balance;
+    }
+    .rows strong {
+      font-size: 18px;
+      line-height: 26px;
+    }
+    /* The price stands under its plan. */
+    .prices li {
+      display: block;
+      padding: 18px 0;
+    }
+    .name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
       font-size: 17px;
+      line-height: 26px;
     }
-    .block {
-      padding-top: 16px;
+    .price {
+      font-size: 32px;
+      line-height: 38px;
     }
-    .after {
-      text-align: left;
+    .foot {
+      margin-top: 16px;
+    }
+    .shows {
+      display: block;
+      padding-bottom: 96px;
+    }
+    .shows .rows {
+      margin-top: 24px;
+      border: 0;
+    }
+    /* The phone fades out below what the words talk about. */
+    .screen {
+      --phone: min(300px, 78vw);
+      height: calc(var(--phone) * 1.36);
+      margin-top: 20px;
+      overflow: clip;
+      overflow-clip-margin: 1px;
+      -webkit-mask-image: linear-gradient(#000 78%, transparent);
+      mask-image: linear-gradient(#000 78%, transparent);
+    }
+    .screen :global(.phone) {
+      --w: var(--phone);
+      margin: 0 auto;
+      box-shadow: inset 0 0 0 1px var(--line-2);
     }
     .buying {
-      padding-top: 104px;
+      padding-bottom: 72px;
     }
-    .fact {
-      grid-template-columns: minmax(0, 1fr);
+    dl {
+      margin-top: 20px;
+    }
+    dl > div {
+      display: block;
+      padding: 16px 0;
+      font-size: 17px;
+      line-height: 26px;
+    }
+    dt {
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+    dd {
+      white-space: normal;
+    }
+    .terms {
+      padding-top: 12px;
     }
   }
 </style>

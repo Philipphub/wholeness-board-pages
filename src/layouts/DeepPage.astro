@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { page, chapters } = Astro.props;
-const { meta, idea, color, title, answer, by, question, opening, intro, end, next } = page;
+const { meta, idea, title, answer, by, question, opening, intro, end, next } = page;
 
 const wide: Flow = {
   kind: 'flow',
@@ -65,7 +65,7 @@ const phone: Flow = {
         ))
       }
       <div class="hero-words column">
-        <p class="label" style={`color:${color}`}><a href={idea.href}>{idea.name}, in depth</a></p>
+        <p class="label" style={`color:${idea.color}`}><a href={idea.href}>{idea.name}, in depth</a></p>
         <h1 class:list={{ long: title.light.length > 24 }}>{title.bold} <span>{title.light}</span></h1>
         {answer && <p class="answer">{answer}</p>}
         <p class="by">

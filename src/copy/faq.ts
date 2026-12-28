@@ -9,7 +9,6 @@ export const meta = {
 };
 
 export const lead = {
-  label: 'FAQ',
   bold: 'Common questions.',
   light: 'Short answers.',
 };

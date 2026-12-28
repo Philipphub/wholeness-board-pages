@@ -10,9 +10,8 @@ export const meta = {
 };
 
 export const lead = {
-  label: 'Pricing',
   bold: 'Free to plan and log.',
-  light: 'Pro keeps you consistent.',
+  light: 'Pro keeps you\u00a0consistent.',
   intro: 'Every week you plan and log stays free, and so does Silence.',
 };
 
@@ -42,8 +41,8 @@ export const pro = {
 
 /** What Pro shows, beside a screenshot of Summary. */
 export const shows = {
-  title: 'Summary, with Pro',
-  line: 'See whether your weeks stay whole.',
+  bold: 'Summary, with Pro.',
+  light: 'See whether\u00a0your weeks\u00a0stay\u00a0whole.',
   points: [
     { name: 'What stays consistent', text: 'Week by week and by weekday, against your plan' },
     { name: 'Where your time goes', text: 'Hours per practice, session length and time of day' },
@@ -78,7 +77,7 @@ export const buying = {
     },
     {
       name: 'Cancelling',
-      text: 'Cancelling stops the next renewal. Pro stays open until the end of the period you paid for.',
+      text: 'Cancelling stops the next renewal.\nPro stays open until the end of the period you paid for.',
     },
     {
       name: 'A new iPhone',

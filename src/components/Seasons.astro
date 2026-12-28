@@ -1,0 +1,118 @@
+---
+// How much of the practice happens in the room, in winter and in summer: in white on the Hub's page,
+// a little lower and in the Silence Athlete's colour in depth.
+import { seasons } from '../copy/silence-athlete-in-depth';
+
+interface Props {
+  deep?: boolean;
+}
+
+const { deep = false } = Astro.props;
+---
+
+<div class:list={['seasons', { deep }]}>
+  {
+    seasons.bars.map(({ name, inside }) => (
+      <div>
+        <span>{name}</span>
+        <div class="year">
+          <span class="inside" style={`flex-grow:${inside}`}>
+            {seasons.inside}
+          </span>
+          <span class="outside" style={`flex-grow:${1 - inside}`}>
+            {/* In winter the part outside is too narrow for the word. */}
+            <span class:list={{ unseen: inside > 0.8 }}>{seasons.outside.short}<span class="rest">{seasons.outside.rest}</span></span>
+          </span>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .seasons {
+    display: grid;
+    gap: 28px;
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .year {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--ink);
+    font-weight: var(--semibold);
+  }
+
+  .year > span {
+    display: flex;
+    flex-basis: 0;
+    align-items: center;
+    min-width: 0;
+    height: 64px;
+    border-radius: 12px;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+
+  .inside {
+    padding-left: 20px;
+    background: var(--ink);
+    color: #121310;
+  }
+
+  .outside {
+    position: relative;
+    border: 1px solid rgba(247, 247, 242, 0.32);
+  }
+
+  .outside > span:not(.unseen) {
+    padding-left: 20px;
+  }
+
+  .deep {
+    gap: 24px;
+  }
+
+  .deep .year > span {
+    height: 56px;
+  }
+
+  .deep .inside {
+    background: var(--strength);
+  }
+
+  @media (max-width: 860px) {
+    .seasons {
+      gap: 24px;
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .year {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+    .deep .year {
+      font-size: 16px;
+    }
+    .year > span,
+    .deep .year > span {
+      height: 52px;
+    }
+    .deep .rest {
+      display: none;
+    }
+    .inside,
+    .outside > span:not(.unseen) {
+      padding-left: 12px;
+    }
+  }
+
+  /* Too narrow for all three words */
+  @media (max-width: 385px) {
+    .rest {
+      display: none;
+    }
+  }
+</style>

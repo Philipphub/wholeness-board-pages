@@ -1,8 +1,8 @@
 # wholenessboard.com
 
-The public website of Wholeness Board, built with Astro and served by GitHub Pages. The app's code,
-its backlog and the method briefs live in the private `Philipphub/wholeness-board` repo, cloned
-beside this one as `260920-wholenessboard`.
+The public website of Wholeness Board, built with Astro and served by GitHub Pages. The app's code
+and its backlog live in the private `Philipphub/wholeness-board` repo, cloned beside this one. The
+design and all the wording live in Paper, in the file "Wholeness Board", page "Website · the whole site".
 
 ## Commands
 
@@ -25,15 +25,21 @@ beside this one as `260920-wholenessboard`.
   `src/components/MethodBar.astro` at the top: from idea to idea, and "In short" or "In depth" for
   the same one. It hides on the way down and comes back on the way up, so what sticks or is jumped
   to on those pages leaves room for it
-- `src/pages/index.astro` is the homepage: the whole, the pieces, the three ideas and the week that
-  bring it together, the app, and Silence again. Its words and screenshots are in
+- `src/pages/index.astro` is the homepage: the whole, the pieces, the three ideas, the week that
+  brings them together, the room, the app, and Silence again. Its words and screenshots are in
   `src/copy/home.ts`, its larger pictures in `src/components/home/`
 - `src/pages/method/index.astro` is the Method page, with its words in `src/copy/method.ts`. The
   names of the ideas and the lines about them are in `src/copy/ideas.ts`, shared with the homepage
   and the footer. Both pages take their look from `src/styles/story.css`
-- The four pages under Method (`silence-practice`, `silence-athlete`, `mufreso`, `ideal-week` in
-  `src/pages/method/`) share one frame, `src/layouts/IdeaPage.astro`; each adds only its own large
-  picture. Their words are in the file of the same name in `src/copy/`
+- The five pages under Method (`silence-practice`, `silence-athlete`, `mufreso`, `ideal-week` and
+  `wholeness-hub` in `src/pages/method/`) share one frame, `src/layouts/IdeaPage.astro`: the hero, the
+  app, the way in depth and the next idea. What stands between is each page's own, made of small
+  shared parts (`Say`, `Before`, `Points`, `Rules`, `Figures`). Every heading says what the reader
+  gets. Their words are in the file of the same name in `src/copy/`
+- Phil's own week is in `src/copy/my-week.ts`, drawn by `src/components/Week.astro`. Only minutes per
+  pillar are public: never his exercises, weights or reps
+- What a page in short and the one in depth both show is one component: `Storm`, `Covered`, `Meals`,
+  `Pot`, `MufresoFlow`, `Seasons`
 - A page in depth goes further than an idea's own page, which ends with it (`deep` in its copy,
   `src/components/Further.astro`): a photo from Phil's home in `src/assets/home/`, with the title of
   the page in depth on it. The stones stand for the ideas, the photos for his life. Each title says
@@ -41,12 +47,12 @@ beside this one as `260920-wholenessboard`.
   `src/layouts/DeepPage.astro` is the frame, `src/components/Chapter.astro` a chapter, and
   `src/lines-loud.ts` the lines at their wildest. There are three, `in-depth.astro` in
   `src/pages/method/silence-athlete/`, `silence-practice/` and `mufreso/`, and each leads to the next.
-  Phil speaks there himself, and their words come from `silence-athlete-in-depth.md`,
-  `radiance-of-silence-in-depth.md` and `mufreso-in-depth.md` in `docs/method/`. The photos of his
-  room may be public (he agreed)
-- `src/assets/kitchen/` holds the pictures of Mufreso in depth: Phil's own photos of his food and his
-  kitchen, which may be public (he agreed), and three generated plates of ingredients.
-  `src/components/MufresoFlow.astro` is his own drawing of the method
+  Phil speaks there himself. The photos of his room may be public (he agreed)
+- `src/assets/kitchen/` holds the pictures of Mufreso: Phil's own photos of his food and his
+  kitchen, which may be public (he agreed), and generated ones: the three plates of ingredients and
+  the two of a freezer (`drawer.webp`, `freezer-open.webp`). Never call that freezer his, not in an
+  alt text either
+- `src/components/MufresoFlow.astro` is his own drawing of the method
 - `src/components/Light.astro` is a picture made of light, or a photo that fades into the dark, one
   for a wide screen and one for a phone. The pictures of light are in `src/assets/light/`. They come up out of the dark
   once, when they come into view (`src/scripts/light.ts`)
@@ -70,9 +76,8 @@ beside this one as `260920-wholenessboard`.
 - `src/pages/faq.astro` is the FAQ, linked from the footer, with its questions in
   `src/copy/faq.ts`. Each answer says what the app does today and follows the Support page, the
   Privacy Policy and the Terms; when one of those changes, check the answer that quotes it
-- `src/components/Panel.astro` is a dark panel with words beside a phone, as on Pricing
-- `src/components/End.astro` closes the homepage and the pages in depth: the sphere, one line, the sit
-- `src/components/Close.astro` closes How it works, Pricing and the others: the olive, one line, the App Store
+- `src/components/End.astro` closes the homepage, How it works, Pricing and the pages in depth: the
+  sphere, one line, the sit
 - A shared link's preview (title, description, picture) comes from `Site.astro` on every page. The
   picture is `public/og.png`, drawn once by `node scripts/og.mjs` and committed; run it again when
   the homepage's headline or its first picture changes
@@ -100,8 +105,8 @@ there too.
 - **Load nothing from other sites.** The privacy policy promises that the pages set no cookies and
   load nothing from other sites: no outside fonts, scripts, embeds or analytics. Link to YouTube
   instead of embedding it
-- **Text about the method comes only from the briefs** in the app repo's `docs/method/`, and only
-  once Phil has finished it. Follow their README's rules
+- **Text about the method comes only from Phil.** The settled wording is in Paper: take it word for
+  word, and never write or change a line about the method without his OK
 - **When the privacy policy changes,** change its "Last updated" date, and check that the App
   Privacy answers in App Store Connect still agree
 - **Don't deploy while App Review is looking at the app:** the reviewer opens the privacy and

@@ -1,5 +1,5 @@
 // What every page of the site shares: where the app is, and the links in the menu and the footer.
-import { idealWeek, ideas } from './copy/ideas';
+import { pages } from './copy/ideas';
 
 /**
  * False until the app is on the App Store. Turning it on shows the App Store badge where the page
@@ -17,7 +17,7 @@ export const OG_ALT =
 export const APP_STORE_ID = '6760431772';
 export const STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
-/** The first entry of the menu. It opens the ideas (components/MethodPanel.astro), and every page
+/** The first entry of the menu. It opens the method's pages (components/MethodPanel.astro), and every page
     under it has a bar that leads from one to the next (components/MethodBar.astro). */
 export const method = {
   label: 'Method',
@@ -38,7 +38,7 @@ export const DOWNLOAD_HREF = '/#download';
 export const footer = [
   {
     title: 'Method',
-    links: [...ideas, idealWeek].map(({ name, href }) => ({ label: name, href })),
+    links: pages.map(({ name, href }) => ({ label: name, href })),
   },
   {
     title: 'The app',

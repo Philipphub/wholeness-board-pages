@@ -1,6 +1,6 @@
 ---
 // The Silence Athlete as a picture: Silence at the core, five dials around it, the Enabling Layer
-// around everything. The dials start in the middle and turn to their places when they come into view.
+// around everything where the page explains it. The dials start in the middle and turn to their places when they come into view.
 //
 // The page in depth shows it twice, with other settings and only the names of the dials around it.
 import { Image } from 'astro:assets';
@@ -13,11 +13,13 @@ interface Props {
   sets?: number[];
   /** What the picture says, when it has settings of its own. */
   alt?: string;
+  /** With the Enabling Layer around everything */
+  layer?: boolean;
   /** One dial took everything: the stone is cracked and the other names go dark. */
   broken?: boolean;
 }
 
-const { sets, alt, broken = false } = Astro.props;
+const { sets, alt, layer = false, broken = false } = Astro.props;
 
 // Each dial is an arc of 63 degrees; five of them, 72 degrees apart, the first at the top.
 const R = 244.8;
@@ -43,10 +45,10 @@ const dials = athlete.dials.map((dial, i) => {
   class:list={['dials', { alone: sets }]}
   data-dials
   role="img"
-  aria-label={alt ?? `${athlete.core} at the core. Around it five dials: ${dials.map(({ name }) => name).join(', ')}. Around everything, ${athlete.layer}.`}
+  aria-label={alt ?? `${athlete.core} at the core. Around it five dials: ${dials.map(({ name }) => name).join(', ')}.${layer ? ` Around everything, ${athlete.layer}.` : ''}`}
 >
   <svg viewBox="0 0 720 720" aria-hidden="true">
-    {!sets && <circle class="layer" cx="360" cy="360" r="349.2" />}
+    {layer && <circle class="layer" cx="360" cy="360" r="349.2" />}
     <circle class="ring" cx="360" cy="360" r="144"></circle>
     {
       dials.map(({ d, color, set, from }) => (
@@ -74,7 +76,7 @@ const dials = athlete.dials.map((dial, i) => {
       </span>
     ))
   }
-  {!sets && <span class="name enabling">{athlete.layer}</span>}
+  {layer && <span class="name enabling">{athlete.layer}</span>}
 </div>
 
 <style>

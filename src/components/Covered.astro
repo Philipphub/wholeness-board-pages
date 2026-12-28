@@ -1,0 +1,90 @@
+---
+// How much of each pillar something covers, as five bars. On the Silence Athlete's page and in depth.
+interface Props {
+  shares: { name: string; color: string; share: number; note: string }[];
+}
+
+const { shares } = Astro.props;
+const percent = (share: number) => `${Math.round(share * 1000) / 10}%`;
+---
+
+<ul role="list">
+  {
+    shares.map(({ name, color, share, note }) => (
+      <li style={`--color:${color}`}>
+        <b>{name}</b>
+        <span class="bar"><span style={`width:${percent(share)}`} /></span>
+        <span class="note">{note}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 264fr) minmax(0, 640fr) minmax(0, 344fr);
+    align-items: center;
+    min-height: 92px;
+    border-bottom: 1px solid rgba(255, 255, 235, 0.12);
+  }
+
+  li:first-child {
+    border-top: 1px solid rgba(255, 255, 235, 0.12);
+  }
+
+  b {
+    color: var(--color);
+    font-size: clamp(28px, 2.78vw, 40px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .bar {
+    height: 20px;
+    border-radius: 10px;
+    background: rgba(247, 247, 242, 0.08);
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color);
+  }
+
+  .note {
+    padding-left: clamp(24px, 3.3vw, 48px);
+    font-size: 19px;
+    line-height: 28px;
+  }
+
+  @media (max-width: 860px) {
+    li,
+    li:first-child {
+      grid-template-columns: 1fr auto;
+      gap: 12px 16px;
+      align-items: baseline;
+      min-height: 0;
+      padding: 16px 0 20px;
+      border-top: 1px solid rgba(255, 255, 235, 0.12);
+      border-bottom: 0;
+    }
+    .bar {
+      grid-area: 2 / 1 / auto / -1;
+      height: 16px;
+    }
+    .note {
+      padding: 0;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

@@ -2,9 +2,10 @@
 // How it works: one week with the app. On a wide screen one phone stands still while the week
 // passes beside it, and its screen changes with every moment. On a phone, and without JavaScript,
 // every moment has a phone of its own.
-import Close from '../components/Close.astro';
+import End from '../components/End.astro';
 import Screen from '../components/Screen.astro';
-import { close } from '../copy/home';
+import Sit from '../components/Sit.astro';
+import { end } from '../copy/home';
 import { after, lead, meta, moments, more, parts } from '../copy/how';
 import Site from '../layouts/Site.astro';
 import '../styles/story.css';
@@ -61,8 +62,9 @@ import '../styles/story.css';
       </p>
     </section>
 
-    <Close bold={close.bold} light={close.light} />
+    <End {...end} />
   </main>
+  <Sit />
 </Site>
 
 <style>

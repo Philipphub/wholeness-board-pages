@@ -1,0 +1,98 @@
+---
+// Three short points side by side, one under the other on a phone.
+import type { Point } from '../copy/ideas';
+
+interface Props {
+  points: Point[];
+  /** Smaller, bold titles on a wide screen */
+  small?: boolean;
+}
+
+const { points, small = false } = Astro.props;
+---
+
+<ul class:list={['points', { small }]} role="list">
+  {
+    points.map(({ title, text, more }) => (
+      <li>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        {more && <a class="more" href={more.href}>{more.label}</a>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 64px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-top: 28px;
+    border-top: 1px solid var(--line-2);
+  }
+
+  h3 {
+    color: var(--ink);
+    font-size: clamp(26px, 2.5vw, 36px);
+    line-height: 1.167;
+    font-weight: var(--light);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 340px;
+    margin-top: 10px;
+    line-height: 26px;
+    text-wrap: pretty;
+  }
+
+  .more {
+    padding-bottom: 0;
+  }
+
+  .small li {
+    padding-top: 24px;
+  }
+
+  .small h3 {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .small p {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .points {
+      display: block;
+      margin-top: 36px;
+    }
+    .points li {
+      padding: 20px 0;
+    }
+    li:last-child {
+      border-bottom: 1px solid var(--line-2);
+    }
+    .points h3 {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: var(--light);
+      letter-spacing: -0.03em;
+    }
+    .points p {
+      max-width: 520px;
+      margin-top: 6px;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+// Everything that goes into one of Phil's pots: the names fall into it, row by row, as wide as the
+// window. What stands under the pot is the slot.
+import { Image } from 'astro:assets';
+import photo from '../assets/kitchen/pot.webp';
+import { inThePot, pot } from '../copy/mufreso-in-depth';
+
+/** The names fall in rows that narrow evenly: after which name each row ends. */
+const rows = { wide: [6, 12, 18, 22, 25, 27], phone: [3, 7, 10, 14, 17, 20, 22, 24, 26, 27] };
+---
+
+<div class="pot" data-wide data-light>
+  <ul role="list">
+    {
+      inThePot.map((name, i) => (
+        <li class:list={{ 'ends-wide': rows.wide.includes(i + 1), 'ends-phone': rows.phone.includes(i + 1) }}>
+          <span style={`--i:${inThePot.length - i}`}>{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <Image src={photo} alt={pot.alt} widths={[440, 700, 1100, 1400]} sizes="(max-width: 860px) 74vw, 39vw" />
+  <slot />
+</div>
+
+<style>
+  /* All sizes follow the width, so the rows keep their shape. */
+  .pot {
+    --w: min(100vw, 1440px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-size: calc(0.028 * var(--w));
+    line-height: 1.45;
+    font-weight: var(--light);
+    letter-spacing: -0.03em;
+    text-align: center;
+    white-space: nowrap;
+    list-style: none;
+    /* The further up, the further away */
+    -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.5), #000 85%);
+    mask-image: linear-gradient(rgb(0 0 0 / 0.5), #000 85%);
+  }
+
+  li {
+    display: inline;
+    font-size: 0;
+  }
+
+  li span {
+    display: inline-block;
+    margin-inline: 0.5em;
+    font-size: calc(0.028 * var(--w));
+  }
+
+  .ends-wide::after {
+    content: '\A';
+    white-space: pre;
+  }
+
+  /* They drop in, the ones closest to the pot first. */
+  @media (prefers-reduced-motion: no-preference) {
+    li span {
+      transition:
+        opacity 0.7s ease-out calc(var(--i) * 45ms),
+        translate 0.7s ease-out calc(var(--i) * 45ms);
+    }
+    .pot[data-waiting] li span {
+      opacity: 0;
+      translate: 0 -0.8em;
+    }
+  }
+
+  .pot > :global(img) {
+    width: calc(0.4 * var(--w));
+    height: auto;
+    margin-top: calc(0.014 * var(--w));
+  }
+
+  @media (max-width: 860px) {
+    .pot {
+      --w: min(100vw, 520px);
+    }
+    ul {
+      font-size: calc(0.049 * var(--w));
+      line-height: 1.5;
+    }
+    li span {
+      font-size: calc(0.049 * var(--w));
+    }
+    .ends-wide::after {
+      content: none;
+    }
+    .ends-phone::after {
+      content: '\A';
+      white-space: pre;
+    }
+    .pot > :global(img) {
+      width: calc(0.74 * var(--w));
+      margin-top: calc(0.02 * var(--w));
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/light';
+</script>

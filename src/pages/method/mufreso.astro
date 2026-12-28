@@ -1,34 +1,239 @@
 ---
-// Mufreso. Its picture is the name itself, spelled out part by part.
-import MufresoName from '../../components/MufresoName.astro';
+// Mufreso, for two minutes: food that waits, no more wondering, three verbs instead of cooking skills,
+// everything that fits into one pot, room for friends, and a handful to start with.
+import { Image } from 'astro:assets';
+import drawer from '../../assets/kitchen/drawer.webp';
+import restock from '../../assets/kitchen/restock.jpg';
+import restockPhone from '../../assets/kitchen/restock-phone.jpg';
+import Before from '../../components/Before.astro';
+import Light from '../../components/Light.astro';
+import Meals from '../../components/Meals.astro';
+import MufresoFlow from '../../components/MufresoFlow.astro';
+import Points from '../../components/Points.astro';
+import Pot from '../../components/Pot.astro';
+import Say from '../../components/Say.astro';
+import { mufreso } from '../../copy/home';
 import { mufresoIdea } from '../../copy/ideas';
-import { page, quote } from '../../copy/mufreso';
+import * as copy from '../../copy/mufreso';
+import { note, restock as cutting } from '../../copy/mufreso-in-depth';
 import IdeaPage from '../../layouts/IdeaPage.astro';
+
+const { waits, wondering, skills, healthy, roomFor, handful } = copy;
 ---
 
-<IdeaPage page={page} stone={mufresoIdea.stone}>
-  <section class="spelled column" id={page.picture!.id}>
-    <h2 class="unseen">{page.picture!.title}</h2>
-    <MufresoName />
+<IdeaPage page={copy.page} stone={mufresoIdea.stone}>
+  <section class="waits">
+    <div class="column">
+      <h2 class="heading">{waits.title}</h2>
+      <Say {...waits} />
+      <blockquote class="said">
+        <p>{waits.quote}</p>
+        <footer>Phil</footer>
+      </blockquote>
+    </div>
+    <Image
+      class="drawer"
+      src={drawer}
+      alt={waits.alt}
+      widths={[640, 960, 1440, 2048]}
+      sizes="(max-width: 860px) 100vw, min(67vw, 960px)"
+      quality={72}
+    />
   </section>
 
-  <blockquote class="quote column">
-    {quote.map((line) => <p>{line}</p>)}
-  </blockquote>
+  <section class="part">
+    <div class="column">
+      <h2 class="heading">{wondering.title}</h2>
+      <Say {...wondering} />
+    </div>
+    <MufresoFlow />
+    <ul class="name column" role="list">
+      {mufreso.parts.map(({ bold, rest }) => <li><b>{bold}</b>{rest}</li>)}
+    </ul>
+  </section>
+
+  <section class="part skills">
+    <h2 class="heading column">{skills.title}</h2>
+    <Meals column />
+    <p class="can column">{skills.light} <b>{skills.bold}</b></p>
+  </section>
+
+  <section class="part">
+    <div class="healthy column">
+      <h2 class="heading">{healthy.bold} <span>{healthy.light}</span></h2>
+      <Say {...healthy} />
+    </div>
+    <Pot />
+  </section>
+
+  <section class="part column">
+    <h2 class="heading">{roomFor.title}</h2>
+    <Points points={roomFor.points} />
+  </section>
+
+  <section class="handful">
+    <Light wide={restock} phone={restockPhone} alt={cutting.alt}>
+      <h2 class="heading">{handful.title}</h2>
+    </Light>
+    <div class="column"><Points points={handful.points} /></div>
+  </section>
+
+  <Before {...note} />
 </IdeaPage>
 
 <style>
-  .spelled {
-    scroll-margin-top: 92px;
+  /* The drawer runs off the right edge, so the food is large. */
+  .waits {
+    --w: min(100vw, 1440px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(0.7222 * var(--w));
+    padding-block: 80px;
+    overflow: clip;
   }
 
-  .quote {
-    padding: 180px 0 200px;
+  .waits .column {
+    z-index: 1;
+  }
+
+  .waits .heading {
+    max-width: 560px;
+  }
+
+  .waits :global(.say) {
+    max-width: min(480px, 36vw);
+  }
+
+  .waits .said {
+    max-width: min(440px, 36vw);
+    margin-top: 48px;
+  }
+
+  .waits :global(.drawer) {
+    position: absolute;
+    left: calc(50% - 0.0556 * var(--w));
+    top: 50%;
+    width: calc(0.6667 * var(--w));
+    height: auto;
+    translate: 0 -50%;
+    /* Its dark edges disappear in the page. */
+    mix-blend-mode: lighten;
+  }
+
+  .name {
+    display: flex;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-block: 1px solid var(--line-2);
+    color: var(--ink);
+    font-size: min(56px, 3.89vw);
+    line-height: 1.143;
+    font-weight: var(--light);
+    letter-spacing: -0.04em;
+    list-style: none;
+  }
+
+  .name b,
+  .can b {
+    font-weight: 700;
+  }
+
+  .skills .heading {
+    margin-bottom: 56px;
+  }
+
+  .can {
+    margin-top: 56px;
+    color: var(--ink);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: var(--light);
+    letter-spacing: -0.035em;
+  }
+
+  .healthy {
+    margin-bottom: 64px;
+  }
+
+  .handful :global(.light) {
+    padding-bottom: 56px;
+  }
+
+  .handful .heading {
+    position: relative;
+    max-width: 840px;
+    margin: -1% auto 0;
+    text-align: center;
+  }
+
+  .handful {
+    padding-bottom: 110px;
+  }
+
+  .handful .column > :global(.points) {
+    margin-top: 0;
+  }
+
+  /* Where the window is wider than the photo, its sides fade out. */
+  @media (min-width: 1441px), (min-width: 481px) and (max-width: 860px) {
+    .handful :global(.glow) {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    }
   }
 
   @media (max-width: 860px) {
-    .quote {
-      padding: 88px 0;
+    .waits {
+      display: block;
+      min-height: 0;
+      padding: 96px 0 0;
+    }
+    .waits .heading,
+    .waits :global(.say),
+    .waits .said {
+      max-width: none;
+    }
+    .waits .said {
+      margin-top: 36px;
+    }
+    .waits :global(.drawer) {
+      position: static;
+      width: min(100%, 520px);
+      margin: 40px auto 0;
+      translate: none;
+    }
+    .name {
+      padding: 18px 0;
+      font-size: min(23px, 5.9vw);
+      line-height: 30px;
+      letter-spacing: -0.035em;
+    }
+    .skills .heading {
+      margin-bottom: 32px;
+    }
+    .can {
+      margin-top: 48px;
+      font-size: 26px;
+      line-height: 33px;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .can b {
+      display: block;
+    }
+    .healthy {
+      margin-bottom: 40px;
+    }
+    .handful {
+      padding: 72px 0 0;
+    }
+    .handful :global(.light) {
+      padding-bottom: 28px;
+    }
+    .handful .heading {
+      max-width: 330px;
+      margin-top: 0;
     }
   }
 </style>

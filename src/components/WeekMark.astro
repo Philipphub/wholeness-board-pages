@@ -1,15 +1,20 @@
 ---
-// A week, small: the ideal week as a picture, wherever it stands beside the stones.
-const rows = [
-  { color: 'var(--silence)', days: '1111111', top: 0 },
-  { color: 'var(--strength)', days: '0100001', top: 34 },
-  { color: 'var(--cardio)', days: '0001010', top: 62 },
-  { color: 'var(--mobility)', days: '1010100', top: 90 },
-  { color: 'var(--recovery)', days: '1010111', top: 118 },
-  { color: 'var(--muesli)', days: '1111111', top: 152 },
-  { color: 'var(--smoothie)', days: '1111111', top: 180 },
-  { color: 'var(--meals)', days: '1111111', top: 208 },
-];
+// A week, small: Phil's ideal week as a picture, wherever it stands beside the stones.
+import { body, food, silence } from '../copy/my-week';
+
+interface Props {
+  /** Another week than his: for each row, seven days, 1 for a filled one. */
+  week?: string[];
+}
+
+const { week } = Astro.props;
+
+const tops = [0, 34, 62, 90, 118, 152, 180, 208];
+const rows = [...silence, ...body, ...food].map(({ color, days }, i) => ({
+  color,
+  top: tops[i],
+  days: week?.[i] ?? days.map((day) => (day ? '1' : '0')).join(''),
+}));
 ---
 
 <svg class="week" viewBox="0 0 300 232" aria-hidden="true">

@@ -1,0 +1,155 @@
+---
+// The Wholeness Hub, large and with its places named: a room that the lines of the world flow around.
+// The small picture of it, without words, is HubMark.astro.
+import { places } from '../copy/wholeness-hub';
+
+/** A line comes in from the left, runs past the room above or below it, and goes on at the right. */
+const wide = (y: number, past: number) =>
+  `M600 ${y}H640C735 ${y} 700 ${past} 790 ${past}H1338C1428 ${past} 1393 ${y} 1488 ${y}H2140`;
+const phone = (y: number, past: number) =>
+  `M-20 ${y}C22 ${y} 14 ${past} 62 ${past}H328C376 ${past} 368 ${y} 410 ${y}`;
+
+const scenes = [
+  {
+    screen: 'for-wide',
+    width: 1440,
+    height: 760,
+    lines: [126, 114, 102, 89, 76, 62, 47, 31, 14].flatMap((past, i) => [
+      { d: wide(366 - 28 * i, past), opacity: 1 },
+      { d: wide(394 + 28 * i, 760 - past), opacity: 1 },
+    ]),
+    room: { x: 784, y: 156, w: 560, h: 448 },
+    spots: {
+      silence: [23, 103, 148, 240],
+      strength: [283, 23, 160, 192],
+      cardio: [451, 23, 84, 192],
+      mobility: [283, 223, 108, 200],
+      recovery: [399, 223, 136, 200],
+    },
+  },
+  {
+    screen: 'for-phone',
+    width: 390,
+    height: 372,
+    lines: [0, 1, 2, 3, 4, 5].flatMap((i) => [
+      { d: phone(182 - 14 * i, 44 - 8 * i), opacity: 0.36 - 0.05 * i },
+      { d: phone(190 + 14 * i, 328 + 8 * i), opacity: 0.36 - 0.05 * i },
+    ]),
+    room: { x: 47, y: 55, w: 296, h: 262 },
+    spots: {
+      silence: [14, 62, 82, 140],
+      strength: [128, 14, 84, 108],
+      cardio: [217, 14, 63, 108],
+      mobility: [128, 127, 72, 119],
+      recovery: [205, 127, 75, 119],
+    },
+  },
+] as const;
+
+const share = (part: number, of: number) => `${((part / of) * 100).toFixed(3)}%`;
+---
+
+{
+  scenes.map(({ screen, width, height, lines, room, spots }) => (
+    <div class:list={['scene', screen]} style={`--drawn:${width}px`} role="img" aria-label={`The Hub from above, one room: ${places.map(({ name, what }) => `${name}, ${what.toLowerCase()}`).join('; ')}.`}>
+      <div class="stage" style={`aspect-ratio:${width}/${height}`} aria-hidden="true">
+        <svg viewBox={`0 0 ${width} ${height}`}>
+          <defs>
+            <linearGradient id="hub-lines" gradientUnits="userSpaceOnUse" x1="600" x2="1440">
+              <stop offset="0" stop-color="#f7f7f2" stop-opacity="0" />
+              <stop offset="0.25" stop-color="#f7f7f2" stop-opacity="0.32" />
+            </linearGradient>
+          </defs>
+          {lines.map(({ d, opacity }) => (
+            <path d={d} opacity={opacity.toFixed(2)} />
+          ))}
+        </svg>
+        <div
+          class="room"
+          style={`left:${share(room.x, width)};top:${share(room.y, height)};width:${share(room.w, width)};height:${share(room.h, height)}`}
+        >
+          {places.map(({ key, name, what }) => {
+            const [x, y, w, h] = spots[key];
+            return (
+              <div
+                style={`--color:var(--${key});left:${share(x, room.w - 2)};top:${share(y, room.h - 2)};width:${share(w, room.w - 2)};height:${share(h, room.h - 2)}`}
+              >
+                <b>{name}</b>
+                <span>{what}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  ))
+}
+
+<style>
+  .scene {
+    overflow-x: clip;
+  }
+
+  .stage {
+    container-type: inline-size;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: url(#hub-lines);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .for-phone path {
+    stroke: var(--ink);
+  }
+
+  .room {
+    position: absolute;
+    border: 1px solid rgba(247, 247, 242, 0.55);
+    border-radius: 26px;
+    background: var(--bg);
+  }
+
+  .room div {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1cqw 0.97cqw;
+    border-radius: 14px;
+    background: var(--color);
+    color: rgba(18, 19, 16, 0.8);
+    font-size: max(12px, min(1.12cqw, 16px));
+    line-height: 1.4;
+  }
+
+  b {
+    color: #121310;
+    font-size: max(12px, min(1.18cqw, 17px));
+    font-weight: var(--semibold);
+  }
+
+  .for-phone .room {
+    border-radius: 20px;
+  }
+
+  .for-phone .room div {
+    padding: 8px 0 8px 8px;
+    border-radius: 11px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .for-phone b {
+    font-size: 14px;
+  }
+</style>

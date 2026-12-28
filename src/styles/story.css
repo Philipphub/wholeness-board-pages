@@ -34,6 +34,34 @@
   text-wrap: pretty;
 }
 
+/* The words under a heading (components/Say.astro) */
+.story .say {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 620px;
+}
+
+.story .heading + .say {
+  margin-top: 26px;
+}
+
+.story .clear {
+  color: var(--ink);
+}
+
+/* A section of an idea's page, and one with a heading at the left and a list beside it */
+.story .part {
+  padding-block: 110px;
+}
+
+.story .beside {
+  display: grid;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 640fr);
+  gap: 88px;
+  align-items: center;
+}
+
 /* A section's name, over its heading */
 .story .label {
   font-size: 17px;
@@ -46,6 +74,48 @@
   padding: 10px 0;
   color: var(--olive-bright);
   font-weight: var(--semibold);
+}
+
+/* What Phil says about it himself, with his name under it */
+.story .said {
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 34px;
+  text-wrap: balance;
+}
+
+.story .said footer {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+/* Small steps, one after the other: when, what, and how */
+.story .steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 32px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story .steps h3 {
+  margin: 8px 0;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.story .steps p {
+  max-width: 320px;
+  line-height: 26px;
+  text-wrap: pretty;
 }
 
 /* One large sentence, on its own */
@@ -164,6 +234,55 @@
   .sit .text {
     font-size: 18px;
     line-height: 28px;
+  }
+
+  .story .label {
+    font-size: 16px;
+  }
+
+  .story .say {
+    gap: 20px;
+  }
+
+  .story .heading + .say {
+    margin-top: 20px;
+  }
+
+  .story .part {
+    padding-block: 96px 0;
+  }
+
+  .story .said {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .story .said footer {
+    margin-top: 10px;
+  }
+
+  .story .steps {
+    grid-auto-flow: row;
+    gap: 36px;
+    margin-top: 40px;
+  }
+
+  .story .steps h3 {
+    margin: 4px 0 6px;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .story .steps p {
+    max-width: 520px;
+  }
+
+  .story .beside {
+    display: block;
+  }
+
+  .story .beside > :last-child {
+    margin-top: 36px;
   }
 }
 

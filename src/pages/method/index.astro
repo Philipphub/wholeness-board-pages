@@ -1,10 +1,15 @@
 ---
 // The Method: how the ideas connect. Silence comes first, body and food grow out of it, the ideal
-// week holds all three, and the lines flow around the whole. Each has a page of its own.
+// week holds all three, the Hub gives them a place, and the lines flow around the whole. Each has a
+// page of its own.
 import { Image } from 'astro:assets';
 import sphere from '../../assets/art/sphere.webp';
+import roomTrain from '../../assets/room-train.jpg';
 import Arc from '../../components/Arc.astro';
 import Field from '../../components/Field.astro';
+import Sit from '../../components/Sit.astro';
+import SitButton from '../../components/SitButton.astro';
+import StoreLink from '../../components/StoreLink.astro';
 import WeekMark from '../../components/WeekMark.astro';
 import {
   idealWeek,
@@ -12,8 +17,9 @@ import {
   silenceAthlete,
   silencePractice,
   wholeness,
+  wholenessHub,
 } from '../../copy/ideas';
-import { lead, meta, quote } from '../../copy/method';
+import { end, lead, meta } from '../../copy/method';
 import Site from '../../layouts/Site.astro';
 import type { Flow } from '../../lines';
 import '../../styles/story.css';
@@ -50,8 +56,8 @@ const fieldPhone: Flow = {
 
     <div class="map">
       <section class="idea first">
-        <Arc class="to left" d="M100 0A100 100 0 0 0 0 100" />
-        <Arc class="to right" d="M0 0A100 100 0 0 1 100 100" />
+        <Arc class="to left" d="M100 0C28 0 0 33 0 100" />
+        <Arc class="to right" d="M0 0C72 0 100 33 100 100" />
         <Image src={silencePractice.stone} alt="" widths={[236, 472]} sizes="236px" loading="eager" />
         <h2>{silencePractice.name}</h2>
         <p>{silencePractice.long}</p>
@@ -73,12 +79,19 @@ const fieldPhone: Flow = {
       </div>
 
       <section class="idea held">
-        <Arc class="to left" d="M0 0A100 100 0 0 0 100 100" />
-        <Arc class="to right" d="M100 0A100 100 0 0 1 0 100" />
+        <Arc class="to left" d="M0 0C0 65 33 100 100 100" />
+        <Arc class="to right" d="M100 0C100 65 67 100 0 100" />
         <WeekMark />
         <h2>{idealWeek.name}</h2>
         <p>{idealWeek.long}</p>
         <a class="more" href={idealWeek.href} aria-label={`Read about ${idealWeek.name}`}>Read</a>
+      </section>
+
+      <section class="idea place">
+        <Image src={roomTrain} alt="" widths={[480, 960]} sizes="(max-width: 860px) 100vw, 480px" />
+        <h2>{wholenessHub.name}</h2>
+        <p>{wholenessHub.long}</p>
+        <a class="more" href={wholenessHub.href} aria-label={`Read about ${wholenessHub.name}`}>Read</a>
       </section>
     </div>
 
@@ -103,15 +116,20 @@ const fieldPhone: Flow = {
       <p>{wholeness.line}</p>
     </section>
 
-    <blockquote class="quote column">
-      {quote.map((line) => <p>{line}</p>)}
-    </blockquote>
+    <section class="end column">
+      <h2 class="heading">{end.bold} <span>{end.light}</span></h2>
+      <div class="actions">
+        <SitButton />
+        <StoreLink qr />
+      </div>
+    </section>
   </main>
+  <Sit />
 </Site>
 
 <style>
   h1 {
-    padding-top: 48px;
+    padding-top: 92px;
     font-size: clamp(40px, 5.56vw, 80px);
     line-height: 1.075;
     letter-spacing: -0.042em;
@@ -137,7 +155,7 @@ const fieldPhone: Flow = {
   .map {
     --wing: 380px;
     width: min(100% - 2 * var(--gutter), 1168px);
-    margin: 68px auto 0;
+    margin: 80px auto 0;
   }
 
   .idea {
@@ -192,6 +210,33 @@ const fieldPhone: Flow = {
 
   .held h2 {
     margin-top: 34px;
+  }
+
+  .idea.place {
+    margin-top: 136px;
+  }
+
+  .place :global(img) {
+    width: 480px;
+    height: 320px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .place h2 {
+    margin-top: 32px;
+  }
+
+  .place p {
+    white-space: pre-line;
+  }
+
+  .place::before {
+    content: '';
+    position: absolute;
+    top: -106px;
+    height: 80px;
+    border-left: 1px solid rgba(247, 247, 242, 0.32);
   }
 
   .idea :global(.to),
@@ -261,8 +306,23 @@ const fieldPhone: Flow = {
     margin-top: 16px;
   }
 
-  .quote {
-    padding: 150px 0 180px;
+  .end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 110px 0 180px;
+    text-align: center;
+  }
+
+  .end .heading {
+    font-size: clamp(36px, 3.9vw, 56px);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+  }
+
+  .actions {
+    justify-content: center;
+    margin-top: 40px;
   }
 
   @media (max-width: 1100px) {
@@ -274,11 +334,25 @@ const fieldPhone: Flow = {
   /* On a phone the map is one column, joined by short lines. */
   @media (max-width: 860px) {
     h1 {
-      padding-top: 24px;
+      padding-top: 40px;
+      font-size: clamp(38px, 11.28vw, 56px);
+      line-height: 1.09;
       text-align: left;
     }
     .map {
       margin-top: 48px;
+    }
+    .idea.place {
+      margin-top: 112px;
+    }
+    .idea.place :global(img) {
+      width: min(100%, 480px);
+      height: auto;
+      aspect-ratio: 342 / 228;
+      border-radius: 16px;
+    }
+    .place h2 {
+      margin-top: 24px;
     }
     h2 {
       font-size: 26px;
@@ -309,7 +383,8 @@ const fieldPhone: Flow = {
       display: none;
     }
     .pair .idea::before,
-    .held::before {
+    .held::before,
+    .place::before {
       content: '';
       position: absolute;
       top: -84px;
@@ -325,8 +400,16 @@ const fieldPhone: Flow = {
       top: 11.8%;
       width: 64.2%;
     }
-    .quote {
-      padding: 96px 0;
+    .end {
+      padding: 72px 0 96px;
+    }
+    .end .heading {
+      font-size: 36px;
+      line-height: 41px;
+      letter-spacing: -0.038em;
+    }
+    .actions {
+      margin-top: 28px;
     }
   }
 </style>
