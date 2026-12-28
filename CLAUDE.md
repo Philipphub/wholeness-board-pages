@@ -74,7 +74,9 @@ design and all the wording live in Paper, in the file "Wholeness Board", page "W
 - The section about Phil is a small photo beside his words, `maker` in `src/copy/home.ts`. No links
   to his videos there (his decision)
 - `src/pages/how-it-works.astro` is the How it works page: one week with the app. On a wide screen
-  one phone stays while the words pass, and its screen changes with them. Words in `src/copy/how.ts`.
+  one phone stays while the words pass, and its screen changes with them. A line of script inside
+  the page sets that layout before anything is drawn, so the headline never jumps. Words in
+  `src/copy/how.ts`.
   They say how the app works and follow the App Store listing; why belongs on the Method pages
 - `src/pages/pricing.astro` is the Pricing page, with its words in `src/copy/pricing.ts`. They
   follow the Terms of Use and the app's Pro screen, and the prices are the ones in App Store

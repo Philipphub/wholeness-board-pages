@@ -14,6 +14,8 @@ import '../styles/story.css';
 <Site title={meta.title} description={meta.description} wide>
   <main class="story">
     <div class="passing column">
+      {/* Before anything is drawn, so the headline does not move to its place afterwards */}
+      <script is:inline>document.currentScript.parentElement.dataset.one = '';</script>
       <header class="words lead">
         <h1>{lead.bold} <span>{lead.light}</span></h1>
         <p class="text">{lead.intro}</p>
@@ -21,7 +23,7 @@ import '../styles/story.css';
       <ol>
         {
           moments.map(({ bold, light, text, note, shot, alt }, i) => (
-            <li style={`--row:${i + 2}`}>
+            <li style={`--row:${i + 2}`} data-now={i === 0 ? '' : undefined}>
               <div class="words">
                 <h2 class="heading">{bold} <span>{light}</span></h2>
                 <p class="text">{text}</p>
@@ -291,7 +293,6 @@ import '../styles/story.css';
     moments.forEach((moment, i) => moment.toggleAttribute('data-now', i === Math.max(0, now)));
   }
 
-  passing.dataset.one = '';
   show();
   // Only from here on do the screens fade: the first one is simply there.
   void passing.offsetHeight;
