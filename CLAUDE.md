@@ -66,8 +66,9 @@ design and all the wording live in Paper, in the file "Wholeness Board", page "W
   whole. The ideal week is always drawn as a week, never as lines
 - `src/lines.ts` works out the lines, `src/components/Field.astro` draws them at build time, and
   `src/scripts/field.ts` moves them with the scroll: they tear, they settle, and the storm around the
-  ring rises. Around the sphere at the top of the homepage and in `End.astro`, faint lights drift
-  along them (`drift` in the field). Without JavaScript, or for someone who asks their device for
+  ring rises. Around the sphere at the top of the homepage and in `End.astro`, light drifts along
+  them (`drift` in the field), by turns over the sphere and beneath it. The lines themselves lie still
+  there: swaying lines were tried and dropped (Phil's decision). Without JavaScript, or for someone who asks their device for
   less motion, everything stands finished. Nothing on the site spins
 - `src/components/Sit.astro` is the one-minute sit, once per page; any `data-sit` button opens it.
   Its countdown looks like the app's own timer

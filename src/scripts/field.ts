@@ -14,6 +14,11 @@ interface Moving {
   show: (progress: number) => void;
 }
 
+/** A drifting light has no hard ends. It is made of dashes with the same middle: how long each is,
+ *  as a share of the light, and how bright. The glow around it is wider and fainter. */
+const LIGHT = [[1, 0.07], [0.84, 0.13], [0.68, 0.19], [0.51, 0.25], [0.34, 0.3], [0.17, 0.3]];
+const GLOW = [[0.8, 0.035], [0.45, 0.05]];
+
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /** 0 when the scene's top comes into view at `enter`, 1 when its middle reaches `rest`. */
@@ -109,6 +114,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           ? raging(scene, field, f)
           : settling(scene, field, f),
     );
+  }
+
+  for (const light of document.querySelectorAll<SVGPathElement>('.drift path')) {
+    const line = light.closest('.field')!.querySelectorAll('svg:first-child path')[Number(light.dataset.on)];
+    light.setAttribute('d', line.getAttribute('d')!);
+    const layers = [...GLOW, ...LIGHT].map(([share, strong], i) => {
+      const layer = light.cloneNode() as SVGPathElement;
+      layer.classList.toggle('glow', i < GLOW.length);
+      layer.style.setProperty('--share', String(share));
+      layer.style.setProperty('--strong', String(strong));
+      return layer;
+    });
+    light.replaceWith(...layers);
   }
 
   // The lights run only while someone can see them.
