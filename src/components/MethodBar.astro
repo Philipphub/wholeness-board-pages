@@ -180,20 +180,34 @@ const depths = idea && [
     }
   }
 
-  /* All the names have to fit in one row: the pictures leave before the names do. */
-  @media (max-width: 1360px) {
-    .inside img,
-    .inside :global(svg) {
-      display: none;
+  /* Everything still has to fit in one row, so it all moves closer together. */
+  @media (min-width: 1161px) and (max-width: 1360px) {
+    .inside {
+      gap: 16px;
     }
     .inside > nav:first-child {
-      gap: 24px;
+      gap: clamp(16px, (100vw - 1000px) / 10, 24px);
+    }
+    .inside > nav:first-child a {
+      gap: 6px;
+      font-size: 15px;
+    }
+    .inside img {
+      height: 18px;
+    }
+    .inside :global(svg) {
+      width: 22px;
+      height: 17px;
+    }
+    .inside .depths a {
+      padding: 5px 12px;
+      font-size: 14px;
     }
   }
 
-  /* Where all the names no longer fit, they run on past the edge, to swipe. That leaves room for
-     the pictures again. */
-  @media (max-width: 1080px) {
+  /* Where it no longer fits, "In short" and "In depth" move below, and on a phone the names run on
+     past the edge, to swipe. */
+  @media (max-width: 1160px) {
     .inside {
       width: auto;
       height: 52px;
@@ -201,14 +215,11 @@ const depths = idea && [
       scrollbar-width: none;
     }
     .inside > nav:first-child {
+      gap: 24px;
       padding: 0 var(--side);
     }
     .inside > nav:first-child a {
       gap: 8px;
-    }
-    .inside img,
-    .inside :global(svg) {
-      display: block;
     }
     .inside img {
       height: 20px;
